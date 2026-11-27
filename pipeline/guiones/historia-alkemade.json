@@ -1,0 +1,2240 @@
+{
+ "id": "historia-alkemade",
+ "formato": "historia",
+ "idioma": "es",
+ "titulo_youtube": "Cayó 5,500 metros sin paracaídas… y vivió",
+ "titulo_pantalla": "",
+ "fuentes": [
+  "https://www.rafmuseum.org.uk/blog/the-indestructible-alkemade/",
+  "https://bombercommandmuseumarchives.ca/s,alkemade.html",
+  "https://en.wikipedia.org/wiki/Nicholas_Alkemade"
+ ],
+ "hechos": [
+  {
+   "dato": "Nicholas Alkemade, 21 años, Flight Sergeant, artillero de cola del Lancaster DS664 del Escuadrón 115.",
+   "fuente": "https://www.rafmuseum.org.uk/blog/the-indestructible-alkemade/"
+  },
+  {
+   "dato": "La noche del 24 al 25 de marzo de 1944 volvían de bombardear Berlín; un caza nocturno Ju 88 los atacó desde abajo.",
+   "fuente": "https://www.rafmuseum.org.uk/blog/the-indestructible-alkemade/"
+  },
+  {
+   "dato": "La torreta era tan estrecha que el paracaídas se guardaba en el fuselaje, detrás de las puertas; lo vio en llamas.",
+   "fuente": "https://bombercommandmuseumarchives.ca/s,alkemade.html"
+  },
+  {
+   "dato": "Prefirió saltar a quemarse: giró la torreta y se dejó caer de espaldas desde unos 18,000 pies (5,500 m).",
+   "fuente": "https://www.rafmuseum.org.uk/blog/the-indestructible-alkemade/"
+  },
+  {
+   "dato": "Caía de cabeza a unas 120 mph (~190 km/h); el avión explotó arriba; perdió el conocimiento.",
+   "fuente": "https://bombercommandmuseumarchives.ca/s,alkemade.html"
+  },
+  {
+   "dato": "Despertó en la nieve: pinos jóvenes y 18 pulgadas (46 cm) de nieve lo frenaron; quemaduras, cortadas y una rodilla torcida, sin huesos rotos.",
+   "fuente": "https://www.rafmuseum.org.uk/blog/the-indestructible-alkemade/"
+  },
+  {
+   "dato": "Fumó un cigarro y sopló su silbato; civiles alemanes lo llevaron al hospital de Meschede.",
+   "fuente": "https://bombercommandmuseumarchives.ca/s,alkemade.html"
+  },
+  {
+   "dato": "La Gestapo no le creyó; encontraron el arnés con las correas sin usar y, en los restos, la manija del paracaídas en su caja.",
+   "fuente": "https://www.rafmuseum.org.uk/blog/the-indestructible-alkemade/"
+  },
+  {
+   "dato": "En Dulag Luft le dieron un certificado; lo firmaron como testigos prisioneros británicos (F/L H.J. Moore y otros), 25/4/44.",
+   "fuente": "https://www.rafmuseum.org.uk/blog/the-indestructible-alkemade/"
+  },
+  {
+   "dato": "Después de la guerra, en una planta química: descarga eléctrica y gas, ácido sulfúrico (se metió en un barril de cal) y un riel de acero que le cayó encima.",
+   "fuente": "https://www.rafmuseum.org.uk/blog/the-indestructible-alkemade/"
+  },
+  {
+   "dato": "Murió en junio de 1987, a los 64 años.",
+   "fuente": "https://en.wikipedia.org/wiki/Nicholas_Alkemade"
+  }
+ ],
+ "sets": [
+  "cielo_noche",
+  "bosque_nieve",
+  "torreta_cola",
+  "hospital_meschede",
+  "campo_prisioneros",
+  "fabrica_quimica"
+ ],
+ "reparto": {
+  "alk_cae": {
+   "set": "cielo_noche",
+   "look": {
+    "piel": "#ecc0a0",
+    "pelo": "#5a3a22",
+    "uniforme": "aviador",
+    "sombrero": "casco_aviador"
+   },
+   "pos": "caida",
+   "rot": 0,
+   "cara": "asustado"
+  },
+  "alk_torreta": {
+   "set": "torreta_cola",
+   "look": {
+    "piel": "#ecc0a0",
+    "pelo": "#5a3a22",
+    "uniforme": "aviador",
+    "sombrero": "casco_aviador"
+   },
+   "pos": "asiento",
+   "rot": 0,
+   "cara": "neutral"
+  },
+  "piloto": {
+   "set": "torreta_cola",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#3a2a1a",
+    "uniforme": "aviador",
+    "sombrero": "casco_aviador",
+    "bigote": true
+   },
+   "pos": "piloto",
+   "rot": 0,
+   "cara": "asustado"
+  },
+  "alk_bosque": {
+   "set": "bosque_nieve",
+   "look": {
+    "piel": "#ecc0a0",
+    "pelo": "#5a3a22",
+    "uniforme": "aviador"
+   },
+   "pos": "aterriza",
+   "rot": 0,
+   "cara": "neutral"
+  },
+  "campesino_a": {
+   "set": "bosque_nieve",
+   "look": {
+    "piel": "#e0ac84",
+    "pelo": "#6a5a4a",
+    "camisa": "#6e4a2c",
+    "pantalon": "#3e4a36",
+    "sombrero": "slouch"
+   },
+   "pos": "camino",
+   "rot": 0
+  },
+  "campesino_b": {
+   "set": "bosque_nieve",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#bfb8aa",
+    "camisa": "#4a5e3a",
+    "pantalon": "#4a3a2a",
+    "bigote": true
+   },
+   "pos": "camino2",
+   "rot": 0
+  },
+  "soldado_a": {
+   "set": "bosque_nieve",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#5a4a3a",
+    "uniforme": "aleman",
+    "sombrero": "gorra_alemana"
+   },
+   "pos": "soldado_arnes",
+   "rot": 0
+  },
+  "soldado_b": {
+   "set": "bosque_nieve",
+   "look": {
+    "piel": "#e0ac84",
+    "pelo": "#2a1d14",
+    "uniforme": "aleman",
+    "sombrero": "gorra_alemana"
+   },
+   "pos": [
+    -74,
+    -86
+   ],
+   "rot": -37
+  },
+  "alk_hospital": {
+   "set": "hospital_meschede",
+   "look": {
+    "piel": "#ecc0a0",
+    "pelo": "#5a3a22",
+    "uniforme": "aviador",
+    "camisa": "#f4f1ea",
+    "pantalon": "#f4f1ea"
+   },
+   "pos": "cama",
+   "rot": 0
+  },
+  "gestapo_a": {
+   "set": "hospital_meschede",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#3a3a3a",
+    "uniforme": "gestapo",
+    "sombrero": "fedora"
+   },
+   "pos": "interrogador_a",
+   "rot": 0,
+   "cara": "molesto"
+  },
+  "gestapo_b": {
+   "set": "hospital_meschede",
+   "look": {
+    "piel": "#f0c4a0",
+    "pelo": "#8a6a4a",
+    "uniforme": "gestapo",
+    "sombrero": "fedora",
+    "lentes": true
+   },
+   "pos": "interrogador_b",
+   "rot": 0,
+   "cara": "molesto"
+  },
+  "oficial_lw": {
+   "set": "campo_prisioneros",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#bfbfbf",
+    "uniforme": "aleman",
+    "sombrero": "gorra_plato_gris"
+   },
+   "pos": "oficial",
+   "rot": 0
+  },
+  "firmante_1": {
+   "set": "campo_prisioneros",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#6a4a2a",
+    "uniforme": "prisionero"
+   },
+   "pos": "firmante_1",
+   "rot": 0
+  },
+  "firmante_2": {
+   "set": "campo_prisioneros",
+   "look": {
+    "piel": "#c98e66",
+    "pelo": "#2a1d14",
+    "uniforme": "prisionero"
+   },
+   "pos": "firmante_2",
+   "rot": 0
+  },
+  "firmante_3": {
+   "set": "campo_prisioneros",
+   "look": {
+    "piel": "#f0c4a0",
+    "pelo": "#c08a4a",
+    "uniforme": "prisionero"
+   },
+   "pos": "firmante_3",
+   "rot": 0
+  },
+  "alk_campo": {
+   "set": "campo_prisioneros",
+   "look": {
+    "piel": "#ecc0a0",
+    "pelo": "#5a3a22",
+    "uniforme": "prisionero"
+   },
+   "pos": "alkemade",
+   "rot": 0
+  },
+  "alk_viejo": {
+   "set": "fabrica_quimica",
+   "look": {
+    "piel": "#ecc0a0",
+    "pelo": "#5a3a22",
+    "uniforme": "overol"
+   },
+   "pos": "bajo_riel",
+   "rot": 0
+  },
+  "companero": {
+   "set": "fabrica_quimica",
+   "look": {
+    "piel": "#c98e66",
+    "pelo": "#2a1d14",
+    "uniforme": "overol"
+   },
+   "pos": "companero",
+   "rot": 0
+  }
+ },
+ "lineas": [
+  {
+   "tramo": "gancho",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Un joven saltó de un avión en llamas sin paracaídas… desde cinco mil quinientos metros.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "avion_general",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "fuego",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "escala": 1.6,
+       "donde": "cielo_noche:ala_der"
+      },
+      {
+       "efecto": "nubes_suben",
+       "en": [
+        0,
+        1
+       ]
+      },
+      {
+       "quien": "soldado_a",
+       "hace": "oculta",
+       "en": 0.0
+      },
+      {
+       "quien": "soldado_b",
+       "hace": "oculta",
+       "en": 0.0
+      },
+      {
+       "quien": "campesino_a",
+       "hace": "oculta",
+       "en": 0.0
+      },
+      {
+       "quien": "campesino_b",
+       "hace": "oculta",
+       "en": 0.0
+      }
+     ],
+     "set": "cielo_noche"
+    },
+    {
+     "plano": {
+      "tipo": "sigue",
+      "actor": "alk_cae",
+      "dist": 38,
+      "angulo": 30,
+      "elev": 6
+     },
+     "acciones": [
+      {
+       "quien": "alk_cae",
+       "hace": "cae",
+       "en": [
+        0,
+        1
+       ],
+       "giro": 200
+      },
+      {
+       "efecto": "nubes_suben",
+       "en": [
+        0,
+        1
+       ]
+      }
+     ],
+     "hud": {
+      "altura": [
+       5500,
+       5200
+      ],
+      "unidad": "m",
+      "estado": "SIN PARACAÍDAS"
+     },
+     "set": "cielo_noche",
+     "desde": 2
+    },
+    {
+     "plano": {
+      "nombre": "caida_arriba",
+      "mov": "aleja",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_cae",
+       "hace": "cae",
+       "en": [
+        0,
+        1
+       ],
+       "giro": 120
+      },
+      {
+       "efecto": "nubes_suben",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "texto": "5,500 M",
+     "set": "cielo_noche",
+     "desde": 10
+    }
+   ]
+  },
+  {
+   "tramo": "gancho",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Y sobrevivió. Esta es la historia de Nicholas Alkemade.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "alk_bosque",
+      "encuadre": "cuerpo",
+      "angulo": 25,
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_bosque",
+       "hace": "despierta",
+       "en": [
+        0,
+        0.7
+       ]
+      },
+      {
+       "quien": "alk_bosque",
+       "hace": "cara",
+       "en": 0.5,
+       "cara": "sorpresa"
+      },
+      {
+       "efecto": "nieve_cae",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "bosque_nieve:aterriza"
+      }
+     ],
+     "set": "bosque_nieve"
+    },
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "alk_bosque",
+      "encuadre": "cara",
+      "angulo": -10,
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_bosque",
+       "hace": "cara",
+       "en": 0,
+       "cara": "feliz"
+      },
+      {
+       "efecto": "nieve_cae",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "bosque_nieve:aterriza"
+      }
+     ],
+     "etiqueta": "Nicholas Alkemade",
+     "set": "bosque_nieve",
+     "desde": 7
+    }
+   ]
+  },
+  {
+   "tramo": "contexto",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Tenía veintiún años y era artillero de cola en un bombardero británico Lancaster.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "escotilla",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_torreta",
+       "hace": "camina",
+       "en": [
+        0,
+        0.8
+       ],
+       "a": "torreta_cola:asiento"
+      }
+     ],
+     "texto": "21 AÑOS",
+     "set": "torreta_cola"
+    },
+    {
+     "plano": {
+      "nombre": "torreta_fuera",
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_torreta",
+       "hace": "sienta",
+       "en": [
+        0,
+        0.3
+       ],
+       "alto": 7
+      },
+      {
+       "quien": "alk_torreta",
+       "hace": "dispara",
+       "en": [
+        0.4,
+        0.9
+       ]
+      }
+     ],
+     "texto": "ARTILLERO DE COLA",
+     "set": "torreta_cola",
+     "desde": 5
+    },
+    {
+     "plano": {
+      "nombre": "avion_general",
+      "mov": "lateral",
+      "cantidad": 8,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "nubes_suben",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "texto": "LANCASTER",
+     "set": "cielo_noche",
+     "desde": 10
+    }
+   ]
+  },
+  {
+   "tramo": "contexto",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Iba en una burbuja de vidrio tan apretada que el paracaídas no cabía: lo guardaba atrás.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "torreta_fuera",
+      "mov": "aleja",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_torreta",
+       "hace": "mira",
+       "en": 0.3,
+       "yaw": 25
+      }
+     ],
+     "set": "torreta_cola"
+    },
+    {
+     "plano": {
+      "nombre": "torreta_fuera",
+      "mov": "acerca",
+      "cantidad": 0.1,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_torreta",
+       "hace": "cara",
+       "en": 0,
+       "cara": "molesto"
+      },
+      {
+       "quien": "alk_torreta",
+       "hace": "mira",
+       "en": 0.3,
+       "yaw": -20
+      }
+     ],
+     "set": "torreta_cola",
+     "desde": 6
+    },
+    {
+     "plano": {
+      "nombre": "torreta_dentro",
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "abre": "puertas",
+       "grados": 100,
+       "en": [
+        0,
+        0.3
+       ]
+      },
+      {
+       "aparece": "caja_paracaidas",
+       "donde": "torreta_cola:caja_paracaidas",
+       "entrada": "seco",
+       "en": 0.0
+      },
+      {
+       "abre": "puertas",
+       "grados": -100,
+       "en": [
+        0.75,
+        1
+       ]
+      },
+      {
+       "quien": "alk_torreta",
+       "hace": "mira",
+       "en": 0.1,
+       "yaw": 70
+      }
+     ],
+     "set": "torreta_cola",
+     "desde": 13
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "En marzo de mil novecientos cuarenta y cuatro, volvían de bombardear Berlín…",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "avion_general",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "nubes_suben",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "texto": "24 DE MARZO, 1944",
+     "set": "cielo_noche"
+    },
+    {
+     "plano": {
+      "tipo": "primera_persona",
+      "actor": "alk_torreta",
+      "mira": "torreta_cola:mira",
+      "lente": 24
+     },
+     "acciones": [
+      {
+       "quien": "alk_torreta",
+       "hace": "dispara",
+       "en": [
+        0,
+        0.2
+       ]
+      }
+     ],
+     "set": "torreta_cola",
+     "desde": 8
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "…cuando un caza alemán los atacó desde abajo.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "avion_desde_abajo",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "vuela": "caza",
+       "dir": [
+        0,
+        1,
+        0
+       ],
+       "dist": 10,
+       "en": [
+        0,
+        1
+       ]
+      }
+     ],
+     "set": "cielo_noche"
+    },
+    {
+     "plano": {
+      "tipo": "primera_persona",
+      "actor": "alk_torreta",
+      "mira": "torreta_cola:mira",
+      "lente": 24
+     },
+     "acciones": [
+      {
+       "quien": "alk_torreta",
+       "hace": "dispara",
+       "en": [
+        0,
+        1
+       ]
+      },
+      {
+       "efecto": "trazadoras",
+       "en": [
+        0.1,
+        0.9
+       ],
+       "desde": "torreta_cola:ojos",
+       "a": "torreta_cola:mira"
+      }
+     ],
+     "set": "torreta_cola",
+     "desde": 5
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Las balas destrozaron el ala, el avión se incendió, y el piloto gritó: ¡salten!",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "avion_general",
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "explosion_grande",
+       "en": 0.05,
+       "escala": 2,
+       "donde": "cielo_noche:ala_der"
+      },
+      {
+       "efecto": "fuego",
+       "en": [
+        0.1,
+        1
+       ],
+       "escala": 1.4,
+       "donde": "cielo_noche:ala_der"
+      }
+     ],
+     "set": "cielo_noche"
+    },
+    {
+     "plano": {
+      "nombre": "piloto_cerca",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "piloto",
+       "hace": "habla",
+       "en": [
+        0,
+        1
+       ]
+      },
+      {
+       "quien": "piloto",
+       "hace": "cara",
+       "en": 0,
+       "cara": "asustado"
+      }
+     ],
+     "texto": "¡SALTEN!",
+     "set": "torreta_cola",
+     "desde": 11
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Alkemade abrió la puertita para sacar su paracaídas… y lo vio arder.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "torreta_dentro",
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "abre": "puertas",
+       "grados": 100,
+       "en": [
+        0,
+        0.4
+       ]
+      },
+      {
+       "aparece": "caja_paracaidas_quemada",
+       "donde": "torreta_cola:caja_paracaidas",
+       "entrada": "seco",
+       "en": 0.0
+      },
+      {
+       "efecto": "fuego",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "escala": 0.8,
+       "donde": "torreta_cola:caja_paracaidas"
+      },
+      {
+       "quien": "alk_torreta",
+       "hace": "mira",
+       "en": 0.05,
+       "yaw": 70
+      },
+      {
+       "quien": "alk_torreta",
+       "hace": "cara",
+       "en": 0.5,
+       "cara": "sorpresa"
+      }
+     ],
+     "set": "torreta_cola"
+    },
+    {
+     "plano": {
+      "nombre": "torreta_fuera",
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_torreta",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "sorpresa"
+      },
+      {
+       "efecto": "fuego",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "escala": 0.8,
+       "donde": "torreta_cola:caja_paracaidas"
+      }
+     ],
+     "set": "torreta_cola",
+     "desde": 10
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "El fuego entró a la torreta y le empezó a quemar la ropa.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "torreta_dentro",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "fuego",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "escala": 1.0,
+       "donde": "torreta_cola:puertas"
+      },
+      {
+       "quien": "alk_torreta",
+       "hace": "mira",
+       "en": 0.1,
+       "yaw": 50
+      },
+      {
+       "quien": "alk_torreta",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "asustado"
+      }
+     ],
+     "set": "torreta_cola"
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Tenía dos opciones: quemarse… o saltar sin paracaídas.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "torreta_dentro",
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "fuego",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "escala": 1.3,
+       "donde": "torreta_cola:puertas"
+      },
+      {
+       "quien": "alk_torreta",
+       "hace": "cara",
+       "en": 0,
+       "cara": "asustado"
+      },
+      {
+       "quien": "alk_torreta",
+       "hace": "mira",
+       "en": 0.1,
+       "yaw": -40
+      }
+     ],
+     "texto": "QUEMARSE",
+     "set": "torreta_cola"
+    },
+    {
+     "plano": {
+      "nombre": "torreta_fuera",
+      "mov": "baja",
+      "cantidad": 6,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_torreta",
+       "hace": "mira",
+       "en": 0,
+       "yaw": -60,
+       "cara": "pensando"
+      }
+     ],
+     "texto": "O SALTAR",
+     "set": "torreta_cola",
+     "desde": 4
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Eligió saltar. Giró la torreta y se dejó caer de espaldas a la noche.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "torreta_fuera",
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "gira_objeto": "torreta",
+       "grados": 90,
+       "en": [
+        0,
+        0.5
+       ]
+      },
+      {
+       "quien": "alk_torreta",
+       "hace": "gira",
+       "grados": 90,
+       "dur": 14,
+       "en": 0.0
+      }
+     ],
+     "set": "torreta_cola"
+    },
+    {
+     "plano": {
+      "nombre": "torreta_fuera",
+      "mov": "quieta",
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_torreta",
+       "hace": "voltereta_atras",
+       "en": [
+        0,
+        1
+       ],
+       "salida": [
+        0,
+        -30,
+        -20
+       ]
+      }
+     ],
+     "hud": {
+      "altura": [
+       5500,
+       5480
+      ],
+      "unidad": "m",
+      "estado": "SIN PARACAÍDAS"
+     },
+     "set": "torreta_cola",
+     "desde": 6
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Caía de cabeza, a casi doscientos kilómetros por hora.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "sigue",
+      "actor": "alk_cae",
+      "dist": 36,
+      "angulo": -40,
+      "elev": -4
+     },
+     "acciones": [
+      {
+       "quien": "alk_cae",
+       "hace": "cae",
+       "en": [
+        0,
+        1
+       ],
+       "giro": 180,
+       "a_cabeza": true
+      },
+      {
+       "efecto": "nubes_suben",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "efecto": "ruta",
+       "en": [
+        0,
+        1
+       ],
+       "desde": "cielo_noche:avion",
+       "a": "cielo_noche:caida"
+      }
+     ],
+     "hud": {
+      "altura": [
+       5400,
+       4000
+      ],
+      "unidad": "m",
+      "velocidad": "190 km/h",
+      "estado": "SIN PARACAÍDAS"
+     },
+     "set": "cielo_noche"
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Arriba, su avión explotó… y él se desmayó.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "caida_arriba",
+      "mov": "quieta",
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_cae",
+       "hace": "cae",
+       "en": [
+        0,
+        1
+       ],
+       "giro": 60
+      },
+      {
+       "efecto": "explosion_grande",
+       "en": 0.15,
+       "donde": "cielo_noche:explosion_alto"
+      },
+      {
+       "efecto": "nubes_suben",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "hud": {
+      "altura": [
+       4000,
+       3000
+      ],
+      "unidad": "m",
+      "velocidad": "190 km/h"
+     },
+     "set": "cielo_noche"
+    },
+    {
+     "plano": {
+      "nombre": "caida_general",
+      "mov": "aleja",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_cae",
+       "hace": "cae",
+       "en": [
+        0,
+        1
+       ],
+       "giro": 40
+      },
+      {
+       "quien": "alk_cae",
+       "hace": "cara",
+       "en": 0.4,
+       "cara": "parpadeo"
+      },
+      {
+       "efecto": "nubes_suben",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "hud": {
+      "altura": [
+       3000,
+       1200
+      ],
+      "unidad": "m",
+      "velocidad": "190 km/h"
+     },
+     "set": "cielo_noche",
+     "desde": 5
+    }
+   ]
+  },
+  {
+   "tramo": "explicacion",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Horas después, despertó en la nieve, mirando las estrellas.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "estrellas",
+      "mov": "baja",
+      "cantidad": 6,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "nieve_cae",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "bosque_nieve:aterriza"
+      }
+     ],
+     "hud": {
+      "altura": [
+       0,
+       0
+      ],
+      "unidad": "m"
+     },
+     "set": "bosque_nieve"
+    },
+    {
+     "plano": {
+      "nombre": "aterriza_cerca",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_bosque",
+       "hace": "acostado",
+       "en": 0
+      },
+      {
+       "quien": "alk_bosque",
+       "hace": "cara",
+       "en": 0.3,
+       "cara": "sorpresa"
+      },
+      {
+       "efecto": "nieve_cae",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "bosque_nieve:aterriza"
+      }
+     ],
+     "set": "bosque_nieve",
+     "desde": 2
+    }
+   ]
+  },
+  {
+   "tramo": "explicacion",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Unos pinos lo frenaron rama por rama, y cayó en medio metro de nieve.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "bosque_general",
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "ramas",
+       "en": [
+        0,
+        0.9
+       ],
+       "donde": "bosque_nieve:aterriza_cielo"
+      },
+      {
+       "efecto": "ruta",
+       "en": [
+        0,
+        1
+       ],
+       "desde": "bosque_nieve:aterriza_cielo",
+       "a": "bosque_nieve:aterriza"
+      }
+     ],
+     "set": "bosque_nieve"
+    },
+    {
+     "plano": {
+      "nombre": "aterriza_cerca",
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "polvo",
+       "en": [
+        0,
+        0.4
+       ],
+       "color": "#f4f8ff",
+       "donde": "bosque_nieve:aterriza"
+      },
+      {
+       "muestra_objeto": "nieve_hueco",
+       "en": 0.05
+      }
+     ],
+     "texto": "46 CM DE NIEVE",
+     "set": "bosque_nieve",
+     "desde": 8
+    }
+   ]
+  },
+  {
+   "tramo": "explicacion",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "No tenía ni un hueso roto: solo quemaduras, cortadas y una rodilla torcida.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "aterriza_cerca",
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_bosque",
+       "hace": "revisa",
+       "en": [
+        0,
+        1
+       ]
+      }
+     ],
+     "texto": "0 HUESOS ROTOS",
+     "set": "bosque_nieve"
+    },
+    {
+     "plano": {
+      "nombre": "aterriza_cerca",
+      "mov": "lateral",
+      "cantidad": 6,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_bosque",
+       "hace": "cara",
+       "en": 0,
+       "cara": "molesto"
+      }
+     ],
+     "set": "bosque_nieve",
+     "desde": 11
+    }
+   ]
+  },
+  {
+   "tramo": "explicacion",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Lo primero que hizo fue… prender un cigarro.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "aterriza_cerca",
+      "mov": "aleja",
+      "cantidad": 0.1,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_bosque",
+       "hace": "agarra",
+       "en": 0,
+       "prop": "cajetilla",
+       "lado": "R"
+      }
+     ],
+     "set": "bosque_nieve"
+    },
+    {
+     "plano": {
+      "nombre": "aterriza_cerca",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_bosque",
+       "hace": "suelta",
+       "en": 0,
+       "prop": "cajetilla"
+      },
+      {
+       "quien": "alk_bosque",
+       "hace": "agarra",
+       "en": 0,
+       "prop": "cigarro",
+       "lado": "R"
+      },
+      {
+       "quien": "alk_bosque",
+       "hace": "fuma",
+       "en": [
+        0.1,
+        1
+       ]
+      },
+      {
+       "quien": "alk_bosque",
+       "hace": "cara",
+       "en": 0.3,
+       "cara": "feliz"
+      },
+      {
+       "efecto": "humo",
+       "en": [
+        0.2,
+        1
+       ],
+       "quien": "alk_bosque"
+      }
+     ],
+     "set": "bosque_nieve",
+     "desde": 5
+    }
+   ]
+  },
+  {
+   "tramo": "explicacion",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Como no podía caminar, sopló su silbato hasta que unos campesinos lo encontraron.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "aterriza_cerca",
+      "mov": "lateral",
+      "cantidad": 5,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_bosque",
+       "hace": "suelta",
+       "en": 0,
+       "prop": "cigarro"
+      },
+      {
+       "quien": "alk_bosque",
+       "hace": "agarra",
+       "en": 0,
+       "prop": "silbato",
+       "lado": "R"
+      },
+      {
+       "quien": "alk_bosque",
+       "hace": "silba",
+       "en": [
+        0,
+        1
+       ]
+      }
+     ],
+     "set": "bosque_nieve"
+    },
+    {
+     "plano": {
+      "nombre": "bosque_general",
+      "mov": "acerca",
+      "cantidad": 0.1,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "campesino_a",
+       "hace": "muestra",
+       "en": 0.0
+      },
+      {
+       "quien": "campesino_b",
+       "hace": "muestra",
+       "en": 0.0
+      },
+      {
+       "quien": "campesino_a",
+       "hace": "camina",
+       "en": [
+        0,
+        0.9
+       ],
+       "a": [
+        -9,
+        9
+       ]
+      },
+      {
+       "quien": "campesino_b",
+       "hace": "camina",
+       "en": [
+        0,
+        0.9
+       ],
+       "a": [
+        9,
+        9
+       ]
+      },
+      {
+       "quien": "campesino_a",
+       "hace": "agarra",
+       "en": 0,
+       "prop": "farol",
+       "lado": "R"
+      },
+      {
+       "quien": "campesino_b",
+       "hace": "agarra",
+       "en": 0,
+       "prop": "farol",
+       "lado": "L"
+      }
+     ],
+     "set": "bosque_nieve",
+     "desde": 10
+    }
+   ]
+  },
+  {
+   "tramo": "consecuencia",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "En el hospital, la Gestapo lo interrogó… y se rio de su historia.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "hospital_general",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_hospital",
+       "hace": "acostado",
+       "en": 0,
+       "alto": 9
+      },
+      {
+       "quien": "gestapo_a",
+       "hace": "habla",
+       "en": [
+        0.2,
+        1
+       ]
+      }
+     ],
+     "set": "hospital_meschede"
+    },
+    {
+     "plano": {
+      "nombre": "interrogadores",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "gestapo_a",
+       "hace": "rie",
+       "en": [
+        0,
+        1
+       ]
+      },
+      {
+       "quien": "gestapo_b",
+       "hace": "rie",
+       "en": [
+        0.1,
+        1
+       ]
+      }
+     ],
+     "set": "hospital_meschede",
+     "desde": 8
+    }
+   ]
+  },
+  {
+   "tramo": "consecuencia",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Creían que era un espía que había escondido su paracaídas.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "interrogadores",
+      "mov": "acerca",
+      "cantidad": 0.1,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "gestapo_a",
+       "hace": "senala",
+       "en": 0.1,
+       "lado": "R"
+      },
+      {
+       "quien": "gestapo_a",
+       "hace": "cara",
+       "en": 0,
+       "cara": "molesto"
+      }
+     ],
+     "texto": "¿ESPÍA?",
+     "set": "hospital_meschede"
+    },
+    {
+     "plano": {
+      "nombre": "cama_cerca",
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_hospital",
+       "hace": "niega",
+       "en": [
+        0,
+        0.8
+       ]
+      }
+     ],
+     "set": "hospital_meschede",
+     "desde": 7
+    }
+   ]
+  },
+  {
+   "tramo": "consecuencia",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Él les dijo: busquen mi arnés en el bosque. Tiene los ganchos sin usar.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "cama_cerca",
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_hospital",
+       "hace": "habla",
+       "en": [
+        0,
+        1
+       ]
+      }
+     ],
+     "set": "hospital_meschede"
+    },
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "soldado_a",
+      "encuadre": "cuerpo",
+      "angulo": 30,
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "flecha",
+       "en": [
+        0,
+        0.35
+       ],
+       "donde": "bosque_nieve:arnes"
+      },
+      {
+       "quien": "soldado_a",
+       "hace": "muestra",
+       "en": 0.0
+      },
+      {
+       "quien": "soldado_b",
+       "hace": "muestra",
+       "en": 0.0
+      },
+      {
+       "quien": "campesino_a",
+       "hace": "oculta",
+       "en": 0.0
+      },
+      {
+       "quien": "campesino_b",
+       "hace": "oculta",
+       "en": 0.0
+      },
+      {
+       "quien": "soldado_a",
+       "hace": "agarra",
+       "en": 0.3,
+       "prop": "arnes",
+       "lado": "R"
+      },
+      {
+       "quien": "soldado_a",
+       "hace": "levanta_mano",
+       "en": [
+        0.35,
+        0.9
+       ]
+      },
+      {
+       "quien": "soldado_b",
+       "hace": "agarra",
+       "en": 0,
+       "prop": "linterna",
+       "lado": "R"
+      }
+     ],
+     "set": "bosque_nieve",
+     "desde": 9
+    }
+   ]
+  },
+  {
+   "tramo": "consecuencia",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Y en los restos del avión hallaron la manija del paracaídas, quemada en su caja.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "restos_general",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "humo",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "bosque_nieve:restos"
+      }
+     ],
+     "set": "bosque_nieve"
+    },
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "soldado_b",
+      "encuadre": "cuerpo",
+      "angulo": 20,
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "flecha",
+       "en": [
+        0,
+        0.3
+       ],
+       "donde": "bosque_nieve:restos_caja"
+      },
+      {
+       "quien": "soldado_b",
+       "hace": "agarra",
+       "en": 0.2,
+       "prop": "manija_paracaidas",
+       "lado": "L"
+      },
+      {
+       "quien": "soldado_b",
+       "hace": "recibe",
+       "en": [
+        0.2,
+        0.9
+       ]
+      }
+     ],
+     "set": "bosque_nieve",
+     "desde": 8
+    }
+   ]
+  },
+  {
+   "tramo": "consecuencia",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Le creyeron, y le dieron un certificado firmado por prisioneros británicos como testigos.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "oficial_lw",
+      "encuadre": "cuerpo",
+      "angulo": -35,
+      "mov": "acerca",
+      "cantidad": 0.12,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "oficial_lw",
+       "hace": "agarra",
+       "en": 0,
+       "prop": "certificado",
+       "lado": "R"
+      },
+      {
+       "quien": "oficial_lw",
+       "hace": "leer",
+       "en": [
+        0,
+        1
+       ]
+      }
+     ],
+     "set": "campo_prisioneros"
+    },
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "firmante_2",
+      "encuadre": "cuerpo",
+      "angulo": 180,
+      "mov": "acerca",
+      "cantidad": 0.1,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "firmante_1",
+       "hace": "firmar",
+       "en": [
+        0,
+        0.4
+       ]
+      },
+      {
+       "quien": "firmante_2",
+       "hace": "firmar",
+       "en": [
+        0.3,
+        0.7
+       ]
+      },
+      {
+       "quien": "firmante_3",
+       "hace": "firmar",
+       "en": [
+        0.6,
+        1
+       ]
+      }
+     ],
+     "texto": "CERTIFICADO",
+     "set": "campo_prisioneros",
+     "desde": 7
+    },
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "alk_campo",
+      "encuadre": "cara",
+      "angulo": 10,
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_campo",
+       "hace": "agarra",
+       "en": 0,
+       "prop": "certificado",
+       "lado": "R"
+      },
+      {
+       "quien": "alk_campo",
+       "hace": "cara",
+       "en": 0.2,
+       "cara": "feliz"
+      }
+     ],
+     "set": "campo_prisioneros",
+     "desde": 12
+    }
+   ]
+  },
+  {
+   "tramo": "remate",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Después de la guerra, en una fábrica de químicos, le cayó una viga, se electrocutó, respiró gas…",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "quimica_general",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_viejo",
+       "hace": "operar",
+       "en": [
+        0,
+        1
+       ]
+      }
+     ],
+     "set": "fabrica_quimica"
+    },
+    {
+     "plano": {
+      "nombre": "riel_contra",
+      "mov": "quieta",
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "cae_objeto": "riel",
+       "alto": 38,
+       "en": 0.1
+      },
+      {
+       "efecto": "polvo",
+       "en": [
+        0.25,
+        0.7
+       ],
+       "donde": "fabrica_quimica:bajo_riel"
+      },
+      {
+       "quien": "alk_viejo",
+       "hace": "reaccion",
+       "en": 0.3,
+       "cara": "sorpresa"
+      }
+     ],
+     "set": "fabrica_quimica",
+     "desde": 10
+    },
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "alk_viejo",
+      "encuadre": "cuerpo",
+      "angulo": 20,
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_viejo",
+       "hace": "descarga",
+       "en": [
+        0,
+        0.7
+       ]
+      },
+      {
+       "efecto": "chispazo",
+       "en": 0.05,
+       "donde": "fabrica_quimica:carcamo"
+      }
+     ],
+     "set": "fabrica_quimica",
+     "desde": 14
+    },
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "alk_viejo",
+      "encuadre": "cara",
+      "angulo": -20,
+      "mov": "aleja",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "gas",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "fabrica_quimica:carcamo"
+      },
+      {
+       "quien": "alk_viejo",
+       "hace": "cara",
+       "en": 0,
+       "cara": "asustado"
+      }
+     ],
+     "set": "fabrica_quimica",
+     "desde": 15
+    }
+   ]
+  },
+  {
+   "tramo": "remate",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "…y cuando le saltó ácido, se clavó en un barril de cal. Sobrevivió a todo.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "tubo_cerca",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "chorro",
+       "en": [
+        0,
+        1
+       ],
+       "dir": [
+        1,
+        -0.4,
+        0
+       ],
+       "donde": "fabrica_quimica:tubo"
+      }
+     ],
+     "texto": "ÁCIDO",
+     "set": "fabrica_quimica"
+    },
+    {
+     "plano": {
+      "nombre": "barril_cerca",
+      "mov": "quieta",
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_viejo",
+       "hace": "clavado",
+       "en": [
+        0,
+        0.6
+       ],
+       "a": [
+        0,
+        6,
+        14
+       ]
+      },
+      {
+       "efecto": "polvo",
+       "en": [
+        0.5,
+        0.9
+       ],
+       "color": "#f4f4ee",
+       "donde": "fabrica_quimica:barril_cal"
+      }
+     ],
+     "set": "fabrica_quimica",
+     "desde": 5
+    },
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "companero",
+      "encuadre": "cara",
+      "angulo": 15,
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "companero",
+       "hace": "aplaude",
+       "en": [
+        0,
+        1
+       ]
+      },
+      {
+       "quien": "companero",
+       "hace": "cara",
+       "en": 0,
+       "cara": "risa"
+      }
+     ],
+     "texto": "SOBREVIVIÓ A TODO",
+     "set": "fabrica_quimica",
+     "desde": 12
+    }
+   ]
+  },
+  {
+   "tramo": "remate",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Y ese es el hombre que cayó cinco mil quinientos metros sin paracaídas… y vivió.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "sigue",
+      "actor": "alk_cae",
+      "dist": 58,
+      "angulo": 200,
+      "elev": 8
+     },
+     "acciones": [
+      {
+       "quien": "alk_cae",
+       "hace": "cae",
+       "en": [
+        0,
+        1
+       ],
+       "giro": 150
+      },
+      {
+       "efecto": "nubes_suben",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "hud": {
+      "altura": [
+       5500,
+       0
+      ],
+      "unidad": "m",
+      "estado": "SIN PARACAÍDAS"
+     },
+     "set": "cielo_noche"
+    },
+    {
+     "plano": {
+      "nombre": "aterriza_cerca",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "quien": "alk_bosque",
+       "hace": "cara",
+       "en": 0,
+       "cara": "feliz"
+      },
+      {
+       "efecto": "humo",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "quien": "alk_bosque"
+      }
+     ],
+     "texto": "1922 – 1987",
+     "set": "bosque_nieve",
+     "desde": 14
+    }
+   ]
+  },
+  {
+   "tramo": "remate",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "¿Y tú… habrías saltado?",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "torreta_fuera",
+      "mov": "acerca",
+      "cantidad": 0.15,
+      "empujon": false
+     },
+     "acciones": [
+      {
+       "efecto": "fuego",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "escala": 1.3,
+       "donde": "torreta_cola:puertas"
+      },
+      {
+       "quien": "alk_torreta",
+       "hace": "mira",
+       "en": 0,
+       "yaw": -60,
+       "cara": "pensando"
+      }
+     ],
+     "texto": "COMENTA:\n¿SALTAS O TE QUEDAS?",
+     "set": "torreta_cola"
+    }
+   ]
+  }
+ ],
+ "version": "v1",
+ "paleta": true,
+ "velocidad_voz": 0.77
+}

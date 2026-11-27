@@ -1,0 +1,3633 @@
+{
+ "id": "historia-microondas-en",
+ "formato": "historia",
+ "idioma": "en",
+ "titulo_youtube": "A melted chocolate bar invented the microwave",
+ "titulo_pantalla": "",
+ "fuentes": [
+  "https://lemelson.mit.edu/resources/percy-spencer",
+  "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave"
+ ],
+ "hechos": [
+  {
+   "dato": "Percy Spencer nació en 1894 en Howland, Maine.",
+   "fuente": "https://lemelson.mit.edu/resources/percy-spencer"
+  },
+  {
+   "dato": "Su padre murió cuando él tenía unos 18 meses.",
+   "fuente": "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave"
+  },
+  {
+   "dato": "Dejó la escuela a los 12 años para trabajar en una fábrica textil (weaving mill).",
+   "fuente": "https://lemelson.mit.edu/resources/percy-spencer"
+  },
+  {
+   "dato": "A los 16 se ofreció para instalar la electricidad en una fábrica de papel sin saber nada del tema.",
+   "fuente": "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave"
+  },
+  {
+   "dato": "Entró a la Marina como operador de radio y aprendió solo trigonometría y cálculo en sus turnos.",
+   "fuente": "https://lemelson.mit.edu/resources/percy-spencer"
+  },
+  {
+   "dato": "Tras la Primera Guerra Mundial entró a Raytheon; en la Segunda desarrolló la fabricación en masa de magnetrones y la Marina le dio el Distinguished Public Service Award.",
+   "fuente": "https://lemelson.mit.edu/resources/percy-spencer"
+  },
+  {
+   "dato": "Una barra de chocolate en su bolsillo se derritió junto a un magnetrón activo (historia muy difundida; sin fuente primaria).",
+   "fuente": "https://lemelson.mit.edu/resources/percy-spencer"
+  },
+  {
+   "dato": "Probó maíz junto al magnetrón y los granos se volvieron 'nubecitas blancas'.",
+   "fuente": "https://lemelson.mit.edu/resources/percy-spencer"
+  },
+  {
+   "dato": "Puso un huevo en una tetera; explotó y salpicó a un colega escéptico que se asomó.",
+   "fuente": "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave"
+  },
+  {
+   "dato": "Raytheon presentó la patente el 8 de octubre de 1945.",
+   "fuente": "https://lemelson.mit.edu/resources/percy-spencer"
+  },
+  {
+   "dato": "El primer horno comercial (Radarange) salió en 1947; medía casi 6 pies y pesaba unas 750 libras (APS: más de 300 kg y enfriado con agua).",
+   "fuente": "https://lemelson.mit.edu/resources/percy-spencer"
+  },
+  {
+   "dato": "Pasaron unos 20 años hasta un modelo práctico para casa.",
+   "fuente": "https://lemelson.mit.edu/resources/percy-spencer"
+  },
+  {
+   "dato": "Obtuvo más de 100 patentes (APS dice unas 300).",
+   "fuente": "https://lemelson.mit.edu/resources/percy-spencer"
+  },
+  {
+   "dato": "Nunca recibió más que el bono de 2 dólares que Raytheon pagaba por patente.",
+   "fuente": "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave"
+  }
+ ],
+ "sets": [
+  "laboratorio_1945",
+  "cocina_1947",
+  "pueblo_maine",
+  "salon_clases",
+  "fabrica_telas",
+  "fabrica_papel",
+  "oficina_marina",
+  "barco_marina",
+  "camarote_radio",
+  "planta_raytheon",
+  "azotea_radar",
+  "ceremonia_marina",
+  "cocina_1967",
+  "corte_ciencia",
+  "oficina_raytheon"
+ ],
+ "reparto": {
+  "spencer": {
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#6b5646",
+    "estilo_pelo": "calvo",
+    "camisa": "#f4f1ea",
+    "corbata": "#26305e",
+    "pantalon": "#4a4a52",
+    "bata": true
+   },
+   "pos": [
+    30,
+    8
+   ],
+   "rot": -90,
+   "bolsillo": "barra_chocolate"
+  },
+  "colega": {
+   "look": {
+    "piel": "#c98e66",
+    "pelo": "#2a1d14",
+    "estilo_pelo": "raya",
+    "camisa": "#9fc3e0",
+    "corbata": "#8a2a2a",
+    "pantalon": "#3a3f48"
+   },
+   "pos": [
+    -36,
+    -2
+   ],
+   "rot": 90
+  },
+  "vendedor": {
+   "set": "cocina_1947",
+   "look": {
+    "piel": "#d9a27a",
+    "pelo": "#3a2a1c",
+    "camisa": "#4a4f5c",
+    "corbata": "#d8343f",
+    "pantalon": "#3a3f48",
+    "sombrero": "fedora"
+   },
+   "pos": [
+    -3,
+    -6
+   ],
+   "rot": 35,
+   "cara": "feliz"
+  },
+  "chef": {
+   "set": "cocina_1947",
+   "look": {
+    "piel": "#f0c4a0",
+    "pelo": "#2a1d14",
+    "camisa": "#f6f4ee",
+    "pantalon": "#5a5f6a",
+    "sombrero": "chef",
+    "bigote": true,
+    "delantal": true
+   },
+   "pos": [
+    26,
+    -2
+   ],
+   "rot": -70,
+   "cara": "curioso"
+  },
+  "spencer_gancho": {
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#6b5646",
+    "estilo_pelo": "calvo",
+    "camisa": "#f4f1ea",
+    "corbata": "#26305e",
+    "pantalon": "#4a4a52",
+    "bata": true
+   },
+   "pos": [
+    -6,
+    10
+   ],
+   "rot": 0,
+   "bolsillo": "barra_chocolate",
+   "cara": "curioso"
+  },
+  "mama_maine": {
+   "set": "pueblo_maine",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#6b4a2f",
+    "estilo_pelo": "largo",
+    "camisa": "#7a5a6a",
+    "pantalon": "#5a4a5a",
+    "vestido": true
+   },
+   "pos": [
+    0,
+    5
+   ],
+   "rot": 0,
+   "cara": "feliz"
+  },
+  "mama_lapida": {
+   "set": "pueblo_maine",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#6b4a2f",
+    "estilo_pelo": "largo",
+    "camisa": "#3f3a46",
+    "pantalon": "#3a3440",
+    "vestido": true
+   },
+   "pos": [
+    34,
+    6
+   ],
+   "rot": 10,
+   "cara": "triste"
+  },
+  "nino_escuela": {
+   "set": "salon_clases",
+   "escala": 0.68,
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#8a6a4a",
+    "camisa": "#c9b48a",
+    "pantalon": "#5a4a3a"
+   },
+   "pos": [
+    0,
+    8
+   ],
+   "rot": 180,
+   "cara": "neutral"
+  },
+  "maestro": {
+   "set": "salon_clases",
+   "look": {
+    "piel": "#e0ac84",
+    "pelo": "#bdbdbd",
+    "camisa": "#4a3f33",
+    "corbata": "#26305e",
+    "pantalon": "#3a3328",
+    "lentes": true,
+    "bigote": true
+   },
+   "pos": [
+    -20,
+    -14
+   ],
+   "rot": 25
+  },
+  "nino_telar": {
+   "set": "fabrica_telas",
+   "escala": 0.68,
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#8a6a4a",
+    "camisa": "#c9b48a",
+    "pantalon": "#5a4a3a"
+   },
+   "pos": [
+    0,
+    7
+   ],
+   "rot": 180,
+   "cara": "triste"
+  },
+  "capataz": {
+   "set": "fabrica_telas",
+   "look": {
+    "piel": "#d9a27a",
+    "pelo": "#3a2a1c",
+    "camisa": "#6a5a4a",
+    "pantalon": "#3a3328",
+    "sombrero": "fedora",
+    "bigote": true
+   },
+   "pos": [
+    22,
+    8
+   ],
+   "rot": -60,
+   "cara": "molesto"
+  },
+  "joven_papel": {
+   "set": "fabrica_papel",
+   "escala": 0.9,
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#8a6a4a",
+    "estilo_pelo": "raya",
+    "camisa": "#e9e2cf",
+    "pantalon": "#4a4a52"
+   },
+   "pos": [
+    -14,
+    12
+   ],
+   "rot": 20,
+   "cara": "curioso"
+  },
+  "obrero_papel": {
+   "set": "fabrica_papel",
+   "look": {
+    "piel": "#c98e66",
+    "pelo": "#2a1d14",
+    "uniforme": "overol",
+    "camisa": "#c9b48a",
+    "pantalon": "#3f5f85"
+   },
+   "pos": [
+    -26,
+    6
+   ],
+   "rot": 30
+  },
+  "dueno": {
+   "set": "fabrica_papel",
+   "look": {
+    "piel": "#f0c4a0",
+    "pelo": "#bdbdbd",
+    "camisa": "#3a3f4a",
+    "corbata": "#d8343f",
+    "pantalon": "#2f333c",
+    "bigote": true
+   },
+   "pos": [
+    20,
+    28
+   ],
+   "rot": -60,
+   "cara": "curioso"
+  },
+  "recluta": {
+   "set": "oficina_marina",
+   "escala": 0.95,
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#8a6a4a",
+    "estilo_pelo": "raya",
+    "camisa": "#e9e2cf",
+    "pantalon": "#4a4a52"
+   },
+   "pos": [
+    0,
+    10
+   ],
+   "rot": 180,
+   "cara": "curioso"
+  },
+  "oficial": {
+   "set": "oficina_marina",
+   "look": {
+    "piel": "#d9a27a",
+    "pelo": "#2a1d14",
+    "uniforme": "almirante",
+    "sombrero": "oficial"
+   },
+   "pos": [
+    0,
+    -12
+   ],
+   "rot": 0,
+   "cara": "neutral"
+  },
+  "marino_a": {
+   "set": "barco_marina",
+   "escala": 0.95,
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#8a6a4a",
+    "uniforme": "marinero",
+    "sombrero": "marinero"
+   },
+   "pos": [
+    -14,
+    8
+   ],
+   "rot": 25,
+   "cara": "feliz"
+  },
+  "marino_b": {
+   "set": "barco_marina",
+   "look": {
+    "piel": "#c98e66",
+    "pelo": "#2a1d14",
+    "uniforme": "marinero",
+    "sombrero": "marinero"
+   },
+   "pos": [
+    14,
+    16
+   ],
+   "rot": -40
+  },
+  "marino_radio": {
+   "set": "camarote_radio",
+   "escala": 0.95,
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#8a6a4a",
+    "uniforme": "marinero",
+    "sombrero": null,
+    "audifonos": true
+   },
+   "pos": [
+    -20,
+    -6
+   ],
+   "rot": 180,
+   "cara": "curioso"
+  },
+  "marino_litera": {
+   "set": "camarote_radio",
+   "escala": 0.95,
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#8a6a4a",
+    "uniforme": "marinero",
+    "sombrero": null
+   },
+   "pos": [
+    24,
+    15
+   ],
+   "rot": -20,
+   "cara": "pensando"
+  },
+  "spencer_rayt": {
+   "set": "planta_raytheon",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#6b5646",
+    "estilo_pelo": "calvo",
+    "camisa": "#f4f1ea",
+    "corbata": "#26305e",
+    "pantalon": "#4a4a52",
+    "bata": true
+   },
+   "pos": [
+    0,
+    112
+   ],
+   "rot": 180,
+   "cara": "curioso"
+  },
+  "obrero_a": {
+   "set": "planta_raytheon",
+   "look": {
+    "piel": "#c98e66",
+    "pelo": "#2a1d14",
+    "uniforme": "overol",
+    "camisa": "#c9b48a",
+    "pantalon": "#3f5f85"
+   },
+   "pos": [
+    -26,
+    -25
+   ],
+   "rot": 0,
+   "cara": "pensando"
+  },
+  "obrero_b": {
+   "set": "planta_raytheon",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#4a3020",
+    "uniforme": "overol",
+    "camisa": "#c9b48a",
+    "pantalon": "#3f5f85"
+   },
+   "pos": [
+    14,
+    -25
+   ],
+   "rot": 0
+  },
+  "carga_1": {
+   "set": "planta_raytheon",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#4a3020",
+    "uniforme": "overol",
+    "camisa": "#c9b48a",
+    "pantalon": "#3f5f85"
+   },
+   "pos": [
+    -13,
+    16
+   ],
+   "rot": 0,
+   "cara": "molesto"
+  },
+  "carga_2": {
+   "set": "planta_raytheon",
+   "look": {
+    "piel": "#c98e66",
+    "pelo": "#2a1d14",
+    "uniforme": "overol",
+    "camisa": "#c9b48a",
+    "pantalon": "#3f5f85"
+   },
+   "pos": [
+    13,
+    16
+   ],
+   "rot": 0,
+   "cara": "asustado"
+  },
+  "carga_3": {
+   "set": "planta_raytheon",
+   "look": {
+    "piel": "#f0c4a0",
+    "pelo": "#6b4a2f",
+    "uniforme": "overol",
+    "camisa": "#c9b48a",
+    "pantalon": "#3f5f85"
+   },
+   "pos": [
+    -13,
+    34
+   ],
+   "rot": 0,
+   "cara": "molesto"
+  },
+  "carga_4": {
+   "set": "planta_raytheon",
+   "look": {
+    "piel": "#d9a27a",
+    "pelo": "#2a2a2a",
+    "uniforme": "overol",
+    "camisa": "#c9b48a",
+    "pantalon": "#3f5f85"
+   },
+   "pos": [
+    13,
+    34
+   ],
+   "rot": 0,
+   "cara": "asustado"
+  },
+  "tecnico_a": {
+   "set": "azotea_radar",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#2a1d14",
+    "uniforme": "overol",
+    "camisa": "#c9b48a",
+    "pantalon": "#3f5f85"
+   },
+   "pos": [
+    -14,
+    10
+   ],
+   "rot": 150,
+   "cara": "curioso"
+  },
+  "tecnico_b": {
+   "set": "azotea_radar",
+   "look": {
+    "piel": "#c98e66",
+    "pelo": "#3a2a1c",
+    "uniforme": "overol",
+    "camisa": "#c9b48a",
+    "pantalon": "#3f5f85"
+   },
+   "pos": [
+    18,
+    22
+   ],
+   "rot": -150
+  },
+  "almirante": {
+   "set": "ceremonia_marina",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#d8d8d8",
+    "uniforme": "almirante",
+    "sombrero": "oficial",
+    "bigote": true
+   },
+   "pos": [
+    -7,
+    0
+   ],
+   "rot": 90,
+   "cara": "feliz"
+  },
+  "condecorado": {
+   "set": "ceremonia_marina",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#6b5646",
+    "estilo_pelo": "calvo",
+    "camisa": "#46526a",
+    "corbata": "#26305e",
+    "pantalon": "#4a4a52",
+    "bata": false
+   },
+   "pos": [
+    7,
+    0
+   ],
+   "rot": -90,
+   "cara": "feliz"
+  },
+  "publico_1": {
+   "set": "ceremonia_marina",
+   "look": {
+    "piel": "#c98e66",
+    "pelo": "#2a1d14",
+    "uniforme": "marinero",
+    "sombrero": "marinero"
+   },
+   "pos": [
+    -30,
+    30
+   ],
+   "rot": 150,
+   "cara": "feliz"
+  },
+  "publico_2": {
+   "set": "ceremonia_marina",
+   "look": {
+    "piel": "#f0c4a0",
+    "pelo": "#4a3020",
+    "uniforme": "marinero",
+    "sombrero": "marinero"
+   },
+   "pos": [
+    30,
+    30
+   ],
+   "rot": -150,
+   "cara": "feliz"
+  },
+  "publico_3": {
+   "set": "ceremonia_marina",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#8a6a4a",
+    "uniforme": "marinero",
+    "sombrero": "marinero"
+   },
+   "pos": [
+    -14,
+    34
+   ],
+   "rot": 170,
+   "cara": "risa"
+  },
+  "mama_67": {
+   "set": "cocina_1967",
+   "look": {
+    "piel": "#f0c4a0",
+    "pelo": "#a8743c",
+    "estilo_pelo": "largo",
+    "camisa": "#e8853a",
+    "pantalon": "#8a5a3a",
+    "vestido": true
+   },
+   "pos": [
+    6,
+    -8
+   ],
+   "rot": 0,
+   "cara": "feliz"
+  },
+  "nino_67": {
+   "set": "cocina_1967",
+   "escala": 0.68,
+   "look": {
+    "piel": "#f0c4a0",
+    "pelo": "#a8743c",
+    "camisa": "#3f6fa8",
+    "pantalon": "#5a5f6a"
+   },
+   "pos": [
+    -9,
+    3
+   ],
+   "rot": 10,
+   "cara": "feliz"
+  },
+  "spencer_corte": {
+   "set": "corte_ciencia",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#6b5646",
+    "estilo_pelo": "calvo",
+    "camisa": "#f4f1ea",
+    "corbata": "#26305e",
+    "pantalon": "#4a4a52",
+    "bata": true
+   },
+   "pos": [
+    14,
+    18
+   ],
+   "rot": -50,
+   "cara": "curioso"
+  },
+  "jefe": {
+   "set": "oficina_raytheon",
+   "look": {
+    "piel": "#e0ac84",
+    "pelo": "#2a2a2a",
+    "camisa": "#3a3f4a",
+    "corbata": "#8a2a2a",
+    "pantalon": "#2f333c",
+    "lentes": true
+   },
+   "pos": [
+    0,
+    -12
+   ],
+   "rot": 0,
+   "cara": "neutral"
+  },
+  "spencer_ofi": {
+   "set": "oficina_raytheon",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#6b5646",
+    "estilo_pelo": "calvo",
+    "camisa": "#46526a",
+    "corbata": "#26305e",
+    "pantalon": "#4a4a52",
+    "bata": false
+   },
+   "pos": [
+    30,
+    18
+   ],
+   "rot": -90,
+   "cara": "feliz"
+  },
+  "spencer_cobro": {
+   "set": "oficina_raytheon",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#6b5646",
+    "estilo_pelo": "calvo",
+    "camisa": "#46526a",
+    "corbata": "#26305e",
+    "pantalon": "#4a4a52",
+    "bata": false
+   },
+   "pos": [
+    0,
+    10
+   ],
+   "rot": 180,
+   "cara": "feliz"
+  },
+  "nino_puerta": {
+   "set": "salon_clases",
+   "escala": 0.68,
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#8a6a4a",
+    "camisa": "#c9b48a",
+    "pantalon": "#5a4a3a"
+   },
+   "pos": [
+    14,
+    16
+   ],
+   "rot": 90,
+   "cara": "triste"
+  },
+  "spencer_muro": {
+   "set": "oficina_raytheon",
+   "look": {
+    "piel": "#e8b48f",
+    "pelo": "#6b5646",
+    "estilo_pelo": "calvo",
+    "camisa": "#46526a",
+    "corbata": "#26305e",
+    "pantalon": "#4a4a52",
+    "bata": false
+   },
+   "pos": [
+    -15,
+    -14
+   ],
+   "rot": 34,
+   "cara": "feliz"
+  }
+ },
+ "lineas": [
+  {
+   "tramo": "gancho",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "A chocolate bar melted in Percy Spencer's pocket... and that's how the microwave was born.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer_gancho",
+      "encuadre": "bolsillo",
+      "angulo": 0,
+      "mov": "acerca",
+      "cantidad": 0.3,
+      "f": 1.8
+     },
+     "acciones": [
+      {
+       "efecto": "derretir",
+       "en": [
+        0.0,
+        0.9
+       ],
+       "quien": "spencer_gancho"
+      },
+      {
+       "quien": "spencer_gancho",
+       "hace": "extiende_mano",
+       "en": [
+        0.3,
+        0.95
+       ],
+       "lado": "R"
+      }
+     ]
+    },
+    {
+     "desde": 3,
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer_gancho",
+      "encuadre": "cara",
+      "angulo": 20,
+      "mov": "acerca",
+      "cantidad": 0.4
+     },
+     "acciones": [
+      {
+       "quien": "spencer_gancho",
+       "hace": "reaccion",
+       "en": 0.15,
+       "cara": "sorpresa",
+       "salto": true
+      },
+      {
+       "quien": "spencer_gancho",
+       "hace": "oculta",
+       "en": 1.0
+      }
+     ],
+     "texto": "WHAT?"
+    },
+    {
+     "desde": 8,
+     "plano": {
+      "tipo": "detalle",
+      "punto": "barra",
+      "dist": 44,
+      "angulo": -15,
+      "alto": 4,
+      "elev": 10,
+      "mov": "acerca",
+      "cantidad": 0.3,
+      "f": 6,
+      "lente": 35
+     },
+     "set": "cocina_1967",
+     "acciones": [
+      {
+       "aparece": "microondas_1967",
+       "como": "mw_gancho",
+       "donde": "cocina_1967:barra",
+       "entrada": "seco",
+       "en": 0.0
+      },
+      {
+       "quien": "mama_67",
+       "hace": "agarra",
+       "en": 0.1,
+       "prop": "plato_sandwich",
+       "escala": 1.4
+      },
+      {
+       "quien": "mama_67",
+       "hace": "recibe",
+       "en": [
+        0.1,
+        0.7
+       ]
+      },
+      {
+       "quien": "mama_67",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "risa"
+      },
+      {
+       "quien": "nino_67",
+       "hace": "reaccion",
+       "en": 0.3,
+       "cara": "risa",
+       "salto": true
+      },
+      {
+       "quien": "mama_67",
+       "hace": "suelta",
+       "en": 0.99,
+       "prop": "plato_sandwich"
+      },
+      {
+       "desaparece": "mw_gancho",
+       "en": 1.0
+      }
+     ],
+     "texto": "HOW THE\nMICROWAVE WAS BORN"
+    }
+   ]
+  },
+  {
+   "tramo": "contexto",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "This is the story of Percy Spencer.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "contrapicado",
+      "actor": "spencer",
+      "angulo": -50,
+      "mov": "orbita",
+      "cantidad": 25
+     },
+     "acciones": [
+      {
+       "quien": "spencer",
+       "hace": "camina",
+       "en": [
+        0.0,
+        0.75
+       ],
+       "a": "magnetron_frente"
+      }
+     ]
+    },
+    {
+     "desde": 5,
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer",
+      "encuadre": "cara",
+      "angulo": -25,
+      "mov": "acerca",
+      "cantidad": 0.25
+     },
+     "acciones": [
+      {
+       "quien": "spencer",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": -25,
+       "dur": 5
+      },
+      {
+       "quien": "spencer",
+       "hace": "cara",
+       "en": 0.2,
+       "cara": "feliz"
+      }
+     ],
+     "etiqueta": "Percy Spencer"
+    }
+   ]
+  },
+  {
+   "tramo": "contexto",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "He was born in eighteen ninety-four, in a tiny town in Maine.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "pueblo_aereo",
+      "mov": "baja",
+      "cantidad": 26
+     },
+     "set": "pueblo_maine",
+     "texto": "1894",
+     "año": 1894
+    },
+    {
+     "desde": 6,
+     "plano": {
+      "nombre": "casa",
+      "mov": "acerca",
+      "cantidad": 0.4
+     },
+     "set": "pueblo_maine",
+     "acciones": [
+      {
+       "quien": "mama_maine",
+       "hace": "agarra",
+       "en": 0.0,
+       "prop": "bebe",
+       "hueso": "cuerpo",
+       "pos": [
+        -3.9,
+        15.0,
+        4.6
+       ],
+       "rot3": [
+        0,
+        78,
+        0
+       ],
+       "escala": 0.9
+      },
+      {
+       "quien": "mama_maine",
+       "hace": "arrulla",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "texto": "MAINE, USA",
+     "año": 1894
+    }
+   ]
+  },
+  {
+   "tramo": "contexto",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "His father died when he was a baby, and at twelve he left school to work in a textile mill.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "detalle",
+      "punto": "lapida",
+      "dist": 42,
+      "angulo": -8,
+      "alto": 8,
+      "elev": 4,
+      "mov": "acerca",
+      "cantidad": 0.25,
+      "f": 6,
+      "lente": 35
+     },
+     "set": "pueblo_maine",
+     "acciones": [
+      {
+       "quien": "mama_lapida",
+       "hace": "agarra",
+       "en": 0.0,
+       "prop": "bebe",
+       "hueso": "cuerpo",
+       "pos": [
+        -3.9,
+        15.0,
+        4.6
+       ],
+       "rot3": [
+        0,
+        78,
+        0
+       ],
+       "escala": 0.9
+      },
+      {
+       "quien": "mama_lapida",
+       "hace": "arrulla",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "año": 1894
+    },
+    {
+     "desde": 8,
+     "plano": {
+      "nombre": "salon_general",
+      "mov": "acerca",
+      "cantidad": 0.3
+     },
+     "set": "salon_clases",
+     "acciones": [
+      {
+       "quien": "nino_escuela",
+       "hace": "sienta",
+       "en": 0.0
+      },
+      {
+       "quien": "maestro",
+       "hace": "senala",
+       "en": 0.1
+      },
+      {
+       "aparece": "libros",
+       "donde": "salon_clases:libros_pupitre",
+       "entrada": "seco",
+       "escala": 0.55,
+       "en": 0.0
+      }
+     ],
+     "texto": "AGE 12",
+     "año": 1906
+    },
+    {
+     "desde": 11,
+     "plano": {
+      "nombre": "salon_puerta",
+      "mov": "acerca",
+      "cantidad": 0.25
+     },
+     "set": "salon_clases",
+     "acciones": [
+      {
+       "quien": "nino_escuela",
+       "hace": "oculta",
+       "en": 0.0
+      },
+      {
+       "quien": "nino_puerta",
+       "hace": "muestra",
+       "en": 0.0
+      },
+      {
+       "quien": "nino_puerta",
+       "hace": "camina",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "a": [
+        34,
+        14
+       ]
+      },
+      {
+       "quien": "maestro",
+       "hace": "gira",
+       "en": 0.1,
+       "grados": 70,
+       "dur": 6
+      }
+     ],
+     "texto": "BYE, SCHOOL",
+     "icono": "x",
+     "año": 1906
+    },
+    {
+     "desde": 14,
+     "plano": {
+      "nombre": "telas_general",
+      "mov": "acerca",
+      "cantidad": 0.3
+     },
+     "set": "fabrica_telas",
+     "acciones": [
+      {
+       "quien": "nino_telar",
+       "hace": "operar",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "año": 1906
+    },
+    {
+     "desde": 17,
+     "plano": {
+      "tipo": "actor",
+      "actor": "capataz",
+      "encuadre": "cuerpo",
+      "angulo": -30,
+      "mov": "lateral",
+      "cantidad": 6
+     },
+     "set": "fabrica_telas",
+     "acciones": [
+      {
+       "quien": "nino_telar",
+       "hace": "operar",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "capataz",
+       "hace": "senala",
+       "en": 0.15,
+       "lado": "L"
+      },
+      {
+       "quien": "capataz",
+       "hace": "habla",
+       "en": [
+        0.1,
+        0.9
+       ]
+      }
+     ],
+     "texto": "TEXTILE MILL",
+     "año": 1906
+    }
+   ]
+  },
+  {
+   "tramo": "contexto",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "At sixteen, he offered to wire a paper mill for electricity, without knowing anything about electricity.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "papel_general",
+      "mov": "acerca",
+      "cantidad": 0.25
+     },
+     "set": "fabrica_papel",
+     "acciones": [
+      {
+       "quien": "dueno",
+       "hace": "habla",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "texto": "AGE 16",
+     "año": 1910
+    },
+    {
+     "desde": 2,
+     "plano": {
+      "tipo": "actor",
+      "actor": "joven_papel",
+      "encuadre": "cuerpo",
+      "angulo": -20,
+      "mov": "acerca",
+      "cantidad": 0.3
+     },
+     "set": "fabrica_papel",
+     "acciones": [
+      {
+       "quien": "joven_papel",
+       "hace": "levanta_mano",
+       "en": [
+        0.0,
+        0.9
+       ]
+      },
+      {
+       "quien": "joven_papel",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "feliz"
+      }
+     ],
+     "año": 1910
+    },
+    {
+     "desde": 6,
+     "plano": {
+      "nombre": "papel_general",
+      "mov": "lateral",
+      "cantidad": 10
+     },
+     "set": "fabrica_papel",
+     "acciones": [
+      {
+       "quien": "joven_papel",
+       "hace": "camina",
+       "en": [
+        0.0,
+        0.5
+       ],
+       "a": [
+        26,
+        12
+       ]
+      },
+      {
+       "quien": "joven_papel",
+       "hace": "camina",
+       "a": "pie_escalera",
+       "en": [
+        0.5,
+        0.95
+       ]
+      }
+     ],
+     "texto": "ELECTRICITY",
+     "año": 1910
+    },
+    {
+     "desde": 11,
+     "plano": {
+      "tipo": "detalle",
+      "punto": [
+       24,
+       26,
+       -18
+      ],
+      "dist": 40,
+      "angulo": -25,
+      "alto": 0,
+      "elev": -8,
+      "mov": "sube",
+      "cantidad": 6,
+      "f": 5,
+      "lente": 35
+     },
+     "set": "fabrica_papel",
+     "acciones": [
+      {
+       "quien": "joven_papel",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": 180,
+       "dur": 3
+      },
+      {
+       "quien": "joven_papel",
+       "hace": "sube_escalera",
+       "en": [
+        0.1,
+        0.9
+       ],
+       "alto": 15
+      },
+      {
+       "quien": "joven_papel",
+       "hace": "cara",
+       "en": 0.3,
+       "cara": "asustado"
+      }
+     ],
+     "etiqueta": "Knew nothing",
+     "año": 1910
+    },
+    {
+     "desde": 14,
+     "plano": {
+      "tipo": "detalle",
+      "punto": "foco",
+      "dist": 32,
+      "angulo": -50,
+      "alto": 0,
+      "elev": -8,
+      "mov": "acerca",
+      "cantidad": 0.35,
+      "f": 5,
+      "lente": 35
+     },
+     "set": "fabrica_papel",
+     "acciones": [
+      {
+       "efecto": "chispazo",
+       "en": 0.05,
+       "donde": "cables",
+       "n": 18
+      },
+      {
+       "efecto": "encender",
+       "en": 0.45,
+       "objeto": "foco_papel"
+      },
+      {
+       "quien": "joven_papel",
+       "hace": "cara",
+       "en": 0.5,
+       "cara": "risa"
+      },
+      {
+       "quien": "dueno",
+       "hace": "aplaude",
+       "en": [
+        0.5,
+        1.0
+       ]
+      },
+      {
+       "quien": "dueno",
+       "hace": "cara",
+       "en": 0.5,
+       "cara": "feliz"
+      }
+     ],
+     "año": 1910
+    }
+   ]
+  },
+  {
+   "tramo": "contexto",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Then he joined the Navy as a radio operator, and on his shifts he taught himself trigonometry and calculus.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "detalle",
+      "punto": "documento",
+      "dist": 33,
+      "angulo": 62,
+      "alto": 4,
+      "elev": 6,
+      "mov": "acerca",
+      "cantidad": 0.25,
+      "f": 6,
+      "lente": 35
+     },
+     "set": "oficina_marina",
+     "acciones": [
+      {
+       "quien": "oficial",
+       "hace": "sienta",
+       "en": 0.0
+      },
+      {
+       "quien": "recluta",
+       "hace": "agarra",
+       "en": 0.0,
+       "prop": "pluma"
+      },
+      {
+       "aparece": "papel_firmar",
+       "donde": "documento",
+       "entrada": "seco",
+       "en": 0.0
+      },
+      {
+       "quien": "recluta",
+       "hace": "firmar",
+       "en": [
+        0.05,
+        0.6
+       ]
+      },
+      {
+       "quien": "oficial",
+       "hace": "sellar",
+       "en": [
+        0.55,
+        1.0
+       ]
+      }
+     ],
+     "texto": "THE NAVY",
+     "año": 1912
+    },
+    {
+     "desde": 3,
+     "plano": {
+      "nombre": "barco_general",
+      "mov": "orbita",
+      "cantidad": 25
+     },
+     "set": "barco_marina",
+     "acciones": [
+      {
+       "quien": "marino_a",
+       "hace": "saludo",
+       "en": [
+        0.0,
+        0.8
+       ]
+      },
+      {
+       "quien": "marino_b",
+       "hace": "operar",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "año": 1912
+    },
+    {
+     "desde": 5,
+     "plano": {
+      "tipo": "detalle",
+      "punto": "radio",
+      "dist": 36,
+      "angulo": 60,
+      "alto": 4,
+      "elev": 8,
+      "mov": "acerca",
+      "cantidad": 0.3,
+      "f": 6,
+      "lente": 35
+     },
+     "set": "camarote_radio",
+     "acciones": [
+      {
+       "quien": "marino_radio",
+       "hace": "sienta",
+       "en": 0.0
+      },
+      {
+       "quien": "marino_radio",
+       "hace": "teclear",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "texto": "RADIO OPERATOR",
+     "noche": true,
+     "año": 1912
+    },
+    {
+     "desde": 9,
+     "plano": {
+      "tipo": "actor",
+      "actor": "marino_litera",
+      "encuadre": "cuerpo",
+      "angulo": 35,
+      "mov": "acerca",
+      "cantidad": 0.25,
+      "f": 5
+     },
+     "set": "camarote_radio",
+     "acciones": [
+      {
+       "quien": "marino_litera",
+       "hace": "agarra",
+       "prop": "libro_abierto",
+       "hueso": "cuerpo",
+       "pos": [
+        0,
+        15.6,
+        7.0
+       ],
+       "rot3": [
+        -52,
+        0,
+        0
+       ],
+       "en": 0.0
+      },
+      {
+       "quien": "marino_litera",
+       "hace": "sienta",
+       "en": 0.0
+      },
+      {
+       "quien": "marino_litera",
+       "hace": "leer",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "noche": true,
+     "año": 1912
+    },
+    {
+     "desde": 13,
+     "plano": {
+      "tipo": "actor",
+      "actor": "marino_litera",
+      "encuadre": "cuerpo",
+      "angulo": -25,
+      "mov": "acerca",
+      "cantidad": 0.3,
+      "f": 5
+     },
+     "set": "camarote_radio",
+     "acciones": [
+      {
+       "quien": "marino_litera",
+       "hace": "leer",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "aparece": "libros",
+       "donde": "libros_litera",
+       "cae": true,
+       "son": "aterriza",
+       "escala": 0.6,
+       "en": 0.25
+      }
+     ],
+     "texto": "TRIGONOMETRY\n& CALCULUS",
+     "noche": true,
+     "año": 1912
+    }
+   ]
+  },
+  {
+   "tramo": "contexto",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "After the war, he joined Raytheon, a company that built radar equipment.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "porton_ext",
+      "mov": "acerca",
+      "cantidad": 0.3
+     },
+     "set": "planta_raytheon",
+     "acciones": [
+      {
+       "quien": "spencer_rayt",
+       "hace": "camina",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "a": [
+        -8,
+        62
+       ]
+      }
+     ],
+     "texto": "RAYTHEON"
+    },
+    {
+     "desde": 3,
+     "plano": {
+      "nombre": "planta_general",
+      "mov": "lateral",
+      "cantidad": 8
+     },
+     "set": "planta_raytheon",
+     "acciones": [
+      {
+       "quien": "spencer_rayt",
+       "hace": "camina",
+       "en": [
+        0.0,
+        0.9
+       ],
+       "a": [
+        -14,
+        30
+       ]
+      },
+      {
+       "quien": "obrero_a",
+       "hace": "operar",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "obrero_b",
+       "hace": "operar",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    },
+    {
+     "desde": 6,
+     "plano": {
+      "nombre": "azotea_general",
+      "mov": "orbita",
+      "cantidad": 25
+     },
+     "set": "azotea_radar",
+     "acciones": [
+      {
+       "gira_objeto": "antena_radar",
+       "vueltas": 1.5,
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "tecnico_a",
+       "hace": "operar",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "tecnico_b",
+       "hace": "senala",
+       "en": 0.1,
+       "alto": -2.2
+      }
+     ],
+     "texto": "RADAR"
+    }
+   ]
+  },
+  {
+   "tramo": "contexto",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "In World War Two, he figured out how to mass-produce magnetrons, the heart of radar.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "obrero_a",
+      "encuadre": "cuerpo",
+      "angulo": -25,
+      "mov": "acerca",
+      "cantidad": 0.3,
+      "f": 5
+     },
+     "set": "planta_raytheon",
+     "acciones": [
+      {
+       "quien": "obrero_a",
+       "hace": "operar",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "obrero_a",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "pensando"
+      },
+      {
+       "aparece": "magnetron_mini",
+       "donde": [
+        -26,
+        12.5,
+        -12
+       ],
+       "cae": true,
+       "son": "aterriza",
+       "escala": 1.0,
+       "en": 0.3
+      }
+     ],
+     "texto": "WORLD\nWAR II"
+    },
+    {
+     "desde": 4,
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer_rayt",
+      "encuadre": "cuerpo",
+      "angulo": -25,
+      "mov": "acerca",
+      "cantidad": 0.3
+     },
+     "set": "planta_raytheon",
+     "acciones": [
+      {
+       "quien": "spencer_rayt",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": -35,
+       "dur": 5
+      },
+      {
+       "quien": "spencer_rayt",
+       "hace": "senala",
+       "en": 0.2,
+       "lado": "L"
+      },
+      {
+       "quien": "spencer_rayt",
+       "hace": "cara",
+       "en": 0.2,
+       "cara": "feliz"
+      }
+     ]
+    },
+    {
+     "desde": 8,
+     "plano": {
+      "nombre": "linea",
+      "mov": "lateral",
+      "cantidad": 14
+     },
+     "set": "planta_raytheon",
+     "acciones": [
+      {
+       "flujo": "magnetron_mini",
+       "desde": "linea_ini",
+       "a": "linea_fin",
+       "n": 14,
+       "cada": 7,
+       "viaje": 60,
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "obrero_b",
+       "hace": "operar",
+       "en": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "texto": "MASS PRODUCED"
+    },
+    {
+     "desde": 11,
+     "plano": {
+      "tipo": "actor",
+      "actor": "tecnico_a",
+      "encuadre": "cuerpo",
+      "angulo": -60,
+      "mov": "acerca",
+      "cantidad": 0.3,
+      "f": 5
+     },
+     "set": "azotea_radar",
+     "acciones": [
+      {
+       "gira_objeto": "antena_radar",
+       "vueltas": 1,
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "tecnico_a",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": -50,
+       "dur": 4
+      },
+      {
+       "quien": "tecnico_a",
+       "hace": "agarra",
+       "en": 0.0,
+       "prop": "magnetron_mini"
+      },
+      {
+       "quien": "tecnico_a",
+       "hace": "entrega",
+       "en": [
+        0.1,
+        0.7
+       ]
+      }
+     ],
+     "texto": "MAGNETRON"
+    }
+   ]
+  },
+  {
+   "tramo": "contexto",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "And the Navy gave him an award for it.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "ceremonia_general",
+      "mov": "acerca",
+      "cantidad": 0.3
+     },
+     "set": "ceremonia_marina",
+     "acciones": [
+      {
+       "quien": "publico_1",
+       "hace": "saludo",
+       "en": [
+        0.0,
+        0.8
+       ]
+      },
+      {
+       "quien": "publico_2",
+       "hace": "saludo",
+       "en": [
+        0.0,
+        0.8
+       ]
+      }
+     ],
+     "etiqueta": "Navy award"
+    },
+    {
+     "desde": 3,
+     "plano": {
+      "tipo": "detalle",
+      "punto": [
+       0,
+       20,
+       0
+      ],
+      "dist": 26,
+      "angulo": 15,
+      "alto": 0,
+      "elev": 2,
+      "mov": "acerca",
+      "cantidad": 0.2,
+      "f": 6,
+      "lente": 35
+     },
+     "set": "ceremonia_marina",
+     "acciones": [
+      {
+       "quien": "almirante",
+       "hace": "agarra",
+       "en": 0.0,
+       "prop": "medalla",
+       "escala": 0.55
+      },
+      {
+       "quien": "almirante",
+       "hace": "entrega",
+       "en": [
+        0.05,
+        0.7
+       ]
+      },
+      {
+       "quien": "almirante",
+       "hace": "suelta",
+       "en": 0.75,
+       "prop": "medalla"
+      },
+      {
+       "quien": "condecorado",
+       "hace": "cara",
+       "en": 0.7,
+       "cara": "risa"
+      }
+     ]
+    },
+    {
+     "desde": 5,
+     "plano": {
+      "tipo": "detalle",
+      "punto": [
+       -14,
+       22,
+       34
+      ],
+      "dist": 46,
+      "angulo": 180,
+      "alto": 0,
+      "elev": 12,
+      "lente": 35,
+      "f": 6,
+      "mov": "acerca",
+      "cantidad": 0.2
+     },
+     "set": "ceremonia_marina",
+     "acciones": [
+      {
+       "quien": "publico_1",
+       "hace": "aplaude",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "publico_2",
+       "hace": "aplaude",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "publico_3",
+       "hace": "aplaude",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "almirante",
+       "hace": "saludo",
+       "en": [
+        0.0,
+        0.9
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "One day, standing next to a running magnetron, he felt something strange in his pocket.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer",
+      "encuadre": "cuerpo",
+      "angulo": 20,
+      "mov": "acerca",
+      "cantidad": 0.2
+     },
+     "acciones": [
+      {
+       "quien": "spencer",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": 10,
+       "dur": 6
+      }
+     ]
+    },
+    {
+     "desde": 5,
+     "plano": {
+      "nombre": "magnetron",
+      "mov": "lateral",
+      "cantidad": 14
+     },
+     "acciones": [
+      {
+       "efecto": "encender",
+       "en": 0.1,
+       "objeto": "tubo"
+      }
+     ]
+    },
+    {
+     "desde": 8,
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer",
+      "encuadre": "cara",
+      "angulo": 10,
+      "mov": "acerca",
+      "cantidad": 0.3
+     },
+     "acciones": [
+      {
+       "quien": "spencer",
+       "hace": "cara",
+       "en": 0.2,
+       "cara": "curioso"
+      },
+      {
+       "quien": "spencer",
+       "hace": "extiende_mano",
+       "en": [
+        0.3,
+        0.95
+       ],
+       "lado": "R"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "His chocolate bar was melting.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer",
+      "encuadre": "bolsillo",
+      "angulo": 0,
+      "mov": "acerca",
+      "cantidad": 0.25,
+      "f": 1.8
+     },
+     "acciones": [
+      {
+       "efecto": "derretir",
+       "en": [
+        0.0,
+        0.9
+       ],
+       "quien": "spencer"
+      }
+     ]
+    },
+    {
+     "desde": 3,
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer",
+      "encuadre": "cara",
+      "angulo": -10,
+      "mov": "aleja",
+      "cantidad": 0.2
+     },
+     "acciones": [
+      {
+       "quien": "spencer",
+       "hace": "reaccion",
+       "en": 0.15,
+       "cara": "sorpresa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "As the story goes, he didn't get mad: he went to get some corn.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer",
+      "encuadre": "cara",
+      "angulo": 20,
+      "mov": "lateral",
+      "cantidad": 5
+     },
+     "acciones": [
+      {
+       "quien": "spencer",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "pensando"
+      },
+      {
+       "quien": "spencer",
+       "hace": "cara",
+       "en": 0.7,
+       "cara": "feliz"
+      }
+     ]
+    },
+    {
+     "desde": 8,
+     "plano": {
+      "nombre": "lab_general",
+      "mov": "lateral",
+      "cantidad": 12
+     },
+     "acciones": [
+      {
+       "quien": "spencer",
+       "hace": "camina",
+       "en": [
+        0.0,
+        0.9
+       ],
+       "a": [
+        30,
+        8
+       ]
+      }
+     ],
+     "texto": "CORN"
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "He put it in front of the magnetron, and the kernels popped all over the lab, like little white clouds.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer",
+      "encuadre": "cuerpo",
+      "angulo": 30,
+      "mov": "orbita",
+      "cantidad": 20
+     },
+     "acciones": [
+      {
+       "quien": "spencer",
+       "hace": "agarra",
+       "en": 0.0,
+       "prop": "bolsa_maiz",
+       "hueso": "cuerpo",
+       "pos": [
+        0,
+        12.2,
+        6.8
+       ]
+      },
+      {
+       "quien": "spencer",
+       "hace": "carga",
+       "en": [
+        0.0,
+        0.75
+       ]
+      },
+      {
+       "quien": "spencer",
+       "hace": "camina",
+       "en": [
+        0.0,
+        0.75
+       ],
+       "a": "magnetron_frente",
+       "brazos": false
+      },
+      {
+       "quien": "spencer",
+       "hace": "gira",
+       "en": 0.75,
+       "grados": -147,
+       "dur": 4
+      }
+     ]
+    },
+    {
+     "desde": 9,
+     "plano": {
+      "tipo": "detalle",
+      "punto": "boca",
+      "dist": 20,
+      "angulo": -40,
+      "alto": 4,
+      "elev": 8,
+      "mov": "acerca",
+      "cantidad": 0.4,
+      "f": 5
+     },
+     "acciones": [
+      {
+       "quien": "spencer",
+       "hace": "suelta",
+       "en": 0.0,
+       "prop": "bolsa_maiz"
+      },
+      {
+       "aparece": "bolsa_palomitas",
+       "donde": "boca",
+       "entrada": "seco",
+       "en": 0.0
+      },
+      {
+       "efecto": "palomitas",
+       "en": [
+        0.1,
+        1.0
+       ],
+       "donde": "boca"
+      }
+     ]
+    },
+    {
+     "desde": 12,
+     "plano": {
+      "nombre": "mesa",
+      "mov": "orbita",
+      "cantidad": 25
+     },
+     "acciones": [
+      {
+       "efecto": "palomitas",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "boca"
+      },
+      {
+       "quien": "spencer",
+       "hace": "reaccion",
+       "en": 0.2,
+       "cara": "risa",
+       "salto": true,
+       "brazos": 1.6
+      },
+      {
+       "quien": "colega",
+       "hace": "reaccion",
+       "en": 0.4,
+       "cara": "sorpresa"
+      }
+     ]
+    },
+    {
+     "desde": 16,
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer",
+      "encuadre": "cuerpo",
+      "angulo": -30,
+      "mov": "acerca",
+      "cantidad": 0.35,
+      "f": 5
+     },
+     "acciones": [
+      {
+       "efecto": "palomitas",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "boca"
+      },
+      {
+       "quien": "spencer",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": -30,
+       "dur": 5
+      },
+      {
+       "quien": "spencer",
+       "hace": "come",
+       "en": [
+        0.15,
+        1.0
+       ]
+      },
+      {
+       "quien": "spencer",
+       "hace": "cara",
+       "en": 0.05,
+       "cara": "risa"
+      }
+     ],
+     "texto": "LITTLE WHITE\nCLOUDS"
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Then he tried an egg inside a kettle.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer",
+      "encuadre": "cuerpo",
+      "angulo": -45,
+      "mov": "acerca",
+      "cantidad": 0.3,
+      "f": 5
+     },
+     "acciones": [
+      {
+       "quien": "spencer",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": -45,
+       "dur": 5
+      },
+      {
+       "quien": "spencer",
+       "hace": "agarra",
+       "en": 0.05,
+       "prop": "huevo_mano",
+       "escala": 0.9
+      },
+      {
+       "quien": "spencer",
+       "hace": "extiende_mano",
+       "en": [
+        0.1,
+        0.85
+       ]
+      },
+      {
+       "quien": "spencer",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "curioso"
+      }
+     ],
+     "texto": "AN EGG"
+    },
+    {
+     "desde": 5,
+     "plano": {
+      "tipo": "detalle",
+      "punto": "boca",
+      "dist": 22,
+      "angulo": -30,
+      "alto": 3,
+      "elev": 7,
+      "mov": "acerca",
+      "cantidad": 0.4,
+      "f": 5,
+      "lente": 35
+     },
+     "acciones": [
+      {
+       "quien": "spencer",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": -147,
+       "dur": 4
+      },
+      {
+       "desaparece": "bolsa_palomitas",
+       "en": 0.0
+      },
+      {
+       "quien": "spencer",
+       "hace": "pone",
+       "en": [
+        0.0,
+        0.55
+       ]
+      },
+      {
+       "quien": "spencer",
+       "hace": "suelta",
+       "en": 0.5,
+       "prop": "huevo_mano"
+      },
+      {
+       "aparece": "tetera",
+       "donde": "boca",
+       "en": 0.5
+      },
+      {
+       "quien": "spencer",
+       "hace": "brazos_abajo",
+       "en": 0.75
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "A skeptical coworker leaned in to see what was going on...",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "lab_general",
+      "tipo": "actor",
+      "mov": "lateral",
+      "cantidad": 14
+     },
+     "acciones": [
+      {
+       "quien": "colega",
+       "hace": "camina",
+       "en": [
+        0.0,
+        0.8
+       ],
+       "a": [
+        -12,
+        3
+       ]
+      },
+      {
+       "quien": "colega",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "molesto"
+      }
+     ],
+     "etiqueta": "The skeptical coworker"
+    },
+    {
+     "desde": 3,
+     "plano": {
+      "tipo": "detalle",
+      "punto": "boca",
+      "dist": 15,
+      "angulo": 150,
+      "alto": 10,
+      "elev": 3,
+      "mov": "acerca",
+      "cantidad": 0.3,
+      "f": 5,
+      "lente": 28
+     },
+     "acciones": [
+      {
+       "quien": "colega",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": 180,
+       "dur": 6
+      },
+      {
+       "quien": "colega",
+       "hace": "asoma",
+       "en": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tramo": "escalada",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "and the egg exploded in his face.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "colega",
+      "encuadre": "cara",
+      "angulo": -35,
+      "mov": "aleja",
+      "cantidad": 0.25
+     },
+     "acciones": [
+      {
+       "quien": "colega",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": -35,
+       "dur": 3
+      },
+      {
+       "efecto": "explotar",
+       "en": 0.12,
+       "donde": "boca"
+      },
+      {
+       "quien": "colega",
+       "hace": "reaccion",
+       "en": 0.2,
+       "cara": "cara_huevo"
+      },
+      {
+       "quien": "spencer",
+       "hace": "reaccion",
+       "en": 0.5,
+       "cara": "risa"
+      }
+     ],
+     "texto": "BOOM!"
+    }
+   ]
+  },
+  {
+   "tramo": "explicacion",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Why does this happen? Microwaves make the water inside food vibrate.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer",
+      "encuadre": "cuerpo",
+      "angulo": -30,
+      "mov": "aleja",
+      "cantidad": 0.2
+     },
+     "acciones": [
+      {
+       "quien": "spencer",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": -30,
+       "dur": 5
+      },
+      {
+       "quien": "spencer",
+       "hace": "senala",
+       "en": 0.2,
+       "lado": "R"
+      },
+      {
+       "quien": "spencer",
+       "hace": "cara",
+       "en": 0.2,
+       "cara": "curioso"
+      },
+      {
+       "quien": "colega",
+       "hace": "camina",
+       "en": [
+        0.0,
+        0.9
+       ],
+       "a": [
+        -44,
+        12
+       ]
+      }
+     ],
+     "texto": "WHY?",
+     "noche": false
+    },
+    {
+     "desde": 4,
+     "plano": {
+      "tipo": "detalle",
+      "punto": "boca",
+      "dist": 30,
+      "angulo": -75,
+      "alto": 6,
+      "elev": 6,
+      "mov": "orbita",
+      "cantidad": 14,
+      "f": 6,
+      "lente": 35
+     },
+     "acciones": [
+      {
+       "efecto": "ondas",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "boca"
+      }
+     ],
+     "texto": "MICROWAVES",
+     "noche": true
+    },
+    {
+     "desde": 6,
+     "plano": {
+      "tipo": "detalle",
+      "punto": "corte_ciencia:centro",
+      "dist": 66,
+      "angulo": 8,
+      "alto": 16,
+      "elev": 2,
+      "mov": "acerca",
+      "cantidad": 0.2,
+      "f": 8,
+      "lente": 35
+     },
+     "set": "corte_ciencia",
+     "acciones": [
+      {
+       "fondo": "#26305e",
+       "escenario": "corte",
+       "en": 0.0
+      },
+      {
+       "aparece": "sandwich_corte",
+       "donde": "centro",
+       "escala": 1.3,
+       "entrada": "seco",
+       "en": 0.0
+      },
+      {
+       "quien": "spencer_corte",
+       "hace": "senala",
+       "en": 0.1,
+       "lado": "R",
+       "alto": -1.2
+      },
+      {
+       "efecto": "agua_vibra",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "corte_ciencia:centro",
+       "grande": true,
+       "alto": 15,
+       "z": 12,
+       "amp": 0.8,
+       "radio": 2.4,
+       "lado": 1.5
+      }
+     ],
+     "texto": "WATER",
+     "noche": false
+    }
+   ]
+  },
+  {
+   "tramo": "explicacion",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "That vibration turns into heat.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "detalle",
+      "punto": "corte_ciencia:centro",
+      "dist": 46,
+      "angulo": -14,
+      "alto": 16,
+      "elev": 2,
+      "mov": "acerca",
+      "cantidad": 0.25,
+      "f": 8,
+      "lente": 35
+     },
+     "set": "corte_ciencia",
+     "acciones": [
+      {
+       "efecto": "agua_vibra",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "corte_ciencia:centro",
+       "grande": true,
+       "alto": 15,
+       "z": 12,
+       "amp": 2.2,
+       "radio": 2.4,
+       "lado": 1.5
+      },
+      {
+       "fondo": "#d8343f",
+       "escenario": "corte",
+       "en": 0.45
+      },
+      {
+       "quien": "spencer_corte",
+       "hace": "abanica",
+       "en": [
+        0.4,
+        1.0
+       ]
+      },
+      {
+       "quien": "spencer_corte",
+       "hace": "cara",
+       "en": 0.4,
+       "cara": "asustado"
+      }
+     ],
+     "texto": "VIBRATION = HEAT",
+     "noche": false
+    }
+   ]
+  },
+  {
+   "tramo": "explicacion",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "And in the egg, the water turns to steam, it has nowhere to go... and boom!",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "detalle",
+      "punto": "corte_ciencia:centro",
+      "dist": 62,
+      "angulo": 6,
+      "alto": 16,
+      "elev": 2,
+      "mov": "acerca",
+      "cantidad": 0.2,
+      "f": 8,
+      "lente": 35
+     },
+     "set": "corte_ciencia",
+     "acciones": [
+      {
+       "desaparece": "sandwich_corte",
+       "en": 0.0
+      },
+      {
+       "fondo": "#26305e",
+       "escenario": "corte",
+       "en": 0.0
+      },
+      {
+       "aparece": "huevo_corte",
+       "donde": "centro",
+       "escala": 1.2,
+       "entrada": "seco",
+       "en": 0.0
+      },
+      {
+       "quien": "spencer_corte",
+       "hace": "senala",
+       "en": 0.1,
+       "lado": "R",
+       "alto": -1.2
+      },
+      {
+       "quien": "spencer_corte",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "curioso"
+      },
+      {
+       "efecto": "agua_vibra",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "corte_ciencia:centro",
+       "grande": true,
+       "alto": 16,
+       "z": 8,
+       "amp": 2.0,
+       "radio": 2.2,
+       "lado": 1.3
+      }
+     ],
+     "texto": "WATER → STEAM",
+     "noche": false
+    },
+    {
+     "desde": 9,
+     "plano": {
+      "tipo": "detalle",
+      "punto": "corte_ciencia:centro",
+      "dist": 50,
+      "angulo": 18,
+      "alto": 16,
+      "elev": 2,
+      "mov": "lateral",
+      "cantidad": 8,
+      "f": 8,
+      "lente": 35
+     },
+     "set": "corte_ciencia",
+     "acciones": [
+      {
+       "quien": "spencer_corte",
+       "hace": "camina",
+       "en": [
+        0.0,
+        0.8
+       ],
+       "a": [
+        9,
+        22
+       ]
+      },
+      {
+       "quien": "spencer_corte",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "asustado"
+      },
+      {
+       "efecto": "agua_vibra",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "donde": "corte_ciencia:centro",
+       "grande": true,
+       "alto": 16,
+       "z": 8,
+       "amp": 3.4,
+       "radio": 2.2,
+       "lado": 1.3
+      }
+     ],
+     "texto": "NO WAY OUT",
+     "icono": "x",
+     "noche": false
+    },
+    {
+     "desde": 14,
+     "plano": {
+      "tipo": "detalle",
+      "punto": "corte_ciencia:centro",
+      "dist": 56,
+      "angulo": 6,
+      "alto": 16,
+      "elev": 2,
+      "mov": "aleja",
+      "cantidad": 0.2,
+      "f": 8,
+      "lente": 35
+     },
+     "set": "corte_ciencia",
+     "acciones": [
+      {
+       "efecto": "explotar",
+       "en": 0.06,
+       "donde": "corte_ciencia:centro",
+       "alto": 16,
+       "n": 70
+      },
+      {
+       "desaparece": "huevo_corte",
+       "en": 0.08
+      },
+      {
+       "quien": "spencer_corte",
+       "hace": "cubrirse",
+       "en": 0.05
+      },
+      {
+       "quien": "spencer_corte",
+       "hace": "cara",
+       "en": 0.05,
+       "cara": "asustado"
+      },
+      {
+       "fondo": "#e8853a",
+       "escenario": "corte",
+       "en": 0.08
+      }
+     ],
+     "texto": "BOOM!",
+     "noche": false
+    }
+   ]
+  },
+  {
+   "tramo": "consecuencia",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "In nineteen forty-five, Raytheon patented the idea.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "raytheon_oficina",
+      "mov": "acerca",
+      "cantidad": 0.3
+     },
+     "set": "oficina_raytheon",
+     "acciones": [
+      {
+       "quien": "jefe",
+       "hace": "sienta",
+       "en": 0.0
+      },
+      {
+       "quien": "spencer_ofi",
+       "hace": "camina",
+       "en": [
+        0.0,
+        0.85
+       ],
+       "a": [
+        16,
+        14
+       ]
+      }
+     ],
+     "texto": "1945",
+     "año": 1945
+    },
+    {
+     "desde": 3,
+     "plano": {
+      "tipo": "detalle",
+      "punto": "doc_raytheon",
+      "dist": 30,
+      "angulo": -60,
+      "alto": 5,
+      "elev": 6,
+      "mov": "acerca",
+      "cantidad": 0.25,
+      "f": 6,
+      "lente": 35
+     },
+     "set": "oficina_raytheon",
+     "acciones": [
+      {
+       "efecto": "sellar",
+       "en": 0.4,
+       "donde": "doc_raytheon"
+      },
+      {
+       "quien": "jefe",
+       "hace": "sellar",
+       "en": [
+        0.1,
+        0.75
+       ]
+      },
+      {
+       "quien": "spencer_ofi",
+       "hace": "reaccion",
+       "en": 0.55,
+       "cara": "risa",
+       "brazos": 0.9
+      }
+     ],
+     "texto": "PATENT",
+     "icono": "check",
+     "año": 1945
+    }
+   ]
+  },
+  {
+   "tramo": "consecuencia",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Two years later, it was selling the first microwave oven.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "actor",
+      "actor": "vendedor",
+      "encuadre": "cara",
+      "angulo": 35,
+      "mov": "acerca",
+      "cantidad": 0.3
+     },
+     "set": "cocina_1947",
+     "acciones": [
+      {
+       "quien": "vendedor",
+       "hace": "habla",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "vendedor",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "feliz"
+      }
+     ],
+     "texto": "1947",
+     "año": 1947
+    },
+    {
+     "desde": 3,
+     "plano": {
+      "nombre": "cocina_general",
+      "mov": "acerca",
+      "cantidad": 0.25
+     },
+     "set": "cocina_1947",
+     "acciones": [
+      {
+       "aparece": "microondas_antiguo",
+       "donde": "horno",
+       "en": 0.1
+      },
+      {
+       "quien": "vendedor",
+       "hace": "presenta",
+       "en": 0.2,
+       "lado": "L"
+      },
+      {
+       "quien": "chef",
+       "hace": "reaccion",
+       "en": 0.45,
+       "cara": "sorpresa"
+      }
+     ],
+     "año": 1947
+    }
+   ]
+  },
+  {
+   "tramo": "consecuencia",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "It was almost six feet tall, weighed about seven hundred and fifty pounds, and was cooled with water.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "contrapicado",
+      "punto": "horno_top",
+      "dist": 38,
+      "angulo": -10,
+      "mov": "orbita",
+      "cantidad": 25,
+      "lente": 24
+     },
+     "set": "cocina_1947",
+     "acciones": [
+      {
+       "quien": "chef",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": -35,
+       "dur": 6
+      },
+      {
+       "quien": "chef",
+       "hace": "reaccion",
+       "en": 0.25,
+       "cara": "sorpresa"
+      }
+     ],
+     "texto": "6 FEET",
+     "año": 1947
+    },
+    {
+     "desde": 6,
+     "plano": {
+      "tipo": "detalle",
+      "punto": [
+       0,
+       14,
+       28
+      ],
+      "dist": 60,
+      "angulo": 0,
+      "alto": 0,
+      "elev": 4,
+      "lente": 35,
+      "f": 6,
+      "mov": "acerca",
+      "cantidad": 0.12
+     },
+     "set": "planta_raytheon",
+     "acciones": [
+      {
+       "quien": "spencer_rayt",
+       "hace": "oculta",
+       "en": 0.0
+      },
+      {
+       "quien": "carga_1",
+       "hace": "muestra",
+       "en": 0.0
+      },
+      {
+       "quien": "carga_2",
+       "hace": "muestra",
+       "en": 0.0
+      },
+      {
+       "quien": "carga_3",
+       "hace": "muestra",
+       "en": 0.0
+      },
+      {
+       "quien": "carga_4",
+       "hace": "muestra",
+       "en": 0.0
+      },
+      {
+       "aparece": "microondas_antiguo",
+       "como": "mw_carga",
+       "donde": [
+        0,
+        1,
+        25
+       ],
+       "entrada": "seco",
+       "en": 0.0
+      },
+      {
+       "mueve": "mw_carga",
+       "a": [
+        0,
+        38
+       ],
+       "son": null,
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "carga_1",
+       "hace": "carga",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "carga_2",
+       "hace": "carga",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "carga_3",
+       "hace": "carga",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "carga_4",
+       "hace": "carga",
+       "en": [
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "quien": "carga_1",
+       "hace": "camina",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "a": [
+        -13,
+        29
+       ],
+       "brazos": false
+      },
+      {
+       "quien": "carga_2",
+       "hace": "camina",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "a": [
+        13,
+        29
+       ],
+       "brazos": false
+      },
+      {
+       "quien": "carga_3",
+       "hace": "camina",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "a": [
+        -13,
+        47
+       ],
+       "brazos": false
+      },
+      {
+       "quien": "carga_4",
+       "hace": "camina",
+       "en": [
+        0.0,
+        1.0
+       ],
+       "a": [
+        13,
+        47
+       ],
+       "brazos": false
+      }
+     ],
+     "texto": "750 POUNDS",
+     "año": 1947
+    },
+    {
+     "desde": 13,
+     "plano": {
+      "tipo": "actor",
+      "actor": "chef",
+      "encuadre": "cara",
+      "angulo": -40,
+      "mov": "acerca",
+      "cantidad": 0.3
+     },
+     "set": "cocina_1947",
+     "acciones": [
+      {
+       "quien": "chef",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": -40,
+       "dur": 6
+      },
+      {
+       "quien": "chef",
+       "hace": "reaccion",
+       "en": 0.3,
+       "cara": "asustado"
+      }
+     ],
+     "texto": "WATER-COOLED?",
+     "año": 1947
+    }
+   ]
+  },
+  {
+   "tramo": "consecuencia",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "It took about twenty years before one fit in a normal kitchen.",
+   "tomas": [
+    {
+     "plano": {
+      "nombre": "cocina67_general",
+      "mov": "acerca",
+      "cantidad": 0.3
+     },
+     "set": "cocina_1967",
+     "acciones": [
+      {
+       "quien": "mama_67",
+       "hace": "habla",
+       "en": [
+        0.0,
+        0.9
+       ]
+      },
+      {
+       "quien": "mama_67",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "feliz"
+      },
+      {
+       "quien": "nino_67",
+       "hace": "levanta_mano",
+       "en": [
+        0.2,
+        0.9
+       ]
+      },
+      {
+       "quien": "nino_67",
+       "hace": "cara",
+       "en": 0.2,
+       "cara": "feliz"
+      }
+     ],
+     "texto": "20 YEARS LATER"
+    },
+    {
+     "desde": 5,
+     "plano": {
+      "tipo": "detalle",
+      "punto": "barra",
+      "dist": 44,
+      "angulo": -15,
+      "alto": 4,
+      "elev": 10,
+      "mov": "acerca",
+      "cantidad": 0.3,
+      "f": 6,
+      "lente": 35
+     },
+     "set": "cocina_1967",
+     "acciones": [
+      {
+       "aparece": "microondas_1967",
+       "donde": "cocina_1967:barra",
+       "cae": true,
+       "en": 0.05
+      },
+      {
+       "quien": "mama_67",
+       "hace": "presenta",
+       "en": 0.4,
+       "lado": "R"
+      },
+      {
+       "quien": "nino_67",
+       "hace": "reaccion",
+       "en": 0.45,
+       "cara": "risa",
+       "salto": true
+      }
+     ],
+     "texto": "IN YOUR KITCHEN"
+    }
+   ]
+  },
+  {
+   "tramo": "remate",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Spencer ended up with more than a hundred patents.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "detalle",
+      "punto": "muro_certificados",
+      "dist": 52,
+      "angulo": 20,
+      "alto": -2,
+      "elev": 2,
+      "mov": "acerca",
+      "cantidad": 0.2,
+      "f": 6,
+      "lente": 35
+     },
+     "set": "oficina_raytheon",
+     "acciones": [
+      {
+       "quien": "spencer_ofi",
+       "hace": "oculta",
+       "en": 0.0
+      },
+      {
+       "quien": "spencer_muro",
+       "hace": "muestra",
+       "en": 0.0
+      },
+      {
+       "quien": "spencer_muro",
+       "hace": "senala",
+       "lado": "R",
+       "en": 0.25
+      },
+      {
+       "aparece": "certificado",
+       "como": "cert0",
+       "donde": [
+        -46,
+        16,
+        -22
+       ],
+       "en": 0.3
+      },
+      {
+       "aparece": "certificado",
+       "como": "cert1",
+       "donde": [
+        -37,
+        28,
+        -22
+       ],
+       "en": 0.4
+      },
+      {
+       "aparece": "certificado",
+       "como": "cert2",
+       "donde": [
+        -28,
+        16,
+        -22
+       ],
+       "en": 0.5
+      },
+      {
+       "aparece": "certificado",
+       "como": "cert3",
+       "donde": [
+        -19,
+        28,
+        -22
+       ],
+       "en": 0.6000000000000001
+      },
+      {
+       "aparece": "certificado",
+       "como": "cert4",
+       "donde": [
+        -10,
+        16,
+        -22
+       ],
+       "en": 0.7
+      },
+      {
+       "aparece": "certificado",
+       "como": "cert5",
+       "donde": [
+        -1,
+        28,
+        -22
+       ],
+       "en": 0.8
+      },
+      {
+       "aparece": "certificado",
+       "como": "cert6",
+       "donde": [
+        8,
+        16,
+        -22
+       ],
+       "en": 0.9000000000000001
+      }
+     ],
+     "texto": "100+ PATENTS",
+     "año": 1999
+    }
+   ]
+  },
+  {
+   "tramo": "remate",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "And how much did they pay him for the microwave?",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "detalle",
+      "punto": "doc_raytheon",
+      "dist": 30,
+      "angulo": -60,
+      "alto": 5,
+      "elev": 6,
+      "mov": "acerca",
+      "cantidad": 0.25,
+      "f": 6,
+      "lente": 35
+     },
+     "set": "oficina_raytheon",
+     "acciones": [
+      {
+       "quien": "spencer_muro",
+       "hace": "oculta",
+       "en": 0.0
+      },
+      {
+       "quien": "spencer_ofi",
+       "hace": "oculta",
+       "en": 0.0
+      },
+      {
+       "quien": "spencer_cobro",
+       "hace": "muestra",
+       "en": 0.0
+      },
+      {
+       "quien": "spencer_cobro",
+       "hace": "extiende_mano",
+       "en": [
+        0.05,
+        0.7
+       ]
+      },
+      {
+       "quien": "spencer_cobro",
+       "hace": "cara",
+       "en": 0.05,
+       "cara": "feliz"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tramo": "remate",
+   "lugar": "historia",
+   "personaje": "narrador",
+   "texto": "Raytheon's usual bonus: two dollars.",
+   "tomas": [
+    {
+     "plano": {
+      "tipo": "detalle",
+      "punto": "doc_raytheon",
+      "dist": 30,
+      "angulo": -60,
+      "alto": 5,
+      "elev": 6,
+      "mov": "acerca",
+      "cantidad": 0.25,
+      "f": 6,
+      "lente": 35
+     },
+     "set": "oficina_raytheon",
+     "acciones": [
+      {
+       "quien": "jefe",
+       "hace": "agarra",
+       "en": 0.0,
+       "prop": "billetes",
+       "escala": 0.3
+      },
+      {
+       "quien": "jefe",
+       "hace": "entrega",
+       "en": [
+        0.1,
+        0.75
+       ]
+      },
+      {
+       "quien": "spencer_cobro",
+       "hace": "recibe",
+       "en": [
+        0.35,
+        0.8
+       ]
+      }
+     ]
+    },
+    {
+     "desde": 3,
+     "plano": {
+      "tipo": "actor",
+      "actor": "spencer_cobro",
+      "encuadre": "cara",
+      "angulo": 0,
+      "mov": "acerca",
+      "cantidad": 0.25
+     },
+     "set": "oficina_raytheon",
+     "acciones": [
+      {
+       "quien": "spencer_cobro",
+       "hace": "gira",
+       "en": 0.0,
+       "grados": 0,
+       "dur": 4
+      },
+      {
+       "quien": "spencer_cobro",
+       "hace": "cara",
+       "en": 0.1,
+       "cara": "molesto"
+      }
+     ],
+     "texto": "$2",
+     "etiqueta": "Two dollars"
+    }
+   ]
+  }
+ ],
+ "version": "v10",
+ "paleta": true,
+ "quitar_objetos": [
+  "ce_pub3",
+  "ce_pub4",
+  "ce_pub6",
+  "ce_sp2",
+  "ce_sp3",
+  "ce_sp4",
+  "ce_sp5",
+  "ce_mesa",
+  "or_cigarros",
+  "or_pisapapeles",
+  "pr_banco1_lamp",
+  "pr_banco2_lamp",
+  "fp_caja_cables",
+  "fp_cable_suelto",
+  "fp_tubo_v",
+  "az_viento",
+  "az_caja_h",
+  "az_cable_c",
+  "bm_obenque1",
+  "c67_azucarera",
+  "pr_banco1_tubo",
+  "pr_banco2_tubo"
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "disquete": {
+  "descripcion": "Disquete de 3.5 pulgadas (tecnología vieja, guardar datos, computación retro)",
+  "etiquetas": [
+   "tecnologia",
+   "retro",
+   "computadora",
+   "datos"
+  ],
+  "alto": 9
+ },
+ "computadora_vieja": {
+  "descripcion": "Computadora de escritorio beige de los 80-90 con monitor CRT y teclado",
+  "etiquetas": [
+   "tecnologia",
+   "retro",
+   "oficina",
+   "computadora"
+  ],
+  "alto": 14
+ },
+ "torre_control": {
+  "descripcion": "Torre de control de aeropuerto (aviación, aeropuertos, vuelos)",
+  "etiquetas": [
+   "aviacion",
+   "aeropuerto",
+   "vuelos"
+  ],
+  "alto": 25.5
+ },
+ "avion": {
+  "descripcion": "Avión comercial de pasajeros (vuelos, viajes, aerolíneas)",
+  "etiquetas": [
+   "aviacion",
+   "viajes",
+   "vuelos"
+  ],
+  "alto": 11
+ },
+ "dinero": {
+  "descripcion": "Fajos de billetes (dinero, presupuesto, precios, millones)",
+  "etiquetas": [
+   "dinero",
+   "economia",
+   "precios"
+  ],
+  "alto": 6
+ },
+ "caja_envio": {
+  "descripcion": "Caja de cartón de envío o paquete (compras por internet, repuestos, entregas)",
+  "etiquetas": [
+   "compras",
+   "envio",
+   "paquete"
+  ],
+  "alto": 7
+ },
+ "barra_chocolate": {
+  "descripcion": "Barra de chocolate envuelta (dulces, comida, bolsillo)",
+  "etiquetas": [
+   "comida",
+   "dulce"
+  ],
+  "alto": 4
+ },
+ "bolsa_palomitas": {
+  "descripcion": "Bolsa de papel con maíz para palomitas (comida, cine, experimentos)",
+  "etiquetas": [
+   "comida",
+   "cocina"
+  ],
+  "alto": 5.8
+ },
+ "tetera": {
+  "descripcion": "Tetera de metal (cocina, té, agua caliente)",
+  "etiquetas": [
+   "cocina",
+   "metal"
+  ],
+  "alto": 6
+ },
+ "microondas_antiguo": {
+  "descripcion": "Primer horno de microondas comercial, un gabinete de casi dos metros (1947, inventos, cocina)",
+  "etiquetas": [
+   "inventos",
+   "cocina",
+   "retro"
+  ],
+  "alto": 30
+ },
+ "billetes": {
+  "descripcion": "Dos billetes sueltos (poco dinero, pagos, propinas)",
+  "etiquetas": [
+   "dinero",
+   "economia"
+  ],
+  "alto": 4
+ },
+ "camion_1932": {
+  "descripcion": "Camioneta militar de los años 30 con caja de carga (ejército, campo, transporte)",
+  "etiquetas": [
+   "vehiculo",
+   "retro",
+   "ejercito"
+  ],
+  "alto": 12
+ },
+ "ametralladora": {
+  "descripcion": "Ametralladora antigua con cargador de tambor sobre trípode (ejército de los años 20-30)",
+  "etiquetas": [
+   "ejercito",
+   "retro"
+  ],
+  "alto": 9
+ },
+ "granos_trigo": {
+  "descripcion": "Montón de granos de trigo y una bolsa abierta (cosecha, comida de animales)",
+  "etiquetas": [
+   "campo",
+   "comida"
+  ],
+  "alto": 5.5
+ },
+ "casa_campo": {
+  "descripcion": "Casita de madera de pueblo con techo inclinado y chimenea (infancia, pueblo, campo)",
+  "etiquetas": [
+   "casa",
+   "pueblo",
+   "retro"
+  ],
+  "alto": 14
+ },
+ "telar": {
+  "descripcion": "Máquina de telar de fábrica textil de principios de 1900 (fábrica, trabajo, telas)",
+  "etiquetas": [
+   "fabrica",
+   "retro",
+   "trabajo"
+  ],
+  "alto": 10
+ },
+ "bombilla": {
+  "descripcion": "Foco antiguo encendido (electricidad, idea)",
+  "etiquetas": [
+   "electricidad",
+   "idea"
+  ],
+  "alto": 9
+ },
+ "barco": {
+  "descripcion": "Barco de guerra antiguo de la Marina (marina, guerra, viaje)",
+  "etiquetas": [
+   "marina",
+   "barco",
+   "ejercito"
+  ],
+  "alto": 13
+ },
+ "radio_militar": {
+  "descripcion": "Radio militar antiguo con perillas y audífonos (radio, telegrafía, marina)",
+  "etiquetas": [
+   "radio",
+   "marina",
+   "retro"
+  ],
+  "alto": 9
+ },
+ "libros": {
+  "descripcion": "Pila de libros de matemáticas (estudio, aprender solo)",
+  "etiquetas": [
+   "estudio",
+   "libros"
+  ],
+  "alto": 8
+ },
+ "antena_radar": {
+  "descripcion": "Antena de radar de la Segunda Guerra Mundial (radar, guerra, tecnología)",
+  "etiquetas": [
+   "radar",
+   "ejercito",
+   "tecnologia"
+  ],
+  "alto": 14
+ },
+ "medalla": {
+  "descripcion": "Medalla de honor con cinta (premio, reconocimiento)",
+  "etiquetas": [
+   "premio",
+   "ejercito"
+  ],
+  "alto": 10
+ },
+ "maiz": {
+  "descripcion": "Mazorcas de maíz (palomitas, comida)",
+  "etiquetas": [
+   "comida",
+   "cocina"
+  ],
+  "alto": 9
+ },
+ "huevo": {
+  "descripcion": "Huevo blanco (cocina, experimento)",
+  "etiquetas": [
+   "comida",
+   "cocina"
+  ],
+  "alto": 7.6
+ },
+ "microondas_1967": {
+  "descripcion": "Horno de microondas de mesa para casa, de los años 60 (cocina, hogar)",
+  "etiquetas": [
+   "cocina",
+   "hogar",
+   "retro"
+  ],
+  "alto": 8
+ }
+}

@@ -1,0 +1,59 @@
+# ESTADO — where the project stands and where to pick up
+
+_Last updated: 2026-11-27 by the owner's Claude. Update this file at the end of every session._
+
+## In progress (claim work here: who · what · branch)
+- _(nobody right now)_
+
+## Current focus: story #2 "Alkemade" (Spanish, ~100 s)
+RAF tail gunner Nicholas Alkemade fell ~5,500 m without a parachute in 1944 and survived. After the war he also survived a falling steel beam, an electric shock with gas, and an acid spray (he dove into a barrel of lime).
+
+**Sources** (in the guion): RAF Museum blog, Bomber Command Museum of Canada, Wikipedia. Plan and narration: `pipeline/guiones/historia-alkemade_PLAN.md`.
+
+**Status: draft v3 done locally (`salida/historia-alkemade/historia-alkemade_borrador.mp4`, not in git).**
+
+Done:
+- **Narration:** 27 lines, 58 shots, voice 99.7 s at `velocidad_voz: .77`.
+- **Generator:** `pipeline/guiones/gen_alkemade.py` → `historia-alkemade.json`. **Edit the generator, not the JSON.** It also applies the calm-camera rule automatically (`camara_tranquila`).
+- **New kit, with its naming contract in `pipeline/CONTRATO_ALKEMADE.md`:**
+  - 6 sets in `sets_alk.py`: night sky with bomber and fighter, tail turret, snowy forest with the wreck, hospital, POW camp, chemical plant.
+  - 14 new actions in `gente_v7.py`, with anticipation and an optional `clave` parameter.
+  - New outfits and 17 props.
+  - `efectos.py`: fire, tracers, smoke, snow, gas, acid spray, breaking branches, big explosion, rising clouds, dashed route, arrow.
+- **Engine features in `animar_historia.py`:**
+  - First-person shot (`primera_persona`) and follow-camera (`sigue`).
+  - Fall **HUD** (altitude counter, speed, status ribbon) drawn in `montar.py`.
+  - Object actions: `abre`, `cae_objeto`, `vuela`, `muestra_objeto`.
+  - **Automatic unobstructed-angle search** (`despeje`).
+  - **Head-based framing**, so actors lying or sitting are framed correctly.
+
+### Open problems (fix these next, in this order)
+1. **Blank cream frame around 0:22.5 of the draft** (line "…cuando un caza alemán los atacó desde abajo", shot with plano `avion_desde_abajo`).
+   - The tracers were removed from that shot but the frame is still cream.
+   - Suspects: the fighter (`vuela` caza) passing through the camera, a fire or explosion light, or the `nubes_suben` effect.
+   - Inspect that shot alone with `--revision` or render a few frames.
+2. **Snow shots (`aterriza_cerca`) are cluttered.** Alkemade half-lying fills the frame with limbs (around 0:55–1:03). Try a wider plano or a new named plano in `bosque_nieve`.
+3. **QA still reports ~50 serious intersections**, mostly the gunner's arms against the turret glass and the soldier near the wreck. See `salida/historia-alkemade/qa_escena.json` (regenerate with `--chequeo`).
+4. **Explosion and fire look pale in some lights.** Untested in every night set.
+
+### Then
+- Render `prueba` (540×960), show the owner, iterate on his notes.
+- **Final 1080p quality has never been tested.** Test `final` on a few shots first.
+- English version: same scene, new narration. For the microwave story, see `pipeline/traducir_microondas_en.py` and `historia-microondas-en.json`.
+
+## Finished
+- **Story #1 "Percy Spencer / microwave"** (`historia-microondas.json`, version v10): approved pacing ("v7 rhythm with v8 colours"). Spanish 99.7 s and English 84.5 s versions exist locally.
+
+## Backlog (agreed ideas, not started)
+- Kit + instructions so a cheaper model can write guiones from a topic. `pipeline/prompts/escribir_historia.md` is outdated: it must include the visual rules, the contracts and the new shot types.
+- Real per-word timings with Whisper (subtitles and cuts exactly on words; today they are estimated).
+- Hand-reach check in the QA (hand must actually reach what it touches).
+- Write the direction rules (key moment per shot, anticipation, loop ending) into the guion instructions.
+- More stories from the topic finder (see `pipeline/temas/PROPUESTA_2026-11-19.md`: Le Gentil, "bicycle face", Magellan-Elcano, Cabeza de Vaca). Emu War was prototyped earlier.
+- Second, cheaper format: "What if you…" or "chain of fixes", one character and one set (`referencia/ANALISIS_LOWPOLY_WHATIF.md`, `ANALISIS_AQUISH.md`).
+
+## Waiting on the owner (do not decide alone)
+- **Mascot:** paused by the owner. Do not start it.
+- **Voice:** Piper (current, free, robotic) vs VoxCPM2 (more natural, Apache-2.0, installed locally on the owner's PC via VoiceStudio).
+- Country for the TikTok account (affects monetization).
+- Whether to try the cheaper second format.

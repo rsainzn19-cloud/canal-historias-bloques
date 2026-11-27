@@ -1,0 +1,233 @@
+{
+  "id": "historia-microondas",
+  "formato": "historia",
+  "idioma": "es",
+  "titulo_youtube": "El microondas nació de un chocolate derretido",
+  "titulo_pantalla": "Así nació el microondas",
+  "fuentes": [
+    "https://lemelson.mit.edu/resources/percy-spencer",
+    "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave"
+  ],
+  "hechos": [
+    {"dato": "Percy Spencer nació en 1894 en Howland, Maine.", "fuente": "https://lemelson.mit.edu/resources/percy-spencer"},
+    {"dato": "Su padre murió cuando él tenía unos 18 meses.", "fuente": "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave"},
+    {"dato": "Dejó la escuela a los 12 años para trabajar en una fábrica textil (weaving mill).", "fuente": "https://lemelson.mit.edu/resources/percy-spencer"},
+    {"dato": "A los 16 se ofreció para instalar la electricidad en una fábrica de papel sin saber nada del tema.", "fuente": "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave"},
+    {"dato": "Entró a la Marina como operador de radio y aprendió solo trigonometría y cálculo en sus turnos.", "fuente": "https://lemelson.mit.edu/resources/percy-spencer"},
+    {"dato": "Tras la Primera Guerra Mundial entró a Raytheon; en la Segunda desarrolló la fabricación en masa de magnetrones y la Marina le dio el Distinguished Public Service Award.", "fuente": "https://lemelson.mit.edu/resources/percy-spencer"},
+    {"dato": "Una barra de chocolate en su bolsillo se derritió junto a un magnetrón activo (historia muy difundida; sin fuente primaria).", "fuente": "https://lemelson.mit.edu/resources/percy-spencer"},
+    {"dato": "Probó maíz junto al magnetrón y los granos se volvieron 'nubecitas blancas'.", "fuente": "https://lemelson.mit.edu/resources/percy-spencer"},
+    {"dato": "Puso un huevo en una tetera; explotó y salpicó a un colega escéptico que se asomó.", "fuente": "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave"},
+    {"dato": "Raytheon presentó la patente el 8 de octubre de 1945.", "fuente": "https://lemelson.mit.edu/resources/percy-spencer"},
+    {"dato": "El primer horno comercial (Radarange) salió en 1947; medía casi 6 pies y pesaba unas 750 libras (APS: más de 300 kg y enfriado con agua).", "fuente": "https://lemelson.mit.edu/resources/percy-spencer"},
+    {"dato": "Pasaron unos 20 años hasta un modelo práctico para casa.", "fuente": "https://lemelson.mit.edu/resources/percy-spencer"},
+    {"dato": "Obtuvo más de 100 patentes (APS dice unas 300).", "fuente": "https://lemelson.mit.edu/resources/percy-spencer"},
+    {"dato": "Nunca recibió más que el bono de 2 dólares que Raytheon pagaba por patente.", "fuente": "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave"}
+  ],
+  "sets": ["laboratorio_1945", "cocina_1947"],
+  "reparto": {
+    "spencer": {"look": {"piel": "#e8b48f", "pelo": "#6b5646", "estilo_pelo": "calvo", "camisa": "#f4f1ea", "corbata": "#26305e", "pantalon": "#4a4a52", "bata": true},
+                "pos": [30, 8], "rot": -90, "bolsillo": "barra_chocolate"},
+    "colega": {"look": {"piel": "#c98e66", "pelo": "#2a1d14", "estilo_pelo": "raya", "camisa": "#9fc3e0", "corbata": "#8a2a2a", "pantalon": "#3a3f48"},
+               "pos": [18, -7], "rot": 180},
+    "vendedor": {"set": "cocina_1947", "look": {"piel": "#d9a27a", "pelo": "#3a2a1c", "camisa": "#4a4f5c", "corbata": "#d8343f", "pantalon": "#3a3f48", "sombrero": "fedora"},
+                 "pos": [-3, -6], "rot": 35, "cara": "feliz"},
+    "chef": {"set": "cocina_1947", "look": {"piel": "#f0c4a0", "pelo": "#2a1d14", "camisa": "#f6f4ee", "pantalon": "#5a5f6a", "sombrero": "chef", "bigote": true, "delantal": true},
+             "pos": [26, -2], "rot": -70, "cara": "curioso"},
+    "spencer_nino": {"set": "insertos", "escala": 0.68, "look": {"piel": "#e8b48f", "pelo": "#8a6a4a", "camisa": "#c9b48a", "pantalon": "#5a4a3a"},
+                     "pos": [120, 2], "rot": 0, "cara": "triste"},
+    "spencer_joven": {"set": "insertos", "escala": 0.9, "look": {"piel": "#e8b48f", "pelo": "#8a6a4a", "estilo_pelo": "raya", "camisa": "#e9e2cf", "pantalon": "#4a4a52"},
+                      "pos": [240, 2], "rot": 0, "cara": "pensando"}
+  },
+  "lineas": [
+    {"tramo": "gancho", "lugar": "historia", "personaje": "narrador",
+     "texto": "A Percy Spencer se le derritió un chocolate en el bolsillo... y así nació el microondas.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "inserto", "prop": "barra_chocolate", "fondo": "#8a2a2a", "derrite": true, "mov": "acerca", "cantidad": 0.35}},
+       {"desde": 5, "plano": {"tipo": "actor", "actor": "spencer", "encuadre": "cara", "angulo": 20, "mov": "acerca", "cantidad": 0.4}, "texto": "¿QUÉ?", "acciones": [
+         {"quien": "spencer", "hace": "gira", "grados": 20, "dur": 3, "en": 0.0},
+         {"quien": "spencer", "hace": "reaccion", "cara": "sorpresa", "salto": true, "en": 0.2}]},
+       {"desde": 11, "plano": {"tipo": "inserto", "prop": "microondas_1967", "fondo": "#e8853a", "rot": 30, "resaltar": true}, "texto": "ASÍ NACIÓ\nEL MICROONDAS"}]},
+    {"tramo": "contexto", "lugar": "historia", "personaje": "narrador",
+     "texto": "Esta es la historia de Percy Spencer.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "contrapicado", "actor": "spencer", "angulo": -30, "mov": "orbita", "cantidad": 30}, "acciones": [
+         {"quien": "spencer", "hace": "gira", "grados": -30, "dur": 6, "en": 0.0}]},
+       {"desde": 5, "plano": {"tipo": "actor", "actor": "spencer", "encuadre": "cara", "angulo": -25, "mov": "acerca", "cantidad": 0.25}, "etiqueta": "Percy Spencer", "acciones": [
+         {"quien": "spencer", "hace": "cara", "cara": "feliz", "en": 0.2}]}]},
+    {"tramo": "contexto", "lugar": "historia", "personaje": "narrador",
+     "texto": "Nació en mil ochocientos noventa y cuatro, en un pueblito de Maine, Estados Unidos.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "inserto", "numero": "1894", "fondo": "#3f6fa8", "dist": 26}, "año": 1894, "grado": "sepia"},
+       {"desde": 7, "plano": {"tipo": "inserto", "prop": "casa_campo", "fondo": "#7a9a6a"}, "texto": "MAINE, EE. UU.", "año": 1894, "grado": "sepia"}]},
+    {"tramo": "contexto", "lugar": "historia", "personaje": "narrador",
+     "texto": "Su papá murió cuando él era un bebé, y a los doce años dejó la escuela para trabajar en una fábrica de telas.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "inserto", "escenario": "inserto2", "fondo": "#5a6070", "alto": 13, "dist": 24, "mov": "acerca", "cantidad": 0.25}, "año": 1894, "grado": "sepia", "acciones": [
+         {"quien": "spencer_nino", "hace": "cara", "cara": "triste", "en": 0.0}]},
+       {"desde": 9, "plano": {"tipo": "inserto", "numero": "12", "fondo": "#c94a3a", "dist": 22}, "texto": "AÑOS", "año": 1906, "grado": "sepia"},
+       {"desde": 13, "plano": {"tipo": "inserto", "prop": "libros", "fondo": "#8a6a4a"}, "texto": "ADIÓS ESCUELA", "icono": "x", "año": 1906, "grado": "sepia"},
+       {"desde": 17, "plano": {"tipo": "inserto", "prop": "telar", "fondo": "#6b5a3a"}, "texto": "FÁBRICA DE TELAS", "año": 1906, "grado": "sepia"}]},
+    {"tramo": "contexto", "lugar": "historia", "personaje": "narrador",
+     "texto": "A los dieciséis se ofreció a instalar la electricidad de una fábrica de papel, sin saber nada de electricidad.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "inserto", "numero": "16", "fondo": "#2f8f7a", "dist": 22}, "texto": "AÑOS", "año": 1910, "grado": "sepia"},
+       {"desde": 6, "plano": {"tipo": "inserto", "prop": "bombilla", "fondo": "#26305e"}, "texto": "ELECTRICIDAD", "año": 1910, "grado": "sepia"},
+       {"desde": 14, "plano": {"tipo": "inserto", "escenario": "inserto3", "fondo": "#8a2a2a", "alto": 19, "dist": 24, "mov": "acerca", "cantidad": 0.25}, "etiqueta": "Sin saber nada", "año": 1910, "grado": "sepia", "acciones": [
+         {"quien": "spencer_joven", "hace": "reaccion", "cara": "asustado", "en": 0.2}]}]},
+    {"tramo": "contexto", "lugar": "historia", "personaje": "narrador",
+     "texto": "Luego entró a la Marina como operador de radio, y en sus turnos aprendió solo trigonometría y cálculo.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "inserto", "prop": "barco", "fondo": "#3f6fa8", "rot": 60}, "texto": "LA MARINA", "año": 1912, "grado": "sepia"},
+       {"desde": 5, "plano": {"tipo": "inserto", "prop": "radio_militar", "fondo": "#5a6070"}, "texto": "OPERADOR DE RADIO", "año": 1912, "grado": "sepia"},
+       {"desde": 13, "plano": {"tipo": "inserto", "prop": "libros", "fondo": "#e8c25a", "resaltar": true}, "texto": "TRIGONOMETRÍA\nY CÁLCULO", "año": 1912, "grado": "sepia"}]},
+    {"tramo": "contexto", "lugar": "historia", "personaje": "narrador",
+     "texto": "Después de la guerra entró a Raytheon, una empresa que fabricaba equipos de radar.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "actor", "actor": "spencer", "encuadre": "cuerpo", "angulo": -20, "mov": "lateral", "cantidad": 8}, "texto": "RAYTHEON", "acciones": [
+         {"quien": "spencer", "hace": "camina", "a": "magnetron_frente", "en": [0.0, 0.8]},
+         {"quien": "spencer", "hace": "mira", "yaw": 0.3, "cara": "curioso", "en": 0.3}]},
+       {"desde": 10, "plano": {"tipo": "inserto", "prop": "antena_radar", "fondo": "#3a4a5a"}, "texto": "RADAR"}]},
+    {"tramo": "contexto", "lugar": "historia", "personaje": "narrador",
+     "texto": "En la Segunda Guerra Mundial ideó cómo fabricar en masa los magnetrones, el corazón del radar.",
+     "tomas": [
+       {"desde": 0, "plano": {"nombre": "magnetron", "mov": "acerca", "cantidad": 0.4}, "texto": "SEGUNDA\nGUERRA MUNDIAL", "acciones": [
+         {"efecto": "encender", "objeto": "tubo", "en": 0.1}]},
+       {"desde": 7, "plano": {"nombre": "magnetron", "mov": "lateral", "cantidad": 8}, "texto": "EN MASA"},
+       {"desde": 10, "plano": {"nombre": "lab_general", "mov": "acerca", "cantidad": 0.45}, "texto": "MAGNETRÓN"}]},
+    {"tramo": "contexto", "lugar": "historia", "personaje": "narrador",
+     "texto": "Y la Marina le dio un premio por eso.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "inserto", "prop": "medalla", "fondo": "#26305e", "resaltar": true}, "texto": "PREMIO\nDE LA MARINA"}]},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "Un día, parado junto a un magnetrón encendido, sintió algo raro en el bolsillo.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "actor", "actor": "spencer", "encuadre": "cuerpo", "angulo": 20, "mov": "acerca", "cantidad": 0.2}, "acciones": [
+         {"quien": "spencer", "hace": "gira", "grados": 10, "dur": 6, "en": 0.0}]},
+       {"desde": 6, "plano": {"nombre": "magnetron", "mov": "lateral", "cantidad": 14}},
+       {"desde": 8, "plano": {"tipo": "actor", "actor": "spencer", "encuadre": "cara", "angulo": 10, "mov": "acerca", "cantidad": 0.3}, "acciones": [
+         {"quien": "spencer", "hace": "cara", "cara": "curioso", "en": 0.2}]}]},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "Su chocolate se estaba derritiendo.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "actor", "actor": "spencer", "encuadre": "bolsillo", "mov": "acerca", "cantidad": 0.25, "f": 1.8}, "acciones": [
+         {"efecto": "derretir", "quien": "spencer", "en": [0.0, 0.9]}]},
+       {"desde": 3, "plano": {"tipo": "actor", "actor": "spencer", "encuadre": "cara", "angulo": -10, "mov": "aleja", "cantidad": 0.2}, "acciones": [
+         {"quien": "spencer", "hace": "reaccion", "cara": "sorpresa", "en": 0.15}]}]},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "Cuenta la historia que no se enojó: fue por maíz.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "actor", "actor": "spencer", "encuadre": "cara", "angulo": 20, "mov": "lateral", "cantidad": 5}, "acciones": [
+         {"quien": "spencer", "hace": "cara", "cara": "pensando", "en": 0.1}, {"quien": "spencer", "hace": "cara", "cara": "feliz", "en": 0.7}]},
+       {"desde": 7, "plano": {"tipo": "inserto", "prop": "maiz", "fondo": "#e8c25a", "resaltar": true}, "texto": "MAÍZ"}]},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "Lo puso frente al magnetrón y los granos reventaron por todo el laboratorio, como nubecitas blancas.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "detalle", "punto": "boca", "dist": 26, "angulo": -35, "alto": 5, "elev": 8, "lente": 35, "mov": "acerca", "cantidad": 0.35}, "acciones": [
+         {"quien": "spencer", "hace": "gira", "grados": -147, "dur": 6, "en": 0.0},
+         {"aparece": "bolsa_palomitas", "donde": "boca", "cae": true, "en": 0.2}]},
+       {"desde": 6, "plano": {"tipo": "detalle", "punto": "boca", "dist": 20, "angulo": -40, "alto": 4, "elev": 8, "mov": "acerca", "cantidad": 0.4}, "acciones": [
+         {"efecto": "palomitas", "donde": "boca", "en": [0.1, 1.0]}]},
+       {"desde": 9, "plano": {"nombre": "mesa", "mov": "orbita", "cantidad": 25}, "acciones": [
+         {"efecto": "palomitas", "donde": "boca", "en": [0.0, 1.0]},
+         {"quien": "spencer", "hace": "reaccion", "cara": "risa", "salto": true, "brazos": 1.6, "en": 0.2},
+         {"quien": "colega", "hace": "reaccion", "cara": "sorpresa", "en": 0.4}]},
+       {"desde": 13, "plano": {"tipo": "detalle", "punto": "boca", "dist": 16, "angulo": -50, "alto": 4, "elev": 6, "mov": "orbita", "cantidad": 30, "f": 4}, "texto": "NUBECITAS\nBLANCAS", "acciones": [
+         {"efecto": "palomitas", "donde": "boca", "en": [0.0, 1.0]}]}]},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "Luego probó con un huevo dentro de una tetera.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "inserto", "prop": "huevo", "fondo": "#3f6fa8", "resaltar": true}, "texto": "UN HUEVO"},
+       {"desde": 5, "plano": {"tipo": "detalle", "punto": "boca", "dist": 24, "angulo": -30, "alto": 3, "elev": 6, "lente": 35, "mov": "acerca", "cantidad": 0.4}, "acciones": [
+         {"desaparece": "bolsa_palomitas", "en": 0.0},
+         {"aparece": "tetera", "donde": "boca", "en": 0.1},
+         {"quien": "spencer", "hace": "brazos_abajo", "en": 0.05}]}]},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "Un colega escéptico se asomó a ver qué pasaba...",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "actor", "nombre": "lab_general", "mov": "lateral", "cantidad": 14}, "etiqueta": "El colega escéptico", "acciones": [
+         {"quien": "colega", "hace": "camina", "a": [-14, -3], "en": [0.0, 0.8]},
+         {"quien": "colega", "hace": "cara", "cara": "molesto", "en": 0.1}]},
+       {"desde": 4, "plano": {"tipo": "detalle", "punto": "boca", "dist": 15, "angulo": 150, "alto": 10, "elev": 3, "lente": 28, "f": 5, "mov": "acerca", "cantidad": 0.3}, "acciones": [
+         {"quien": "colega", "hace": "gira", "grados": 180, "dur": 6, "en": 0.0},
+         {"quien": "colega", "hace": "asoma", "en": 0.4}]}]},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "y el huevo le explotó en la cara.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "actor", "actor": "colega", "encuadre": "cara", "angulo": -35, "mov": "aleja", "cantidad": 0.25}, "texto": "¡PUM!", "acciones": [
+         {"quien": "colega", "hace": "gira", "grados": -35, "dur": 3, "en": 0.0},
+         {"efecto": "explotar", "donde": "boca", "en": 0.12},
+         {"quien": "colega", "hace": "reaccion", "cara": "cara_huevo", "en": 0.2},
+         {"quien": "spencer", "hace": "reaccion", "cara": "risa", "en": 0.5}]}]},
+    {"tramo": "explicacion", "lugar": "historia", "personaje": "narrador",
+     "texto": "¿Por qué pasa esto? Las microondas hacen vibrar el agua que hay dentro de la comida.",
+     "tomas": [
+       {"desde": 0, "plano": {"nombre": "magnetron", "mov": "aleja", "cantidad": 0.2}, "texto": "¿POR QUÉ?", "acciones": [
+         {"quien": "colega", "hace": "camina", "a": [38, 18], "en": [0.0, 0.9]}]},
+       {"desde": 4, "plano": {"tipo": "detalle", "punto": "boca", "dist": 20, "angulo": -4, "alto": 5, "elev": 6, "mov": "orbita", "cantidad": 22, "f": 5}, "texto": "MICROONDAS", "acciones": [
+         {"efecto": "ondas", "donde": "boca", "en": [0.0, 1.0]}]},
+       {"desde": 8, "plano": {"tipo": "inserto", "fondo": "#26305e", "mov": "acerca", "cantidad": 0.3}, "texto": "AGUA", "acciones": [
+         {"efecto": "agua_vibra", "donde": "inserto", "amp": 0.8, "en": [0.0, 1.0]}]}]},
+    {"tramo": "explicacion", "lugar": "historia", "personaje": "narrador",
+     "texto": "Esa vibración se convierte en calor.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "inserto", "fondo": "#26305e", "mov": "acerca", "cantidad": 0.4}, "texto": "VIBRACIÓN = CALOR", "acciones": [
+         {"efecto": "agua_vibra", "donde": "inserto", "amp": 2.4, "en": [0.0, 1.0]},
+         {"fondo": "#d8343f", "escenario": "inserto", "en": 0.45}]}]},
+    {"tramo": "explicacion", "lugar": "historia", "personaje": "narrador",
+     "texto": "Y en el huevo, el agua se vuelve vapor, no tiene por dónde salir... y ¡pum!",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "inserto", "prop": "huevo", "fondo": "#26305e"}, "texto": "AGUA → VAPOR"},
+       {"desde": 9, "plano": {"tipo": "inserto", "prop": "huevo", "fondo": "#8a2a2a", "mov": "acerca", "cantidad": 0.3}, "texto": "SIN SALIDA", "icono": "x"},
+       {"desde": 14, "plano": {"tipo": "inserto", "fondo": "#e8853a"}, "texto": "¡PUM!", "acciones": [
+         {"efecto": "explotar", "donde": "inserto", "en": 0.05}]}]},
+    {"tramo": "consecuencia", "lugar": "historia", "personaje": "narrador",
+     "texto": "En mil novecientos cuarenta y cinco, Raytheon patentó la idea.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "inserto", "numero": "1945", "fondo": "#2f8f7a", "dist": 26}, "año": 1945},
+       {"desde": 6, "plano": {"tipo": "detalle", "punto": "documento", "dist": 20, "angulo": 15, "elev": 14, "mov": "acerca", "cantidad": 0.2}, "texto": "PATENTE", "icono": "check", "año": 1945, "acciones": [
+         {"efecto": "sellar", "donde": "documento", "en": 0.45}]}]},
+    {"tramo": "consecuencia", "lugar": "historia", "personaje": "narrador",
+     "texto": "Dos años después vendía el primer horno de microondas.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "inserto", "numero": "1947", "fondo": "#c94a3a", "dist": 26}, "año": 1947},
+       {"desde": 3, "set": "cocina_1947", "plano": {"nombre": "cocina_general", "mov": "acerca", "cantidad": 0.25}, "año": 1947, "acciones": [
+         {"aparece": "microondas_antiguo", "donde": "horno", "en": 0.1},
+         {"quien": "vendedor", "hace": "presenta", "lado": "L", "en": 0.2},
+         {"quien": "chef", "hace": "reaccion", "cara": "sorpresa", "en": 0.45}]}]},
+    {"tramo": "consecuencia", "lugar": "historia", "personaje": "narrador",
+     "texto": "Medía casi dos metros, pesaba más de trescientos kilos y se enfriaba con agua.",
+     "tomas": [
+       {"desde": 0, "set": "cocina_1947", "plano": {"tipo": "contrapicado", "punto": "horno_top", "dist": 38, "angulo": -10, "mov": "orbita", "cantidad": 25, "lente": 24}, "texto": "1,8 METROS", "año": 1947, "acciones": [
+         {"quien": "chef", "hace": "gira", "grados": -35, "dur": 6, "en": 0.0},
+         {"quien": "chef", "hace": "reaccion", "cara": "sorpresa", "en": 0.25}]},
+       {"desde": 4, "plano": {"tipo": "inserto", "numero": "300", "fondo": "#5a6070", "dist": 24}, "texto": "KILOS", "año": 1947},
+       {"desde": 9, "set": "cocina_1947", "plano": {"tipo": "actor", "actor": "chef", "encuadre": "cara", "angulo": -40, "mov": "acerca", "cantidad": 0.3}, "texto": "¿CON AGUA?", "año": 1947, "acciones": [
+         {"quien": "chef", "hace": "gira", "grados": -40, "dur": 6, "en": 0.0},
+         {"quien": "chef", "hace": "reaccion", "cara": "asustado", "en": 0.3}]}]},
+    {"tramo": "consecuencia", "lugar": "historia", "personaje": "narrador",
+     "texto": "Pasaron unos veinte años antes de que cupiera en una cocina normal.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "inserto", "contador": [1, 5, 10, 15, 20], "fondo": "#3f6fa8"}, "texto": "AÑOS DESPUÉS"},
+       {"desde": 6, "plano": {"tipo": "inserto", "prop": "microondas_1967", "fondo": "#e8853a", "rot": 20}, "texto": "EN TU COCINA"}]},
+    {"tramo": "remate", "lugar": "historia", "personaje": "narrador",
+     "texto": "Spencer llegó a tener más de cien patentes.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "actor", "actor": "spencer", "encuadre": "cara", "angulo": 10, "mov": "acerca", "cantidad": 0.3}, "acciones": [
+         {"quien": "spencer", "hace": "gira", "grados": 10, "dur": 5, "en": 0.0},
+         {"quien": "spencer", "hace": "cara", "cara": "feliz", "en": 0.3}]},
+       {"desde": 4, "plano": {"tipo": "inserto", "contador": [1, 20, 40, 60, 80, "100+"], "fondo": "#2f8f7a"}, "texto": "PATENTES", "año": 1999}]},
+    {"tramo": "remate", "lugar": "historia", "personaje": "narrador",
+     "texto": "¿Y cuánto le pagaron por el microondas?",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "actor", "actor": "spencer", "encuadre": "cara", "angulo": -15, "mov": "acerca", "cantidad": 0.3}, "acciones": [
+         {"quien": "spencer", "hace": "cara", "cara": "curioso", "en": 0.1}]}]},
+    {"tramo": "remate", "lugar": "historia", "personaje": "narrador",
+     "texto": "El bono de siempre de Raytheon: dos dólares.",
+     "tomas": [
+       {"desde": 0, "plano": {"tipo": "actor", "actor": "spencer", "encuadre": "cuerpo", "angulo": 10, "mov": "acerca", "cantidad": 0.15}, "acciones": [
+         {"aparece": "billetes", "donde": "frente_spencer", "cae": true, "en": 0.5},
+         {"quien": "spencer", "hace": "cara", "cara": "molesto", "en": 0.7}]},
+       {"desde": 6, "plano": {"tipo": "inserto", "numero": "$2", "fondo": "#2f6b3a", "dist": 20}, "texto": "DOS DÓLARES"}]}
+  ]
+}

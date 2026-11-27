@@ -1,0 +1,133 @@
+{
+  "id": "historia-guerra-emu",
+  "formato": "historia",
+  "idioma": "es",
+  "titulo_youtube": "La guerra de los emús: Australia contra los pájaros",
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Emu_War",
+    "https://themeateater.com/conservation/wildlife-management/the-great-emu-war-of-1932"
+  ],
+  "hechos": [
+    {"dato": "En 1932 la guerra de los emús enfrentó al ejército australiano con emús en el oeste de Australia.", "fuente": "https://en.wikipedia.org/wiki/Emu_War"},
+    {"dato": "Llegaron unos 20.000 emús a las zonas de Campion y Walgoolan (Wikipedia, citando a Gill 2007; hasta 20.000 según MeatEater).", "fuente": "https://en.wikipedia.org/wiki/Emu_War"},
+    {"dato": "Los emús dañaban los cultivos y dejaban huecos en las cercas por donde entraban los conejos.", "fuente": "https://en.wikipedia.org/wiki/Emu_War"},
+    {"dato": "Granjeros, muchos de ellos ex soldados, pidieron ametralladoras al ministro de Defensa, Sir George Pearce, que aceptó con condiciones.", "fuente": "https://en.wikipedia.org/wiki/Emu_War"},
+    {"dato": "El mayor G. P. W. Meredith (Royal Australian Artillery) llegó con dos ametralladoras Lewis y 10.000 cartuchos.", "fuente": "https://en.wikipedia.org/wiki/Emu_War"},
+    {"dato": "El 2 de noviembre de 1932 en Campion vieron unos 50 emús, fuera del alcance de las armas.", "fuente": "https://en.wikipedia.org/wiki/Emu_War"},
+    {"dato": "El 4 de noviembre, cerca de una presa, llegaron más de mil emús; la ametralladora se trabó y las aves se dispersaron.", "fuente": "https://en.wikipedia.org/wiki/Emu_War"},
+    {"dato": "Montar la ametralladora en un camión no funcionó: el camión no podía seguir a las aves y el traqueteo impedía disparar.", "fuente": "https://en.wikipedia.org/wiki/Emu_War"},
+    {"dato": "Para el 8 de noviembre se habían disparado 2.500 balas y Pearce retiró a tropas y armas ese mismo día.", "fuente": "https://en.wikipedia.org/wiki/Emu_War"},
+    {"dato": "Meredith comparó a los emús con tanques: podían enfrentar ametralladoras con la invulnerabilidad de un tanque.", "fuente": "https://en.wikipedia.org/wiki/Emu_War"},
+    {"dato": "En noviembre, el diputado Rowley James preguntó en tono burlón si se acuñaría una medalla para los soldados.", "fuente": "https://en.wikipedia.org/wiki/Emu_War"},
+    {"dato": "El informe de Meredith afirmaba 986 emús con 9.860 balas, diez balas por ave; el historiador Greg Beyer dice que la cifra es muy disputada y probablemente muy inflada.", "fuente": "https://en.wikipedia.org/wiki/Emu_War"},
+    {"dato": "El ejército nunca volvió a desplegarse en el campo; MeatEater concluye que Australia perdió la guerra.", "fuente": "https://themeateater.com/conservation/wildlife-management/the-great-emu-war-of-1932"},
+    {"dato": "Las cercas para excluir a los emús se volvieron populares desde 1930.", "fuente": "https://en.wikipedia.org/wiki/Emu_War"}
+  ],
+  "sets": ["campo_1932"],
+  "reparto": {
+    "meredith": {"look": {"piel": "#d9a27a", "pelo": "#5a4632", "estilo_pelo": "raya", "uniforme": "australiano_1932", "sombrero": "slouch", "bigote": true},
+                 "pos": [2, 6], "rot": -30},
+    "mcmurray": {"look": {"piel": "#c98e66", "pelo": "#2a1d14", "estilo_pelo": "corto", "uniforme": "australiano_1932", "sombrero": "slouch"},
+                 "pos": [24, 4], "rot": -20},
+    "ohalloran": {"look": {"piel": "#f0c4a0", "pelo": "#8a6a3a", "estilo_pelo": "raya", "uniforme": "australiano_1932", "sombrero": "slouch"},
+                  "pos": [46, 4], "rot": -30},
+    "granjero": {"look": {"piel": "#8a5a3a", "pelo": "#c8c0b0", "estilo_pelo": "corto", "camisa": "#7a5a3a", "pantalon": "#4a4f5c", "sombrero": "fedora", "bigote": true},
+                 "pos": [40, -16], "rot": -10, "cara": "molesto"},
+    "emu_1": {"especie": "emu", "pos": [-24, -6], "rot": 30, "cara": "curioso"}
+  },
+  "lineas": [
+    {"tramo": "gancho", "lugar": "historia", "personaje": "narrador",
+     "texto": "En mil novecientos treinta y dos, Australia le declaró la guerra a los emús.",
+     "escena": {"plano": {"nombre": "campo_general", "mov": "baja", "cantidad": 10}, "acciones": [
+       {"bandada": "emus", "n": 26, "desde": "trigal", "modo": "come", "en": [0.0, 1.0]}]}},
+    {"tramo": "contexto", "lugar": "historia", "personaje": "narrador",
+     "texto": "Unos veinte mil emús llegaron a los campos de trigo del oeste australiano.",
+     "escena": {"plano": {"nombre": "trigal", "mov": "lateral", "cantidad": 12}, "acciones": [
+       {"bandada": "emus", "n": 10, "desde": [-60, -20], "a": [-30, -28], "modo": "corre", "en": [0.0, 0.8]}]}},
+    {"tramo": "contexto", "lugar": "historia", "personaje": "narrador",
+     "texto": "Dañaban el trigo y abrían huecos en las cercas, por donde entraban los conejos.",
+     "escena": {"plano": {"tipo": "detalle", "punto": "cerca", "dist": 26, "angulo": -30, "alto": 6, "elev": 4, "mov": "acerca", "cantidad": 0.3, "lente": 35, "f": 4}, "acciones": [
+       {"quien": "emu_1", "hace": "camina", "a": [-4, -11], "en": [0.0, 0.5]},
+       {"efecto": "polvo", "donde": "cerca", "en": [0.45, 0.9]},
+       {"quien": "emu_1", "hace": "reaccion", "cara": "feliz", "en": 0.6}]}},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "Los granjeros, muchos ex soldados, pidieron ametralladoras al gobierno.",
+     "escena": {"plano": {"tipo": "actor", "actor": "granjero", "encuadre": "cuerpo", "angulo": -20, "mov": "lateral", "cantidad": 6}, "acciones": [
+       {"quien": "granjero", "hace": "senala", "lado": "R", "en": 0.4},
+       {"quien": "granjero", "hace": "cara", "cara": "molesto", "en": 0.1}]}},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "El ministro de Defensa, Sir George Pearce, aceptó.",
+     "escena": {"plano": {"tipo": "actor", "actor": "granjero", "encuadre": "cara", "angulo": -20, "mov": "acerca", "cantidad": 0.3}, "acciones": [
+       {"quien": "granjero", "hace": "reaccion", "cara": "feliz", "brazos": 1.4, "en": 0.45}]}},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "Llegó el mayor Meredith con dos ametralladoras Lewis y diez mil balas.",
+     "escena": {"plano": {"tipo": "contrapicado", "actor": "meredith", "dist": 30, "angulo": -20, "lente": 24, "mov": "orbita", "cantidad": 20}, "acciones": [
+       {"quien": "meredith", "hace": "cara", "cara": "molesto", "en": 0.0},
+       {"aparece": "ametralladora", "donde": "soldados", "rot": -150, "en": 0.55}]}},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "El primer día vieron unos cincuenta emús, pero estaban fuera de alcance.",
+     "escena": {"plano": {"tipo": "detalle", "punto": "lejos", "dist": 80, "angulo": -20, "alto": 10, "elev": 4, "mov": "lateral", "cantidad": 10, "lente": 85, "f": 5}, "acciones": [
+       {"bandada": "emus", "n": 12, "desde": "lejos", "a": "colina", "modo": "corre", "en": [0.2, 1.0]}]}},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "Otro día llegaron más de mil.",
+     "escena": {"plano": {"nombre": "campo_general", "mov": "baja", "cantidad": 8}, "acciones": [
+       {"bandada": "emus", "n": 34, "desde": [-60, -45], "a": [-10, -22], "modo": "corre", "en": [0.0, 1.0]}]}},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "Y la ametralladora se trabó.",
+     "escena": {"plano": {"tipo": "detalle", "punto": "soldados", "dist": 26, "angulo": 0, "alto": 6, "mov": "acerca", "cantidad": 0.3, "lente": 35, "f": 4}, "acciones": [
+       {"efecto": "disparo_fallido", "donde": "cerca", "en": [0.0, 0.35]},
+       {"efecto": "atasco", "donde": "soldados", "en": 0.4},
+       {"quien": "mcmurray", "hace": "reaccion", "cara": "asustado", "en": 0.45}]}},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "La montaron en un camión, que no podía seguirles el paso.",
+     "escena": {"plano": {"tipo": "detalle", "punto": "camino", "dist": 46, "angulo": 40, "alto": 6, "elev": 6, "mov": "lateral", "cantidad": 16}, "acciones": [
+       {"aparece": "camion_1932", "donde": "camion_pos", "rot": -90, "en": 0.05},
+       {"bandada": "emus", "n": 10, "desde": [20, 20], "a": [-70, 26], "modo": "corre", "en": [0.1, 0.7]},
+       {"mueve": "camion_1932", "a": [-30, 16], "en": [0.2, 1.0]},
+       {"efecto": "polvo", "donde": "camion_pos", "en": [0.2, 0.9]}]}},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "Para el ocho de noviembre ya habían disparado dos mil quinientas balas.",
+     "escena": {"plano": {"tipo": "detalle", "punto": "trigal", "dist": 45, "angulo": 15, "alto": 2, "elev": 20, "mov": "lateral", "cantidad": 10, "f": 4}, "acciones": [
+       {"efecto": "disparo_fallido", "donde": "trigal", "en": [0.0, 1.0]},
+       {"bandada": "emus", "n": 14, "desde": "trigal", "modo": "dispersa", "en": [0.1, 0.9]}]}},
+    {"tramo": "escalada", "lugar": "historia", "personaje": "narrador",
+     "texto": "Ese día el gobierno retiró a los soldados.",
+     "escena": {"plano": {"tipo": "actor", "actor": "meredith", "encuadre": "cuerpo", "angulo": 20, "mov": "aleja", "cantidad": 0.25}, "acciones": [
+       {"quien": "meredith", "hace": "gira", "grados": 20, "dur": 6, "en": 0.0},
+       {"quien": "meredith", "hace": "cara", "cara": "molesto", "en": 0.1},
+       {"quien": "meredith", "hace": "camina", "a": [60, 34], "en": [0.3, 0.95]}]}},
+    {"tramo": "explicacion", "lugar": "historia", "personaje": "narrador",
+     "texto": "Meredith dijo que los emús enfrentaban las ametralladoras como si fueran tanques.",
+     "escena": {"plano": {"tipo": "contrapicado", "actor": "emu_1", "dist": 28, "angulo": 0, "mira": 21, "lente": 24, "mov": "orbita", "cantidad": 30}, "acciones": [
+       {"quien": "emu_1", "hace": "camina", "a": [-6, 4], "en": [0.0, 0.3]},
+       {"quien": "emu_1", "hace": "gira", "grados": 0, "dur": 6, "en": 0.32},
+       {"quien": "emu_1", "hace": "reaccion", "cara": "molesto", "en": 0.4}]}},
+    {"tramo": "consecuencia", "lugar": "historia", "personaje": "narrador",
+     "texto": "Un diputado preguntó, en broma, si les darían una medalla a los soldados.",
+     "escena": {"plano": {"tipo": "actor", "actor": "ohalloran", "encuadre": "cara", "angulo": 5, "mov": "acerca", "cantidad": 0.3}, "acciones": [
+       {"quien": "ohalloran", "hace": "cara", "cara": "curioso", "en": 0.1},
+       {"quien": "ohalloran", "hace": "reaccion", "cara": "molesto", "en": 0.7}]}},
+    {"tramo": "consecuencia", "lugar": "historia", "personaje": "narrador",
+     "texto": "El informe de Meredith decía novecientos ochenta y seis emús.",
+     "escena": {"plano": {"tipo": "actor", "actor": "meredith", "encuadre": "cara", "angulo": 10, "mov": "acerca", "cantidad": 0.3}, "acciones": [
+       {"quien": "meredith", "hace": "gira", "grados": 10, "dur": 6, "en": 0.0},
+       {"quien": "meredith", "hace": "cara", "cara": "pensando", "en": 0.2}]}},
+    {"tramo": "consecuencia", "lugar": "historia", "personaje": "narrador",
+     "texto": "Diez balas por ave, según su cuenta. Un historiador dice que esa cifra está muy inflada.",
+     "escena": {"plano": {"tipo": "detalle", "punto": "soldados", "dist": 28, "angulo": -30, "alto": 6, "mov": "orbita", "cantidad": 20, "lente": 35, "f": 4}, "acciones": [
+       {"quien": "mcmurray", "hace": "cara", "cara": "molesto", "en": 0.5}]}},
+    {"tramo": "consecuencia", "lugar": "historia", "personaje": "narrador",
+     "texto": "El ejército nunca volvió al campo.",
+     "escena": {"plano": {"nombre": "campo_general", "mov": "sube", "cantidad": 8}, "acciones": [
+       {"bandada": "emus", "n": 12, "desde": "trigal", "modo": "come", "en": [0.0, 1.0]}]}},
+    {"tramo": "remate", "lugar": "historia", "personaje": "narrador",
+     "texto": "Los granjeros terminaron usando cercas a prueba de emús.",
+     "escena": {"plano": {"tipo": "detalle", "punto": "cerca", "dist": 26, "angulo": 25, "alto": 5, "elev": 6, "f": 4, "mov": "lateral", "cantidad": 10}, "acciones": [
+       {"quien": "emu_1", "hace": "mira", "yaw": 0.3, "cara": "molesto", "en": 0.4}]}},
+    {"tramo": "remate", "lugar": "historia", "personaje": "narrador",
+     "texto": "Ganaron los emús. Y siguen ahí.",
+     "escena": {"plano": {"tipo": "contrapicado", "actor": "emu_1", "dist": 28, "angulo": 15, "mira": 21, "lente": 24, "mov": "sube", "cantidad": 6}, "acciones": [
+       {"quien": "emu_1", "hace": "cara", "cara": "feliz", "en": 0.3},
+       {"bandada": "emus", "n": 16, "desde": "lejos", "a": [-14, -14], "modo": "corre", "en": [0.0, 0.9]}]}}
+  ]
+}

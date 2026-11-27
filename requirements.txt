@@ -1,0 +1,7 @@
+# Python packages for the pipeline (Blender's own Python is used for the 3D part; no install needed there)
+numpy>=2.0
+pillow>=11.0
+piper-tts>=1.2
+onnxruntime>=1.18
+yt-dlp>=2025.1.1
+requests>=2.31

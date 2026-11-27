@@ -1,0 +1,36 @@
+{
+  "id": "2026-11-08-disquetes",
+  "idioma": "es",
+  "titulo_youtube": "El control aéreo de EE.UU. todavía usa DISQUETES",
+  "fuentes": [
+    "https://gvwire.com/2026/11/05/faa-says-it-will-phase-out-floppy-disks-from-air-traffic-control-by-2028/",
+    "https://www.fox4news.com/news/faa-finally-phase-out-floppy-disks-from-air-traffic-control-systems-2028",
+    "https://avweb.com/aviation-news/faa-replacing-floppy-disks-atc-upgrade/"
+  ],
+  "hechos": [
+    {"dato": "La agencia de aviación de Estados Unidos dijo que reemplazará los disquetes que usan más de 400 instalaciones de control aéreo para finales de 2028.", "fuente": "https://gvwire.com/2026/11/05/faa-says-it-will-phase-out-floppy-disks-from-air-traffic-control-by-2028/"},
+    {"dato": "El anuncio se hizo el jueves 5 de noviembre de 2026.", "fuente": "https://avweb.com/aviation-news/faa-replacing-floppy-disks-atc-upgrade/"},
+    {"dato": "El nuevo sistema se llama Enterprise Information Display System (E-IDS) y reúne en un solo lugar la información de cuatro sistemas separados, algunos de los años ochenta.", "fuente": "https://avweb.com/aviation-news/faa-replacing-floppy-disks-atc-upgrade/"},
+    {"dato": "La agencia planea desplegar E-IDS en 435 instalaciones de todo el país para finales de 2028.", "fuente": "https://avweb.com/aviation-news/faa-replacing-floppy-disks-atc-upgrade/"},
+    {"dato": "Los disquetes dejaron de usarse en gran medida hace más de 25 años y no se producen en grandes cantidades desde 2011.", "fuente": "https://gvwire.com/2026/11/05/faa-says-it-will-phase-out-floppy-disks-from-air-traffic-control-by-2028/"},
+    {"dato": "Según Reuters, la agencia usa computadoras Compaq de décadas de antigüedad y compró piezas de repuesto en eBay para mantenerlas funcionando.", "fuente": "https://gvwire.com/2026/11/05/faa-says-it-will-phase-out-floppy-disks-from-air-traffic-control-by-2028/"},
+    {"dato": "El Congreso aprobó 12.500 millones de dólares en 2025 para arreglar el sistema; el secretario de Transporte, Sean Duffy, pide 30.000 millones más.", "fuente": "https://gvwire.com/2026/11/05/faa-says-it-will-phase-out-floppy-disks-from-air-traffic-control-by-2028/"},
+    {"dato": "El administrador de la agencia, Bryan Bedford, dijo a Reuters: Every facility is a silo (cada instalación es un silo); los centros no se pueden comunicar entre sí y funcionan con computadoras analógicas separadas.", "fuente": "https://gvwire.com/2026/11/05/faa-says-it-will-phase-out-floppy-disks-from-air-traffic-control-by-2028/"},
+    {"dato": "En septiembre, un cable de fibra óptica que cortó por accidente una cuadrilla de construcción en Nueva Jersey, junto con una falla de circuito en Filadelfia, retrasó o canceló miles de vuelos en el noreste.", "fuente": "https://gvwire.com/2026/11/05/faa-says-it-will-phase-out-floppy-disks-from-air-traffic-control-by-2028/"},
+    {"dato": "Bedford dijo que la agencia se aleja de procesos manuales anticuados y que el sistema permite compartir al instante alertas de vuelo, horarios de espacio aéreo restringido e informes de pilotos.", "fuente": "https://www.fox4news.com/news/faa-finally-phase-out-floppy-disks-from-air-traffic-control-systems-2028"},
+    {"dato": "Estados Unidos tiene el espacio aéreo más complejo del mundo y enfrenta una escasez de varios miles de controladores aéreos.", "fuente": "https://gvwire.com/2026/11/05/faa-says-it-will-phase-out-floppy-disks-from-air-traffic-control-by-2028/"},
+    {"dato": "La primera instalación de E-IDS se hará en el aeropuerto internacional de Atlantic City, Nashville, Rochester, y en los centros de procesamiento de datos de Atlanta y Salt Lake City.", "fuente": "https://avweb.com/aviation-news/faa-replacing-floppy-disks-atc-upgrade/"}
+  ],
+  "traje": "ninguno",
+  "lineas": [
+    {"tramo": "gancho", "personaje": "kino", "texto": "Los sistemas de control aéreo de Estados Unidos todavía usan disquetes. Sí, disquetes.", "expresion": "sorpresa", "accion": "toma", "plano": "medio", "visual": {"prop": "disquete", "modo": "mano"}},
+    {"tramo": "contexto", "personaje": "kino", "texto": "La agencia de aviación de Estados Unidos anunció que reemplazará los disquetes en más de cuatrocientas instalaciones. La meta es terminar para finales de dos mil veintiocho.", "expresion": "neutral", "accion": "mirada", "plano": "general", "visual": {"prop": "torre_control", "modo": "pedestal"}},
+    {"tramo": "escalada", "personaje": "kino", "texto": "Y se pone mejor. Algunos equipos son computadoras Compaq de hace décadas. Y han comprado piezas de repuesto en eBay.", "expresion": "esceptico", "accion": "señala", "plano": "objeto", "visual": {"prop": "computadora_vieja", "modo": "pedestal"}},
+    {"tramo": "escalada", "personaje": "kino", "texto": "Además, cada centro funciona por separado. El administrador lo dijo así: cada instalación es un silo.", "expresion": "panico_a", "accion": "toma", "plano": "medio"},
+    {"tramo": "escalada", "personaje": "kino", "texto": "En septiembre, una cuadrilla de obra cortó por accidente un cable de fibra óptica en Nueva Jersey. Se retrasaron o cancelaron miles de vuelos.", "expresion": "sorpresa", "accion": "brazos_arriba", "plano": "objeto", "visual": {"prop": "avion", "modo": "pedestal"}},
+    {"tramo": "explicacion", "personaje": "neko", "texto": "Procesando... Casi todo el mundo dejó de usar disquetes hace más de veinticinco años. Usarlos para controlar el cielo es como ver streaming en un reproductor de casetes.", "expresion": "procesando", "accion": "ninguna", "plano": "neko"},
+    {"tramo": "explicacion", "personaje": "neko", "texto": "Confirmado. El Congreso aprobó doce mil quinientos millones de dólares el año pasado para arreglarlo. El sistema nuevo junta la información en una sola plataforma digital.", "expresion": "confirmado", "accion": "ninguna", "plano": "general", "visual": {"prop": "dinero", "modo": "pedestal"}},
+    {"tramo": "remate", "personaje": "kino", "texto": "Así que el cielo más complicado del mundo se mantiene con disquetes. ¿Cuándo fue la última vez que usaste uno?", "expresion": "risa", "accion": "microfono", "plano": "medio", "visual": {"prop": "disquete", "modo": "mano"}},
+    {"tramo": "remate", "personaje": "neko", "texto": "Error 404: lógica no encontrada.", "expresion": "glitch_a", "accion": "ninguna", "plano": "neko"}
+  ]
+}

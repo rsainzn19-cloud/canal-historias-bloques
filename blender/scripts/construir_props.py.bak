@@ -1,0 +1,313 @@
+"""Catálogo de utilería de bloques para recrear noticias. Genera blender/PROPS.blend y blender/props/catalogo.json.
+Cada pieza es una colección "prop_<nombre>" con un Empty raíz "prop_<nombre>" (base en el suelo, centrada).
+Uso: blender --background --factory-startup --python construir_props.py
+Para agregar una pieza: escribe una función con @pieza("nombre", "descripción", [etiquetas]).
+"""
+import os, sys, json, math, random
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import voxel_lib as vx
+from voxel_lib import mat, front_mat, glow, V
+import bpy
+
+vx.escena_limpia("PROPS")
+CATALOGO = {}
+_r = random.Random(3)
+
+def pieza(nombre, desc, tags):
+    def deco(fn):
+        col = vx.coll(f"prop_{nombre}")
+        root = bpy.data.objects.new(f"prop_{nombre}", None); root.empty_display_size = .2; col.objects.link(root)
+        def b(name, w, h, d, x, y, z, m, rot=None):
+            ob = vx.box(f"{nombre}_{name}", w, h, d, x, y, z, m, col)
+            if rot: ob.rotation_euler = tuple(math.radians(a) for a in rot)
+            ob.parent = root
+            return ob
+        alto = fn(b)
+        CATALOGO[nombre] = {"descripcion": desc, "etiquetas": tags, "alto": alto}
+        return fn
+    return deco
+
+@pieza("disquete", "Disquete de 3.5 pulgadas (tecnología vieja, guardar datos, computación retro)", ["tecnologia", "retro", "computadora", "datos"])
+def _(b):
+    def f(cv):
+        cv.noise("#22262e", 0, 0, 18, 18, .04)
+        cv.noise("#c8ccd4", 5, 0, 9, 7, .05); cv.P("#3a3f48", 10, 1, 2, 5)           # obturador metálico
+        cv.noise("#f4f1ea", 3, 9, 12, 9, .03); cv.P("#d8343f", 3, 9, 12, 1)             # etiqueta
+        for y in (12, 14, 16): cv.P("#9aa1aa", 5, y, 8, 1)
+        cv.P("#0b0d12", 1, 16, 1, 1)
+    b("cuerpo", 9, 9, .9, 0, 4.5, 0, {"front": front_mat("tx_disquete", 18, 18, f), "*": mat("#22262e", .04)})
+    return 9
+
+@pieza("computadora_vieja", "Computadora de escritorio beige de los 80-90 con monitor CRT y teclado", ["tecnologia", "retro", "oficina", "computadora"])
+def _(b):
+    BE = "#d9cfb4"
+    def pantalla(cv):
+        cv.noise("#08160c", 0, 0, 16, 12, .05)
+        for y in (2, 4, 6):
+            x = 1
+            while x < 14:
+                w = _r.randint(1, 4); cv.P("#3cff7a", x, y, min(w, 15 - x), 1); x += w + 1
+        cv.P("#3cff7a", 1, 9, 3, 1); cv.P("#b6ffd0", 5, 9, 1, 1)   # C:\>_
+    b("monitor", 10, 9, 9, 0, 9.5, -1, {"front": mat(BE, .05), "*": mat(BE, .05)})
+    b("pantalla", 8, 6.5, .3, 0, 9.8, 3.6, front_mat("tx_pantalla_dos", 16, 12, pantalla, .2))
+    b("monitor_atras", 7, 6, 3, 0, 9.5, -6.5, mat(BE, .05))
+    b("cpu", 12, 4, 9, 0, 3, -1, mat(BE, .05))
+    b("ranura", 4, .6, .2, 2.5, 3.6, 3.55, mat("#2b2622"))
+    def teclas(cv):
+        cv.noise(BE, 0, 0, 12, 4, .04)
+        for y in range(4):
+            for x in range(0, 12, 2): cv.P("#b9ae92", x + (y % 2), y)
+    b("teclado", 11, 1, 4, 0, .5, 6, {"top": front_mat("tx_teclado", 12, 4, teclas), "*": mat(BE, .05)})
+    return 14
+
+@pieza("torre_control", "Torre de control de aeropuerto (aviación, aeropuertos, vuelos)", ["aviacion", "aeropuerto", "vuelos"])
+def _(b):
+    b("base", 7, 1.5, 7, 0, .75, 0, mat("#7a8088"))
+    b("fuste", 4.5, 14, 4.5, 0, 8.5, 0, mat("#c8ccd4", .05))
+    b("balcon", 8, 1, 8, 0, 15.8, 0, mat("#7a8088"))
+    b("cabina", 9, 4.5, 9, 0, 18.5, 0, mat("#f4f1ea", .03))
+    b("ventanas", 9.4, 2.4, 9.4, 0, 18.9, 0, mat("#1b2a3a", .03, .15))
+    b("techo", 10, .8, 10, 0, 21.1, 0, mat("#7a8088"))
+    b("antena", .5, 3, .5, 0, 23, 0, mat("#3a3f48"))
+    b("luz", 1, 1, 1, 0, 25, 0, glow("glow_rojo_prop", "#ff3b3b", 3))
+    return 25.5
+
+@pieza("avion", "Avión comercial de pasajeros (vuelos, viajes, aerolíneas)", ["aviacion", "viajes", "vuelos"])
+def _(b):
+    def costado(cv):
+        cv.noise("#f4f1ea", 0, 0, 32, 6, .03)
+        for x in range(4, 28, 2): cv.P("#1b2a3a", x, 2)
+        cv.P("#d8343f", 0, 4, 32, 1)
+    W = "#f4f1ea"
+    b("fuselaje", 16, 3, 3, 0, 6, 0, {"front": front_mat("tx_avion", 32, 6, costado), "*": mat(W, .03)})
+    b("nariz", 2, 2.4, 2.4, 9, 5.9, 0, mat(W, .03))
+    b("cabina_vidrio", .6, 1, 2.2, 10.1, 6.6, 0, mat("#1b2a3a", .03, .15))
+    b("ala", 4, .6, 18, .5, 5.5, 0, mat("#c8ccd4", .04))
+    b("motor_a", 2.4, 1.6, 1.6, 1.5, 4.4, 4, mat("#7a8088")); b("motor_b", 2.4, 1.6, 1.6, 1.5, 4.4, -4, mat("#7a8088"))
+    b("cola", 3, 4, .6, -6.8, 9.2, 0, mat("#d8343f"))
+    b("estabilizador", 2.5, .5, 7, -7, 7, 0, mat("#c8ccd4", .04))
+    b("soporte", .8, 4, .8, 0, 2, 0, mat("#3a3f48"))
+    return 11
+
+@pieza("dinero", "Fajos de billetes (dinero, presupuesto, precios, millones)", ["dinero", "economia", "precios"])
+def _(b):
+    def billete(cv):
+        cv.noise("#4f9d5a", 0, 0, 12, 6, .05); cv.P("#7cc487", 4, 1, 4, 4); cv.P("#2f6b3a", 5, 2, 2, 2)
+        cv.P("#2f6b3a", 0, 0, 12, 1); cv.P("#2f6b3a", 0, 5, 12, 1)
+    tx = front_mat("tx_billete", 12, 6, billete)
+    for k, (x, z, n) in enumerate(((-3.5, 0, 6), (3.5, 0, 5), (0, -3.5, 7))):
+        for i in range(n):
+            b(f"fajo{k}_{i}", 6, .8, 3, x + _r.uniform(-.2, .2), .4 + i * .82, z, {"front": tx, "top": tx, "*": mat("#4f9d5a", .05)}, rot=(0, 0, _r.uniform(-4, 4)))
+        b(f"banda{k}", 1.2, n * .82, 3.1, x, n * .41, z, mat("#f4f1ea", .03))
+    return 6
+
+@pieza("caja_envio", "Caja de cartón de envío o paquete (compras por internet, repuestos, entregas)", ["compras", "envio", "paquete"])
+def _(b):
+    def frente(cv):
+        cv.noise("#b98a52", 0, 0, 10, 8, .06); cv.P("#f4f1ea", 1, 4, 4, 3); cv.P("#22262e", 2, 5, 2, 1)
+        cv.P("#d8343f", 6, 1, 3, 1)
+    b("caja", 8, 6, 8, 0, 3, 0, {"front": front_mat("tx_caja", 10, 8, frente), "*": mat("#b98a52", .06)})
+    b("cinta", 8.2, .2, 1.6, 0, 6.05, 0, mat("#d9c18a", .03))
+    b("solapa_a", 8, .3, 3.6, 0, 6.6, 2.6, mat("#a7794a", .06), rot=(-35, 0, 0))
+    return 7
+
+@pieza("barra_chocolate", "Barra de chocolate envuelta (dulces, comida, bolsillo)", ["comida", "dulce"])
+def _(b):
+    def f(cv):
+        cv.noise("#5a3420", 0, 0, 4, 8, .05); cv.noise("#d8343f", 0, 3, 4, 5, .04); cv.P("#f4f1ea", 0, 4, 4, 1)
+    b("barra", 2, 4, .7, 0, 2, 0, {"front": front_mat("tx_chocolate", 4, 8, f), "*": mat("#5a3420", .05)})
+    return 4
+
+@pieza("bolsa_palomitas", "Bolsa de papel con maíz para palomitas (comida, cine, experimentos)", ["comida", "cocina"])
+def _(b):
+    def f(cv):
+        cv.noise("#e8d9a8", 0, 0, 8, 10, .05); cv.P("#d8343f", 0, 2, 8, 1); cv.P("#d8343f", 0, 7, 8, 1)
+    b("bolsa", 4, 5, 3, 0, 2.5, 0, {"front": front_mat("tx_bolsa", 8, 10, f), "*": mat("#e8d9a8", .05)})
+    for i, (x, z) in enumerate(((-1, 0), (0, .6), (1, -.4), (.3, -.8), (-.6, .8))):
+        b(f"grano{i}", .6, .6, .6, x * .9, 5.2 + (i % 2) * .3, z, mat("#f2c230", .06))
+    return 5.8
+
+@pieza("tetera", "Tetera de metal (cocina, té, agua caliente)", ["cocina", "metal"])
+def _(b):
+    M = "#b9c0c8"
+    b("cuerpo", 5, 4, 5, 0, 2.2, 0, mat(M, .05, .35)); b("base", 5.4, .4, 5.4, 0, .2, 0, mat("#8a9099", .04, .35))
+    b("tapa", 3, .8, 3, 0, 4.6, 0, mat(M, .05, .35)); b("perilla", 1, .8, 1, 0, 5.3, 0, mat("#2a2a2e"))
+    b("pico", 1.2, 1.2, 3.6, 3.2, 3, 0, mat(M, .05, .35), rot=(0, 0, 0)); b("asa", 4, .6, .6, 0, 5.6, 0, mat("#2a2a2e"))
+    b("agujero", .2, 1.4, 1.4, -2.55, 2.4, 0, mat("#101215"))
+    return 6
+
+@pieza("microondas_antiguo", "Primer horno de microondas comercial, un gabinete de casi dos metros (1947, inventos, cocina)", ["inventos", "cocina", "retro"])
+def _(b):
+    C = "#e8dfc8"
+    def frente(cv):
+        cv.noise(C, 0, 0, 12, 30, .04)
+        cv.P("#8a9099", 1, 9, 10, 9); cv.P("#22262e", 2, 10, 8, 7); cv.P("#3a4a5a", 3, 11, 3, 2)   # puerta con ventana
+        cv.P("#d8343f", 1, 3, 10, 2); cv.P("#f4f1ea", 2, 3, 8, 1)                                 # placa roja
+        for y in (21, 24, 27): cv.P("#8a9099", 2, y, 8, 1)                                         # rejillas
+        cv.P("#22262e", 9, 6, 2, 2); cv.P("#22262e", 6, 6, 2, 2)                                   # perillas
+    b("gabinete", 12, 30, 9, 0, 15, 0, {"front": front_mat("tx_radarange", 12, 30, frente), "*": mat(C, .04)})
+    b("zocalo", 12.4, 1, 9.4, 0, .5, 0, mat("#5a6068"))
+    return 30
+
+@pieza("billetes", "Dos billetes sueltos (poco dinero, pagos, propinas)", ["dinero", "economia"])
+def _(b):
+    def f(cv):
+        cv.noise("#7cc487", 0, 0, 12, 6, .05); cv.P("#2f6b3a", 0, 0, 12, 1); cv.P("#2f6b3a", 0, 5, 12, 1)
+        cv.P("#2f6b3a", 5, 2, 2, 2)
+    tx = front_mat("tx_billete_suelto", 12, 6, f)
+    b("b1", 6, 3, .2, -.6, 1.5, 0, {"front": tx, "*": mat("#7cc487", .04)}, rot=(0, 12, 0))
+    b("b2", 6, 3, .2, .6, 1.8, .25, {"front": tx, "*": mat("#7cc487", .04)}, rot=(0, -10, 0))
+    return 4
+
+@pieza("camion_1932", "Camioneta militar de los años 30 con caja de carga (ejército, campo, transporte)", ["vehiculo", "retro", "ejercito"])
+def _(b):
+    V_ = "#4f5a3a"; N = "#1a1a1e"
+    b("chasis", 8, 1.2, 24, 0, 3, 0, mat(N))
+    b("capo", 7, 4.5, 7, 0, 6.3, 8, mat(V_, .06)); b("parrilla", 6, 4, .4, 0, 6.1, 11.7, mat("#8a9099", .04, .3))
+    for s in (-1, 1): b(f"faro{s}", 1.6, 1.6, 1, s * 3, 7.5, 11.8, mat("#f4e7b0", .03, .2))
+    b("cabina", 8, 7, 6, 0, 7.5, 1.5, mat(V_, .06)); b("parabrisas", 7, 3, .3, 0, 9.5, 4.6, mat("#2a3a4a", .03, .15))
+    b("techo", 8.4, .6, 6.6, 0, 11.3, 1.5, mat(N))
+    b("caja", 9, 3, 11, 0, 5, -6.5, mat("#6b5a3a", .07))
+    for s in (-1, 1): b(f"baranda{s}", .6, 2.4, 11, s * 4.4, 7.6, -6.5, mat("#6b5a3a", .07))
+    for x in (-4.2, 4.2):
+        for z in (8, -8):
+            b(f"rueda{x}{z}", 1.8, 4.4, 4.4, x, 2.2, z, mat(N, .03, .6)); b(f"rin{x}{z}", 1.9, 1.6, 1.6, x, 2.2, z, mat("#8a9099", .04, .3))
+    for s in (-1, 1): b(f"guardabarro{s}", 2.4, 1, 6, s * 4.2, 4.8, 8, mat(V_, .06))
+    return 12
+
+@pieza("ametralladora", "Ametralladora antigua con cargador de tambor sobre trípode (ejército de los años 20-30)", ["ejercito", "retro"])
+def _(b):
+    G = "#3a3f48"
+    for k, (x, z) in enumerate(((0, 2.5), (-2.2, -1.5), (2.2, -1.5))):
+        b(f"pata{k}", .6, 6.5, .6, x * .8, 3, z * .8, mat("#5a3a22"), rot=(z * 6, 0, -x * 8))
+    b("cuerpo", 1.6, 1.8, 9, 0, 6.6, 1, mat(G, .05, .4)); b("cañon", .7, .7, 6, 0, 6.6, 8, mat(G, .04, .35))
+    b("camisa", 1.4, 1.4, 5, 0, 6.6, 5, mat("#4a5058", .05, .4))
+    b("tambor", 3.6, .9, 3.6, 0, 8, 0, mat(G, .05, .4)); b("culata", 1.2, 2.4, 2.6, 0, 6.2, -4.5, mat("#5a3a22"))
+    return 9
+
+@pieza("granos_trigo", "Montón de granos de trigo y una bolsa abierta (cosecha, comida de animales)", ["campo", "comida"])
+def _(b):
+    g = mat("#d9b24a", .1)
+    for k in range(18):
+        x, z = (k % 6 - 2.5) * 1.1, (k // 6 - 1) * 1.1
+        b(f"grano{k}", 1, .8 + (k % 3) * .3, 1, x, .5, z, g)
+    b("bolsa", 4, 5, 3.4, 4.5, 2.5, -1, mat("#c9b48a", .07)); b("bolsa_boca", 3, .6, 2.6, 4.5, 5.2, -1, g)
+    return 5.5
+
+@pieza("casa_campo", "Casita de madera de pueblo con techo inclinado y chimenea (infancia, pueblo, campo)", ["casa", "pueblo", "retro"])
+def _(b):
+    def tabla(cv):
+        cv.noise("#c94a3a", 0, 0, 12, 10, .05)
+        for y in range(0, 10, 2): cv.P("#a8382c", 0, y, 12, 1)
+        cv.P("#f4f1ea", 2, 3, 3, 3); cv.P("#2a3a4a", 3, 4); cv.P("#f4f1ea", 7, 2, 3, 8); cv.P("#5a3a22", 8, 3, 1, 7)
+    b("casa", 12, 9, 10, 0, 4.5, 0, {"front": front_mat("tx_casa_campo", 12, 10, tabla), "*": mat("#c94a3a", .05)})
+    for s in (-1, 1):
+        t = b(f"techo{s}", 13.4, .9, 6.6, 0, 11, s * 2.6, mat("#3a3328", .06)); t.rotation_euler = (math.radians(-32 * s), 0, 0)
+    b("chimenea", 1.8, 4, 1.8, 3.5, 12.5, -1, mat("#8a5a45", .06))
+    return 14
+
+@pieza("telar", "Máquina de telar de fábrica textil de principios de 1900 (fábrica, trabajo, telas)", ["fabrica", "retro", "trabajo"])
+def _(b):
+    M, H = "#5a3a22", "#3a3f48"
+    for x in (-5, 5): b(f"pata{x}", 1.2, 10, 8, x, 5, 0, mat(M, .06))
+    b("viga", 11, 1.2, 1.2, 0, 9.4, -3, mat(M, .06)); b("rodillo", 9.6, 1.6, 1.6, 0, 7, 3, mat(H, .04, .4))
+    def tela(cv):
+        cv.noise("#e9e2cf", 0, 0, 10, 8, .03)
+        for x in range(0, 10, 2): cv.P("#c94a3a", x, 0, 1, 8)
+    b("tela", 9, .3, 7, 0, 7.6, 0, {"top": front_mat("tx_tela", 10, 8, tela), "*": mat("#e9e2cf")})
+    for k in range(6): b(f"hilo{k}", .3, 3, .3, -3.5 + k * 1.4, 9.5, -3, mat("#f4f1ea"))
+    b("rueda", .6, 5, 5, 5.8, 5, 0, mat(H, .04, .4))
+    return 10
+
+@pieza("bombilla", "Foco antiguo encendido (electricidad, idea)", ["electricidad", "idea"])
+def _(b):
+    b("vidrio", 4, 5, 4, 0, 6.5, 0, glow("glow_bombilla", "#ffe08a", 5)); b("cuello", 2.6, 1.6, 2.6, 0, 3.4, 0, mat("#b9c0c8", .04, .3))
+    b("rosca", 2, 2, 2, 0, 1.8, 0, mat("#8a9099", .04, .3)); b("filamento", .4, 2, .4, 0, 6.5, 0, glow("glow_filamento", "#fff4c2", 9))
+    return 9
+
+@pieza("barco", "Barco de guerra antiguo de la Marina (marina, guerra, viaje)", ["marina", "barco", "ejercito"])
+def _(b):
+    G = "#7a8088"
+    b("casco", 7, 3.4, 24, 0, 1.7, 0, mat(G, .05)); b("proa", 5, 3.4, 4, 0, 1.7, 13.5, mat(G, .05))
+    b("linea", 7.2, .6, 24.2, 0, .9, 0, mat("#8a2a2a"))
+    b("cubierta", 6.4, .4, 23, 0, 3.6, 0, mat("#8a6a4a", .06))
+    b("puente", 4.4, 4, 5, 0, 5.8, -2, mat("#c9ccd2", .04)); b("chimenea", 2, 4, 2, 0, 7, -7, mat("#3a3f48"))
+    b("mastil", .5, 9, .5, 0, 8.5, 2, mat("#3a3f48"))
+    for z in (8, -11): b(f"cañon{z}", 2, 1.4, 2, 0, 4.4, z, mat("#5a6068")); b(f"tubo{z}", .5, .5, 4, 0, 4.6, z + (2.5 if z > 0 else -2.5), mat("#3a3f48"))
+    return 13
+
+@pieza("radio_militar", "Radio militar antiguo con perillas y audífonos (radio, telegrafía, marina)", ["radio", "marina", "retro"])
+def _(b):
+    def panel(cv):
+        cv.noise("#2f3a2f", 0, 0, 12, 8, .04)
+        for x in (2, 6, 10): cv.P("#c9ccd2", x - 1, 2, 2, 2); cv.P("#1a1a1e", x - 1, 2)
+        cv.P("#ffcf7a", 3, 5, 6, 1)
+    b("caja", 10, 7, 6, 0, 3.5, 0, {"front": front_mat("tx_radio", 12, 8, panel), "*": mat("#2f3a2f", .05)})
+    b("telegrafo", 3, .8, 3, 0, .4, 5, mat("#5a3a22")); b("palanca", 2, .5, .6, 0, 1.2, 5, mat("#c9a85a", .04, .3))
+    b("audifono_aro", 7, .6, .6, 0, 8.4, 2, mat("#1a1a1e"));
+    for s in (-1, 1): b(f"audifono{s}", 1.4, 2.2, 2.2, s * 3.5, 7.2, 2, mat("#1a1a1e"))
+    return 9
+
+@pieza("libros", "Pila de libros de matemáticas (estudio, aprender solo)", ["estudio", "libros"])
+def _(b):
+    for k, (c, w, rz) in enumerate((("#8a2a2a", 9, 4), ("#26305e", 8.4, -6), ("#2f6b3a", 8.8, 2), ("#c9a85a", 8, -3))):
+        b(f"libro{k}", w, 1.6, 6, 0, .8 + k * 1.65, 0, {"front": mat("#f4f1ea", .03), "*": mat(c, .05)}, rot=(0, 0, rz))
+    def tapa(cv):
+        cv.noise("#c9a85a", 0, 0, 8, 6, .04)
+        cv.P("#1a1a1e", 1, 1, 1, 4); cv.P("#1a1a1e", 2, 1, 2, 1); cv.P("#1a1a1e", 2, 4, 2, 1)   # una integral estilizada
+        cv.P("#1a1a1e", 5, 2, 2, 1); cv.P("#1a1a1e", 5, 4, 2, 1)
+    b("tapa_visible", 8, .2, 6, 0, 7.5, 0, {"top": front_mat("tx_tapa", 8, 6, tapa), "*": mat("#c9a85a")}, rot=(0, 0, -3))
+    return 8
+
+@pieza("antena_radar", "Antena de radar de la Segunda Guerra Mundial (radar, guerra, tecnología)", ["radar", "ejercito", "tecnologia"])
+def _(b):
+    b("base", 6, 2, 6, 0, 1, 0, mat("#5a6068")); b("poste", 1.4, 8, 1.4, 0, 6, 0, mat("#7a8088"))
+    for k in range(5):
+        b(f"plato{k}", 12 - abs(k - 2) * 2.6, 1.6, .6, 0, 10 + (k - 2) * 1.6, 1.4 - abs(k - 2) * .5, mat("#c9ccd2", .04, .35))
+    b("emisor", .8, .8, 4, 0, 10, 3.6, mat("#3a3f48"))
+    return 14
+
+@pieza("medalla", "Medalla de honor con cinta (premio, reconocimiento)", ["premio", "ejercito"])
+def _(b):
+    b("cinta_a", 2, 5, .3, -1, 7.5, 0, mat("#26305e", .04)); b("cinta_b", 2, 5, .3, 1, 7.5, 0, mat("#d8343f", .04))
+    b("disco", 5, 5, .8, 0, 3, 0, mat("#e8c25a", .04, .25)); b("estrella", 2.4, 2.4, .4, 0, 3, .55, mat("#f4e7b0", .03, .25))
+    return 10
+
+@pieza("maiz", "Mazorcas de maíz (palomitas, comida)", ["comida", "cocina"])
+def _(b):
+    for k, (x, rz) in enumerate(((-2.6, 10), (0, -4), (2.6, 8))):
+        def gr(cv):
+            cv.noise("#f2c230", 0, 0, 4, 10, .08)
+            for y in range(0, 10, 2): cv.P("#d9a420", 0, y, 4, 1)
+        b(f"mazorca{k}", 2.4, 8, 2.4, x, 4.5, 0, {"*": front_mat(f"tx_maiz{k}", 4, 10, gr)}, rot=(0, 0, rz))
+        b(f"hoja{k}", 2.8, 4, 1, x, 1.8, .8, mat("#7a9a4a", .08), rot=(0, 0, rz))
+    return 9
+
+@pieza("huevo", "Huevo blanco (cocina, experimento)", ["comida", "cocina"])
+def _(b):
+    W = mat("#f4efe4", .03, .5)
+    b("medio", 4.4, 4, 4.4, 0, 3.4, 0, W); b("abajo", 3.6, 1.4, 3.6, 0, .9, 0, W); b("arriba", 3.4, 1.6, 3.4, 0, 6.1, 0, W); b("punta", 2, .8, 2, 0, 7.2, 0, W)
+    return 7.6
+
+@pieza("microondas_1967", "Horno de microondas de mesa para casa, de los años 60 (cocina, hogar)", ["cocina", "hogar", "retro"])
+def _(b):
+    def frente(cv):
+        cv.noise("#8a5a35", 0, 0, 16, 9, .06)
+        cv.P("#22262e", 1, 1, 10, 7); cv.P("#3a4a5a", 2, 2, 3, 2)
+        cv.P("#c9ccd2", 12, 1, 3, 7); cv.P("#1a1a1e", 13, 2, 1, 1); cv.P("#1a1a1e", 13, 5, 1, 1); cv.P("#d8343f", 12, 7, 3, 1)
+    b("cuerpo", 14, 8, 9, 0, 4, 0, {"front": front_mat("tx_micro67", 16, 9, frente), "*": mat("#c9ccd2", .04, .4)})
+    b("manija", .8, 4, .8, 2.6, 4.4, 4.7, mat("#c9ccd2", .03, .3))
+    return 8
+
+out_dir = os.path.join(vx.ROOT, "props"); os.makedirs(out_dir, exist_ok=True)
+json.dump(CATALOGO, open(os.path.join(out_dir, "catalogo.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+# vista previa: todas las piezas en fila
+cols = [c for c in bpy.data.collections if c.name.startswith("prop_")]
+for i, c in enumerate(cols):
+    root = bpy.data.objects[c.name]; root.location = V((i - (len(cols) - 1) / 2) * 22, 0, 0)
+vx.set_estandar(cam_pos=(0, 30, 150), cam_obj=(0, 8, 0), lens=50)
+s = bpy.context.scene; s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = 1920, 700, 60
+s.render.filepath = os.path.join(out_dir, "catalogo.png"); bpy.ops.render.render(write_still=True)
+for c in cols: bpy.data.objects[c.name].location = (0, 0, 0)
+vx.guardar(os.path.join(vx.ROOT, "PROPS.blend"))
+print("PROPS_OK", list(CATALOGO))

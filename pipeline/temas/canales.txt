@@ -1,0 +1,23 @@
+# Canales que vigila buscar_temas.py (uno por línea: @handle o URL). Lo que va después de # se ignora.
+# Lista hecha a mano (2026-11-19): historias y hechos reales contados en Shorts o videos animados.
+# Mediana = vistas normales del canal al revisarlo. Se dejaron fuera Minecraft infantil, marcas, ficción y tutoriales de IA.
+
+# --- Inglés ---
+@aquishmc                    # voxel narrado: historias reales, "what if you", cadenas de arreglos (Shorts)
+@RicksClips3000              # historias raras reales, 9-35 M (Shorts)
+@zackdfilms                  # Zack D. Films: datos e historias reales en 3D, mediana 6.6 M (Shorts)
+@Yarnhub                     # historias reales de la 2a Guerra Mundial animadas, mediana 800 K (Shorts)
+https://www.youtube.com/channel/UCoZd78hRUdxxsuGiABuHF_A   # Historically: historia en Shorts, mediana 8 M
+@HistoryMatters              # mini documentales animados de historia, mediana 864 K (videos)
+@WeirdHistory                # historias reales raras y de supervivencia, mediana 81 K (videos)
+@Fern-tv                     # documentales de historias reales, mediana 4.7 M (videos)
+@LEMMiNO                     # misterios reales (D. B. Cooper, MH370); sube poco (videos)
+@SimpleHistory               # historia militar animada, mediana 17 K (Shorts)
+
+# --- Español ---
+@ElMexaVerso                 # historias en español (canal del amigo)
+@CuriosaMente                # curiosidades e historia animadas, mediana 168 K (Shorts)
+@ElRobotdePlaton             # ciencia e historia curiosa, mediana 67 K (Shorts)
+@academiaplay                # historia animada (Elcano, Cabeza de Vaca), mediana 44 K (Shorts)
+https://www.youtube.com/channel/UCIvqICThwRWUq0WbNcn910w   # Haroo: historias reales explicadas con dibujos, mediana 4 M (videos)
+https://www.youtube.com/channel/UCXW9I3tejb37PGHyHcQc6hA   # TikTak Draw: "la verdadera historia de…", mediana 148 K (Shorts)

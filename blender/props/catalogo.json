@@ -1,0 +1,561 @@
+{
+ "disquete": {
+  "descripcion": "Disquete de 3.5 pulgadas (tecnología vieja, guardar datos, computación retro)",
+  "etiquetas": [
+   "tecnologia",
+   "retro",
+   "computadora",
+   "datos"
+  ],
+  "alto": 9
+ },
+ "computadora_vieja": {
+  "descripcion": "Computadora de escritorio beige de los 80-90 con monitor CRT y teclado",
+  "etiquetas": [
+   "tecnologia",
+   "retro",
+   "oficina",
+   "computadora"
+  ],
+  "alto": 14
+ },
+ "torre_control": {
+  "descripcion": "Torre de control de aeropuerto (aviación, aeropuertos, vuelos)",
+  "etiquetas": [
+   "aviacion",
+   "aeropuerto",
+   "vuelos"
+  ],
+  "alto": 25.5
+ },
+ "avion": {
+  "descripcion": "Avión comercial de pasajeros (vuelos, viajes, aerolíneas)",
+  "etiquetas": [
+   "aviacion",
+   "viajes",
+   "vuelos"
+  ],
+  "alto": 11
+ },
+ "dinero": {
+  "descripcion": "Fajos de billetes (dinero, presupuesto, precios, millones)",
+  "etiquetas": [
+   "dinero",
+   "economia",
+   "precios"
+  ],
+  "alto": 6
+ },
+ "caja_envio": {
+  "descripcion": "Caja de cartón de envío o paquete (compras por internet, repuestos, entregas)",
+  "etiquetas": [
+   "compras",
+   "envio",
+   "paquete"
+  ],
+  "alto": 7
+ },
+ "barra_chocolate": {
+  "descripcion": "Barra de chocolate envuelta (dulces, comida, bolsillo)",
+  "etiquetas": [
+   "comida",
+   "dulce"
+  ],
+  "alto": 4
+ },
+ "bolsa_palomitas": {
+  "descripcion": "Bolsa de papel con maíz para palomitas (comida, cine, experimentos)",
+  "etiquetas": [
+   "comida",
+   "cocina"
+  ],
+  "alto": 5.8
+ },
+ "tetera": {
+  "descripcion": "Tetera de metal (cocina, té, agua caliente)",
+  "etiquetas": [
+   "cocina",
+   "metal"
+  ],
+  "alto": 6
+ },
+ "microondas_antiguo": {
+  "descripcion": "Primer horno de microondas comercial, un gabinete de casi dos metros (1947, inventos, cocina)",
+  "etiquetas": [
+   "inventos",
+   "cocina",
+   "retro"
+  ],
+  "alto": 30
+ },
+ "billetes": {
+  "descripcion": "Dos billetes sueltos (poco dinero, pagos, propinas)",
+  "etiquetas": [
+   "dinero",
+   "economia"
+  ],
+  "alto": 4
+ },
+ "camion_1932": {
+  "descripcion": "Camioneta militar de los años 30 con caja de carga (ejército, campo, transporte)",
+  "etiquetas": [
+   "vehiculo",
+   "retro",
+   "ejercito"
+  ],
+  "alto": 12
+ },
+ "ametralladora": {
+  "descripcion": "Ametralladora antigua con cargador de tambor sobre trípode (ejército de los años 20-30)",
+  "etiquetas": [
+   "ejercito",
+   "retro"
+  ],
+  "alto": 9
+ },
+ "granos_trigo": {
+  "descripcion": "Montón de granos de trigo y una bolsa abierta (cosecha, comida de animales)",
+  "etiquetas": [
+   "campo",
+   "comida"
+  ],
+  "alto": 5.5
+ },
+ "casa_campo": {
+  "descripcion": "Casita de madera de pueblo con techo inclinado y chimenea (infancia, pueblo, campo)",
+  "etiquetas": [
+   "casa",
+   "pueblo",
+   "retro"
+  ],
+  "alto": 14
+ },
+ "telar": {
+  "descripcion": "Máquina de telar de fábrica textil de principios de 1900 (fábrica, trabajo, telas)",
+  "etiquetas": [
+   "fabrica",
+   "retro",
+   "trabajo"
+  ],
+  "alto": 10
+ },
+ "bombilla": {
+  "descripcion": "Foco antiguo encendido (electricidad, idea)",
+  "etiquetas": [
+   "electricidad",
+   "idea"
+  ],
+  "alto": 9
+ },
+ "barco": {
+  "descripcion": "Barco de guerra antiguo de la Marina (marina, guerra, viaje)",
+  "etiquetas": [
+   "marina",
+   "barco",
+   "ejercito"
+  ],
+  "alto": 13
+ },
+ "radio_militar": {
+  "descripcion": "Radio militar antiguo con perillas y audífonos (radio, telegrafía, marina)",
+  "etiquetas": [
+   "radio",
+   "marina",
+   "retro"
+  ],
+  "alto": 9
+ },
+ "libros": {
+  "descripcion": "Pila de libros de matemáticas (estudio, aprender solo)",
+  "etiquetas": [
+   "estudio",
+   "libros"
+  ],
+  "alto": 8
+ },
+ "antena_radar": {
+  "descripcion": "Antena de radar de la Segunda Guerra Mundial (radar, guerra, tecnología)",
+  "etiquetas": [
+   "radar",
+   "ejercito",
+   "tecnologia"
+  ],
+  "alto": 14
+ },
+ "medalla": {
+  "descripcion": "Medalla de honor con cinta (premio, reconocimiento)",
+  "etiquetas": [
+   "premio",
+   "ejercito"
+  ],
+  "alto": 10
+ },
+ "maiz": {
+  "descripcion": "Mazorcas de maíz (palomitas, comida)",
+  "etiquetas": [
+   "comida",
+   "cocina"
+  ],
+  "alto": 9
+ },
+ "huevo": {
+  "descripcion": "Huevo blanco (cocina, experimento)",
+  "etiquetas": [
+   "comida",
+   "cocina"
+  ],
+  "alto": 7.6
+ },
+ "microondas_1967": {
+  "descripcion": "Horno de microondas de mesa para casa, de los años 60 (cocina, hogar)",
+  "etiquetas": [
+   "cocina",
+   "hogar",
+   "retro"
+  ],
+  "alto": 8
+ },
+ "pluma": {
+  "descripcion": "Pluma fuente con plumín dorado (firmar, escribir, documentos)",
+  "etiquetas": [
+   "escritura",
+   "oficina",
+   "mano"
+  ],
+  "alto": 6.9,
+  "ancho": 1.2,
+  "fondo": 1.5
+ },
+ "sello_mano": {
+  "descripcion": "Sello de goma con mango de madera (sellar documentos, trámites, oficina)",
+  "etiquetas": [
+   "oficina",
+   "documentos",
+   "mano"
+  ],
+  "alto": 4.4,
+  "ancho": 3.4,
+  "fondo": 2.6
+ },
+ "libro_abierto": {
+  "descripcion": "Libro abierto con texto en las dos páginas (leer, estudiar, biblioteca)",
+  "etiquetas": [
+   "estudio",
+   "libros",
+   "mano"
+  ],
+  "alto": 1.1,
+  "ancho": 5.6,
+  "fondo": 3.9
+ },
+ "bebe": {
+  "descripcion": "Bebé envuelto en cobija con la carita visible (nacimiento, cuna, cuidado)",
+  "etiquetas": [
+   "persona",
+   "bebe",
+   "familia",
+   "mano"
+  ],
+  "alto": 8.7,
+  "ancho": 4.4,
+  "fondo": 3.5
+ },
+ "papel_firmar": {
+  "descripcion": "Hoja de contrato con renglón de firma sobre tablilla (firmar, documentos, trámite)",
+  "etiquetas": [
+   "oficina",
+   "documentos",
+   "mano"
+  ],
+  "alto": 0.6,
+  "ancho": 4.9,
+  "fondo": 6.6
+ },
+ "plato_sandwich": {
+  "descripcion": "Plato con un sándwich cortado en dos mitades, con pepinillo (comer, almuerzo, cocina)",
+  "etiquetas": [
+   "comida",
+   "cocina",
+   "mano"
+  ],
+  "alto": 2.0,
+  "ancho": 5.6,
+  "fondo": 5.6
+ },
+ "llave_inglesa": {
+  "descripcion": "Llave inglesa ajustable de acero (herramienta, reparar, mecánica, taller)",
+  "etiquetas": [
+   "herramienta",
+   "taller",
+   "mano"
+  ],
+  "alto": 8.2,
+  "ancho": 2.8,
+  "fondo": 0.8
+ },
+ "magnetron_mini": {
+  "descripcion": "Magnetrón de cobre con imanes y aletas (microondas, radar, invento)",
+  "etiquetas": [
+   "inventos",
+   "radar",
+   "tecnologia",
+   "mano"
+  ],
+  "alto": 4.3,
+  "ancho": 4.3,
+  "fondo": 3.4
+ },
+ "certificado": {
+  "descripcion": "Certificado o diploma enmarcado con sello dorado y listones (premio, patente, reconocimiento)",
+  "etiquetas": [
+   "oficina",
+   "premio",
+   "documentos"
+  ],
+  "alto": 7.0,
+  "ancho": 9.0,
+  "fondo": 1.3
+ },
+ "huevo_mano": {
+  "descripcion": "Huevo entero que cabe en una mano (cocina, experimento, nacimiento)",
+  "etiquetas": [
+   "comida",
+   "cocina",
+   "mano"
+  ],
+  "alto": 4.6,
+  "ancho": 3.2,
+  "fondo": 3.2
+ },
+ "bolsa_maiz": {
+  "descripcion": "Costal abierto lleno de granos de maíz amarillos (cosecha, palomitas, comida)",
+  "etiquetas": [
+   "comida",
+   "campo",
+   "mano"
+  ],
+  "alto": 7.0,
+  "ancho": 4.4,
+  "fondo": 4.9
+ },
+ "sandwich_corte": {
+  "descripcion": "Sándwich enorme cortado por la mitad que muestra pan, mayonesa, jamón, queso, lechuga y tomate (capas, mezclas, ciencia)",
+  "etiquetas": [
+   "comida",
+   "ciencia",
+   "corte",
+   "capas"
+  ],
+  "alto": 21.8,
+  "ancho": 29.1,
+  "fondo": 14.4
+ },
+ "huevo_corte": {
+  "descripcion": "Huevo enorme partido a la mitad que muestra cáscara, membrana, clara, yema y cámara de aire (ciencia, biología, cocina)",
+  "etiquetas": [
+   "comida",
+   "ciencia",
+   "corte",
+   "huevo"
+  ],
+  "alto": 26.0,
+  "ancho": 20.2,
+  "fondo": 10.1
+ },
+ "lapida": {
+  "descripcion": "Lápida de piedra con cruz, 'R.I.P. 1894' y nieve encima (cementerio, muerte, invierno, historia)",
+  "etiquetas": [
+   "cementerio",
+   "muerte",
+   "invierno",
+   "retro"
+  ],
+  "alto": 12.4,
+  "ancho": 11.5,
+  "fondo": 5.6
+ },
+ "cigarro": {
+  "descripcion": "Cigarro encendido con filtro y brasa (fumar, descanso, guerra)",
+  "etiquetas": [
+   "mano",
+   "fumar"
+  ],
+  "alto": 2.9,
+  "ancho": 0.5,
+  "fondo": 0.5
+ },
+ "cajetilla": {
+  "descripcion": "Cajetilla de cigarros abierta con dos cigarros asomando (fumar, guerra, bolsillo)",
+  "etiquetas": [
+   "mano",
+   "fumar"
+  ],
+  "alto": 3.3,
+  "ancho": 1.7,
+  "fondo": 1.4
+ },
+ "silbato": {
+  "descripcion": "Silbato metálico de policía o militar con cordón (silbar, pedir ayuda, señal)",
+  "etiquetas": [
+   "mano",
+   "ayuda"
+  ],
+  "alto": 1.5,
+  "ancho": 1.1,
+  "fondo": 5.5
+ },
+ "farol": {
+  "descripcion": "Farol de queroseno con llama encendida y asa (noche, campesinos, búsqueda)",
+  "etiquetas": [
+   "mano",
+   "luz",
+   "noche"
+  ],
+  "alto": 8.1,
+  "ancho": 4.0,
+  "fondo": 3.6
+ },
+ "linterna": {
+  "descripcion": "Linterna de mano militar de los años 40 encendida, apunta a +Z (búsqueda, noche, soldados)",
+  "etiquetas": [
+   "mano",
+   "luz",
+   "ejercito"
+  ],
+  "alto": 1.9,
+  "ancho": 1.8,
+  "fondo": 6.3
+ },
+ "arnes": {
+  "descripcion": "Arnés de paracaídas vacío con correas, hebilla de liberación y ganchos sin usar (paracaídas, prueba, aviador)",
+  "etiquetas": [
+   "paracaidas",
+   "aviacion",
+   "guerra"
+  ],
+  "alto": 13.4,
+  "ancho": 8.4,
+  "fondo": 1.3
+ },
+ "manija_paracaidas": {
+  "descripcion": "Manija metálica de paracaídas (anilla en D) con su cable, chamuscada (prueba, paracaídas)",
+  "etiquetas": [
+   "mano",
+   "paracaidas",
+   "prueba"
+  ],
+  "alto": 2.7,
+  "ancho": 7.2,
+  "fondo": 0.5
+ },
+ "papel_certificado": {
+  "descripcion": "Hoja de certificado de 1944 escrita a máquina, con tres firmas de testigos y un sello redondo liso (prueba, documento, testigos)",
+  "etiquetas": [
+   "mano",
+   "documentos",
+   "prueba"
+  ],
+  "alto": 5.8,
+  "ancho": 4.4,
+  "fondo": 0.2
+ },
+ "paracaidas_paquete": {
+  "descripcion": "Paquete de paracaídas de pecho, verde caqui, con anillas y manija (paracaídas, aviador, Segunda Guerra)",
+  "etiquetas": [
+   "mano",
+   "paracaidas",
+   "aviacion"
+  ],
+  "alto": 5.2,
+  "ancho": 6.5,
+  "fondo": 3.0
+ },
+ "caja_paracaidas": {
+  "descripcion": "Caja metálica abierta con el paquete de paracaídas adentro, dentro del avión (paracaídas, bombardero)",
+  "etiquetas": [
+   "paracaidas",
+   "aviacion",
+   "guerra"
+  ],
+  "alto": 11.9,
+  "ancho": 8.2,
+  "fondo": 7.4
+ },
+ "caja_paracaidas_quemada": {
+  "descripcion": "Caja del paracaídas quemada: metal ennegrecido, paquete calcinado con brasas y la manija a la vista (prueba, incendio)",
+  "etiquetas": [
+   "paracaidas",
+   "incendio",
+   "prueba"
+  ],
+  "alto": 11.0,
+  "ancho": 9.1,
+  "fondo": 8.7
+ },
+ "cama_hierro": {
+  "descripcion": "Cama de hospital de hierro de los años 40 con colchón a rayas, almohada y cobija (hospital, enfermo). Cabecera en -Z, colchón a 9",
+  "etiquetas": [
+   "hospital",
+   "cama",
+   "retro"
+  ],
+  "alto": 16.9,
+  "ancho": 16.3,
+  "fondo": 33.3
+ },
+ "barril_cal": {
+  "descripcion": "Barril de acero abierto lleno de cal blanca, con etiqueta LIME (fábrica, química, accidente)",
+  "etiquetas": [
+   "fabrica",
+   "quimica",
+   "barril"
+  ],
+  "alto": 14.2,
+  "ancho": 9.9,
+  "fondo": 10.9
+ },
+ "viga_acero": {
+  "descripcion": "Viga de acero en I, larga y oxidada, con remaches (fábrica, accidente, construcción)",
+  "etiquetas": [
+   "fabrica",
+   "acero",
+   "construccion"
+  ],
+  "alto": 5.0,
+  "ancho": 48.2,
+  "fondo": 4.0
+ },
+ "tanque_quimico": {
+  "descripcion": "Tanque químico vertical verde con banda amarilla, letrero ACID, escalera, tubería y válvula roja (fábrica química, peligro)",
+  "etiquetas": [
+   "fabrica",
+   "quimica",
+   "peligro"
+  ],
+  "alto": 30.8,
+  "ancho": 17.6,
+  "fondo": 17.7
+ },
+ "restos_ala": {
+  "descripcion": "Restos de un ala de bombardero rota y quemada, con el motor partido, brasas y hollín (accidente, guerra, restos)",
+  "etiquetas": [
+   "guerra",
+   "aviacion",
+   "restos"
+  ],
+  "alto": 6.7,
+  "ancho": 42.2,
+  "fondo": 23.7
+ },
+ "bombardero_mini": {
+  "descripcion": "Bombardero cuatrimotor británico de la Segunda Guerra en pequeño (tipo Lancaster), verde y negro, para insertos y fondos",
+  "etiquetas": [
+   "aviacion",
+   "guerra",
+   "bombardero"
+  ],
+  "alto": 6.6,
+  "ancho": 36.0,
+  "fondo": 27.6
+ }
+}

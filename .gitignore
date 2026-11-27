@@ -1,0 +1,47 @@
+# ---- Heavy, generated or third-party: never commit (see CLAUDE.md "What is NOT in the repo") ----
+
+# Render outputs, test renders, frames, caches (26+ GB locally)
+pipeline/salida/
+blender/renders/
+**/frames/
+**/cache/
+
+# Voice: models are 60-115 MB each (download them, see docs/SETUP.md); generated audio per story
+pipeline/voz/
+!pipeline/voz.py
+
+# Installed tools (VoiceStudio, engines, etc.: 38+ GB)
+herramientas/
+
+# Third-party reference media (copyrighted downloads). Only our own analysis .md files are kept.
+referencia/**
+!referencia/
+!referencia/*.md
+
+# Topic-finder caches and downloaded transcripts (regenerable with buscar_temas.py)
+pipeline/temas/cache/
+pipeline/temas/subs/
+
+# Blender backups and leftovers
+*.blend1
+*.blend.bak
+*.blend@
+
+# Python / OS / editor
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Media files anywhere (keep the repo small; share renders via Drive/YouTube links instead)
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.onnx
