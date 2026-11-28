@@ -167,6 +167,9 @@ Bold flat vector in a "sticker / cut-paper" style:
 - **A block-world look (test, 2026-11-28).** The collaborator asked for a version closer to the original style bible (the history channel's block world, "the Minecrafty look"), keeping the rhythm, everything that moves on the beat, and the typeface.
   - The test redraws the same lightning video with cubes: lit top faces, shaded side faces, thick outline, flat colours with a slight per-block variation. There are no pixel textures (rejected "look v2") and no game assets, textures or fonts.
   - Code: `codigo/biblioteca/bloques.py` and `codigo/videos/rayo/escena_bloques.py` (`build.py bloques`). Output (local only): `salida/rayo/rayo_bloques_B_sintetizador.mp4`.
+  - **3D version (same day, what the collaborator actually meant):** the video rebuilt from scratch in Blender in the 3D voxel style the channel had before the vector switch, i.e. the history channel's block world. It uses look A materials and light, a block person, Eevee on the GPU, and the history kit (`blender/scripts/voxel_lib.py`, `gente.py`) read-only. The music (profile B), the beat timeline and the Anton text are unchanged.
+    - Code: `codigo/videos/rayo/rayo3d_blender.py` (the scene, runs inside Blender) and `build3d.py` (renders, adds the text, adds the music).
+    - Output (local only): `salida/rayo/rayo_3d_B_sintetizador.mp4`.
   - Not decided. If the block look is adopted, section 5 changes, the vector rules move to section 15, and DECISIONES needs a note that this channel shares the block world with history (it is an exception to "each channel has its own style").
 - **The palette is still open.** A provisional palette is in use, marked PROVISIONAL in `codigo/biblioteca/paleta.py`.
 - Final channel name and platforms.

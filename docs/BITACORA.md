@@ -12,6 +12,16 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Fun Fact: 3D voxel remake of the lightning video
+- Did: by "a version in the original style", the collaborator meant a **3D rebuild from scratch** in the block world the channel had before the vector switch (the history channel's style), keeping the music and the typeface. So:
+  - New `canales/ciencia/codigo/videos/rayo/rayo3d_blender.py` (runs inside Blender 5.3, Eevee on the RTX 3080 via Vulkan) and `build3d.py`. It reads the history kit (`voxel_lib.py`, `gente.py`) without editing it.
+  - Contents: night storm in look A, a voxel storm cloud, a house with a lit window, a block person (surprised at the strikes, covers their ears at the thunder), a stepped-leader bolt, ice crystals and graupel colliding inside the cloud, and air molecules heating around the channel.
+  - The same beat timeline, Anton text and profile-B music as the vector version.
+  - Wrote a bug report for the progress pop-up's author: its heartbeat keeps a hung job looking alive. It's in the shared notes folder, outside the repo.
+- Result: `rayo_3d_B_sintetizador.mp4` (48.0 s) plus a phone copy and a contact sheet, **local only** in `canales/ciencia/salida/rayo/`. The full render takes ~6 min (~0.3–0.5 s/frame on the GPU, 3 Blender processes) and building the scene ~1 min.
+- Broken / not verified: the bolt reads cream-yellow rather than strong yellow. The 60–64 zoom into the bolt is a bright blur. Only one ground "+" charge is clearly in frame. The 1–2–3 count has no gesture from the person (rigid block arms).
+- Next: the collaborator picks vector, 2D blocks or 3D voxel for the channel (BIBLIA §14). Then the palette, or look A if 3D wins.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Fun Fact: synth picked + block-world test
 - Did:
   - The collaborator picked music profile **B "sintetizador"** "just for now". It's recorded in BIBLIA §10/§14/§15, PROMPT §5 and DECISIONES.

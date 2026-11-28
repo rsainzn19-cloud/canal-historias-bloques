@@ -29,5 +29,8 @@ cd canales\ciencia\codigo\videos\rayo
 ..\..\..\..\..\.venv\Scripts\python.exe -I build.py          # everything (~2 min on this PC)
 ..\..\..\..\..\.venv\Scripts\python.exe -I build.py estilo   # style frames only
 ..\..\..\..\..\.venv\Scripts\python.exe -I build.py bloques  # block-world test (escena_bloques.py), profile B only
+..\..\..\..\..\.venv\Scripts\python.exe -I build3d.py        # 3D voxel version in Blender (needs BLENDER_EXE), profile B
+..\..\..\..\..\.venv\Scripts\python.exe -I build3d.py construir estilo rapido   # quick 3D style frames only
 ```
+The 3D version (`rayo3d_blender.py`) runs inside Blender and reads the history channel's kit in `blender/scripts/` without changing it. Eevee renders on the GPU (about 0.3–0.5 s per frame at 1080×1920 on an RTX 3080). The text and timing come from `escena.py` and `linea_tiempo.py`, so they match the vector version exactly.
 Outputs go to `canales/ciencia/salida/<id>/`, which is not in git.
