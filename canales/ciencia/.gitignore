@@ -4,3 +4,5 @@ salida/
 codigo/fuentes/*.ttf
 codigo/fuentes/*.otf
 __pycache__/
+# Third-party textures (e.g. game texture packs) never go into this public repo
+Textures/
