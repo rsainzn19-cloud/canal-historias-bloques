@@ -19,7 +19,8 @@ Then download the font (see `fuentes/README.md`). ffmpeg must be on the PATH (or
 | `biblioteca/tiempo.py` | The one beat timeline (`Ritmo`, `Evento`), checked against the 8th-note grid. |
 | `biblioteca/video.py` | Parallel frame render piped to ffmpeg, mux, contact sheets, duration and LUFS checks. |
 | `biblioteca/audio/motor.py` | Audio engine: Karplus-Strong, filtered additive saws, FM, filtered noise, buses, reverb, seamless loop wrap, master to −14 LUFS / −1 dBFS. |
-| `biblioteca/audio/perfiles.py` | The 3 music profiles (A guitarra, B sintetizador, C cristal) and `componer()`, which turns the timeline into music. |
+| `biblioteca/audio/perfiles.py` | The 3 music profiles (A guitarra, B sintetizador, C cristal) and `componer()`, which turns the timeline into music. **B is the channel's sound for now.** |
+| `biblioteca/bloques.py` | **Test** block-world style: groups of cubes (lit top, shaded side, one silhouette outline), blocky cards, stepped lines, grass-and-dirt terrain. |
 | `videos/<id>/` | One folder per video: `build.py`, `linea_tiempo.py`, `escena.py`, `hechos.md`, `beat_sheet.md`, `critica.md`, `caption.md`. |
 
 ## Make a video
@@ -27,5 +28,6 @@ Then download the font (see `fuentes/README.md`). ffmpeg must be on the PATH (or
 cd canales\ciencia\codigo\videos\rayo
 ..\..\..\..\..\.venv\Scripts\python.exe -I build.py          # everything (~2 min on this PC)
 ..\..\..\..\..\.venv\Scripts\python.exe -I build.py estilo   # style frames only
+..\..\..\..\..\.venv\Scripts\python.exe -I build.py bloques  # block-world test (escena_bloques.py), profile B only
 ```
 Outputs go to `canales/ciencia/salida/<id>/`, which is not in git.

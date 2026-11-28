@@ -1,7 +1,9 @@
 """Render de frames (en paralelo) directo a ffmpeg, mezcla con audio y hojas de contacto."""
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from multiprocessing import Pool
 
@@ -13,24 +15,60 @@ def _ffmpeg():
     return os.environ.get("FFMPEG_EXE", "ffmpeg")
 
 
+def _frame_a_archivo(args):
+    """En el proceso hijo: dibuja el frame y lo deja en un archivo temporal.
+    Solo vuelve la ruta: mandar 8 MB por frame por la tubería de multiprocessing
+    a veces rompe Python en Windows (AssertionError en _get_more_data) y el
+    render se queda colgado para siempre (pasó el 2026-11-28)."""
+    fn_frame, i, carpeta = args
+    ruta = os.path.join(carpeta, f"{i:06d}.raw")
+    with open(ruta, "wb") as f:
+        f.write(fn_frame(i))
+    return ruta
+
+
 def render_mp4(fn_frame, n_frames, salida, fps=30, ancho=1080, alto=1920,
-               procesos=None, progreso=None, crf=17):
-    """fn_frame(i) -> bytes BGRA (ancho*alto*4). Se codifica en H.264 sin audio."""
+               procesos=None, progreso=None, crf=17, lote=None, espera_max=600):
+    """fn_frame(i) -> bytes BGRA (ancho*alto*4). Se codifica en H.264 sin audio.
+    Renderiza por lotes (memoria y disco acotados) y mientras ffmpeg recibe un
+    lote los procesos ya dibujan el siguiente. Si un lote tarda más de
+    `espera_max` segundos, falla en vez de quedarse colgado."""
     procesos = procesos or max(1, (os.cpu_count() or 4) - 2)
+    lote = lote or procesos * 2
     cmd = [_ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra",
            "-s", f"{ancho}x{alto}", "-r", str(fps), "-i", "-",
            "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
            "-pix_fmt", "yuv420p", "-movflags", "+faststart", salida]
+    carpeta = tempfile.mkdtemp(prefix="frames_", dir=os.path.dirname(os.path.abspath(salida)))
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     t0 = time.time()
-    with Pool(procesos) as pool:
-        for i, datos in enumerate(pool.imap(fn_frame, range(n_frames), chunksize=4)):
-            p.stdin.write(datos)
-            if progreso and (i % 30 == 0 or i == n_frames - 1):
-                progreso(i + 1, n_frames, time.time() - t0)
-    p.stdin.close()
-    if p.wait() != 0:
-        raise RuntimeError("ffmpeg falló al codificar " + salida)
+    hechos = 0
+
+    def tareas(ini):
+        return [(fn_frame, i, carpeta) for i in range(ini, min(n_frames, ini + lote))]
+
+    try:
+        with Pool(procesos) as pool:
+            pendiente = pool.map_async(_frame_a_archivo, tareas(0), chunksize=1)
+            for ini in range(0, n_frames, lote):
+                rutas = pendiente.get(timeout=espera_max)
+                if ini + lote < n_frames:
+                    pendiente = pool.map_async(_frame_a_archivo, tareas(ini + lote), chunksize=1)
+                for ruta in rutas:
+                    with open(ruta, "rb") as f:
+                        p.stdin.write(f.read())
+                    os.remove(ruta)
+                hechos += len(rutas)
+                if progreso:
+                    progreso(hechos, n_frames, time.time() - t0)
+        p.stdin.close()
+        if p.wait() != 0:
+            raise RuntimeError("ffmpeg falló al codificar " + salida)
+    except BaseException:
+        p.kill()
+        raise
+    finally:
+        shutil.rmtree(carpeta, ignore_errors=True)
 
 
 def mezclar(video, wav, salida):

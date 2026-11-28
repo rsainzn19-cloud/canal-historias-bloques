@@ -12,6 +12,17 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Fun Fact: synth picked + block-world test
+- Did:
+  - The collaborator picked music profile **B "sintetizador"** "just for now". It's recorded in BIBLIA §10/§14/§15, PROMPT §5 and DECISIONES.
+  - At the collaborator's request, made a **block-world test** of the lightning video: closer to the history channel's original look, with the same timeline, beat-synced motion, text and Anton typeface.
+    - New `canales/ciencia/codigo/biblioteca/bloques.py`: cubes with lit top and shaded side faces, one silhouette outline, thin seams, flat colours, terrain, stepped lines. No pixel textures and no game assets.
+    - New `videos/rayo/escena_bloques.py`, which swaps only the drawing functions of `escena.py`. Run it with `build.py bloques`.
+  - Fixed `biblioteca/video.py`: the parallel render hung for 36 min after a Python multiprocessing crash on Windows (`AssertionError` in `_get_more_data` while sending 8 MB frames through the pool pipe). The workers now write frames to temp files in bounded batches, and a stuck batch fails after 10 min instead of hanging.
+- Result: `rayo_bloques_B_sintetizador.mp4` (48.0 s, 86 events on the grid) plus a final contact sheet, **local only** in `canales/ciencia/salida/rayo/`. The render now takes ~1 min.
+- Broken / not verified: the camera tilt while zooming into the bolt (bar 16) looks odd with blocks. A thin line from the square thunder waves passes behind "THAT BLAST IS". The vector build wasn't re-run with the new renderer (same function, so it should work).
+- Next: the collaborator decides block vs vector (BIBLIA §14). Then the palette, and the next idea.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Fun Fact first video (scheduled run)
 - Did: built the Fun Fact channel's code in `canales/ciencia/codigo/` (pycairo + numpy + ffmpeg + Anton) and its first test video, "How does lightning form?" (idea #4).
   - Facts checked against NOAA NSSL and NWS pages (`videos/rayo/hechos.md`). The hook "HOTTER THAN THE SUN" is supported (~50,000 °F, ~5× the Sun's surface); the screen says "~5× ITS SURFACE".

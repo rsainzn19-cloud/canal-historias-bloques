@@ -5,6 +5,8 @@ Uso (desde cualquier carpeta):
   python -I build.py estilo       # solo la hoja de fotogramas de estilo (rápido)
   python -I build.py audio        # solo los 3 WAV
   python -I build.py video        # vídeo mudo + mezclas + hoja final + controles
+  python -I build.py bloques [estilo|video]   # PRUEBA de estilo de bloques (escena_bloques.py),
+                                              # solo con el perfil B (sintetizador); archivos *_bloques*
 
 Salida: canales/ciencia/salida/rayo/ (fuera de git).
 Los hechos están en hechos.md; el guion de compases en beat_sheet.md.
@@ -21,10 +23,19 @@ sys.path.insert(0, RAIZ_COD)
 import numpy as np  # noqa: E402
 
 import linea_tiempo as L  # noqa: E402
-import escena  # noqa: E402
 from biblioteca import video as V  # noqa: E402
 from biblioteca.audio import motor as M  # noqa: E402
-from biblioteca.audio.perfiles import PERFILES, componer  # noqa: E402
+from biblioteca.audio.perfiles import PERFILES as TODOS_PERFILES, componer  # noqa: E402
+
+BLOQUES = "bloques" in sys.argv[1:]
+if BLOQUES:
+    import escena_bloques as escena  # noqa: E402  (activa la variante de bloques)
+    SUF = "_bloques"
+    PERFILES = {"B": TODOS_PERFILES["B"]}   # el perfil elegido por ahora (2026-11-28)
+else:
+    import escena  # noqa: E402
+    SUF = ""
+    PERFILES = TODOS_PERFILES
 
 SALIDA = os.path.abspath(os.path.join(RAIZ_COD, "..", "salida", "rayo"))
 R = L.R
@@ -49,7 +60,7 @@ def paso_estilo():
     for b, eti in ESTILO:
         imgs.append(V.a_imagen(escena.frame_beat(b)))
         etis.append(eti)
-    ruta = os.path.join(SALIDA, "estilo_fotogramas.jpg")
+    ruta = os.path.join(SALIDA, f"estilo_fotogramas{SUF}.jpg")
     V.hoja_contacto(imgs, etis, ruta, columnas=6, ancho_mini=240)
     print("Fotogramas de estilo:", ruta)
     return ruta
@@ -74,7 +85,7 @@ def paso_audio():
 
 def paso_video():
     os.makedirs(SALIDA, exist_ok=True)
-    mudo = os.path.join(SALIDA, "rayo_mudo.mp4")
+    mudo = os.path.join(SALIDA, f"rayo{SUF}_mudo.mp4")
     V.render_mp4(escena.frame_bytes, R.frames, mudo, fps=R.fps, progreso=progreso("vídeo"))
     return mudo
 
@@ -83,7 +94,9 @@ def paso_mezclas(mudo):
     rutas = []
     for clave, perfil in PERFILES.items():
         wav = os.path.join(SALIDA, f"rayo_{clave}_{perfil.nombre}.wav")
-        mp4 = os.path.join(SALIDA, f"rayo_{clave}_{perfil.nombre}.mp4")
+        mp4 = os.path.join(SALIDA, f"rayo{SUF}_{clave}_{perfil.nombre}.mp4")
+        if not os.path.exists(wav):
+            paso_audio()
         V.mezclar(mudo, wav, mp4)
         rutas.append(mp4)
     return rutas
@@ -95,7 +108,7 @@ def paso_hoja_final():
         b = c * 4 + 1.6
         imgs.append(V.a_imagen(escena.frame_bytes(int(R.seg(b) * R.fps))))
         etis.append(f"bar {c + 1} ({R.seg(b):.1f}s)")
-    ruta = os.path.join(SALIDA, "rayo_hoja_final.jpg")
+    ruta = os.path.join(SALIDA, f"rayo{SUF}_hoja_final.jpg")
     V.hoja_contacto(imgs, etis, ruta, columnas=6, ancho_mini=220)
     return ruta
 
@@ -115,7 +128,7 @@ def controles(mp4s, informe_audio):
                            "biblia §6); el resto de la imagen (nube, colina, gancho) es la misma.")
     res["mp4"] = {os.path.basename(m): round(V.duracion(m), 3) for m in mp4s}
     res["audio"] = informe_audio
-    ruta = os.path.join(SALIDA, "controles.json")
+    ruta = os.path.join(SALIDA, f"controles{SUF}.json")
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=2, ensure_ascii=False)
     print(json.dumps(res, indent=2, ensure_ascii=False))
@@ -123,7 +136,7 @@ def controles(mp4s, informe_audio):
 
 
 def main():
-    pasos = sys.argv[1:] or ["todo"]
+    pasos = [p for p in sys.argv[1:] if p != "bloques"] or ["todo"]
     if "estilo" in pasos or "todo" in pasos:
         paso_estilo()
     inf = None
@@ -134,7 +147,9 @@ def main():
         mp4s = paso_mezclas(mudo)
         print("Hoja final:", paso_hoja_final())
         if inf is None:
-            p = os.path.join(SALIDA, "controles.json")
+            p = os.path.join(SALIDA, f"controles{SUF}.json")
+            if not os.path.exists(p):
+                p = os.path.join(SALIDA, "controles.json")
             inf = json.load(open(p, encoding="utf-8")).get("audio") if os.path.exists(p) else {}
         controles(mp4s, inf)
 

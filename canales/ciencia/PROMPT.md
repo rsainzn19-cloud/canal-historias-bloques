@@ -51,7 +51,7 @@ Follow the SERIES RULES exactly; the only thing that changes per video is the VI
 - Generate the soundtrack FROM the same timeline so picture and sound can never drift: a soft pad and bass carrying the chords, a light beat, and a synth note for each visual event.
 - Sonify the science: map the topic's key quantity to pitch, rhythm or timbre (e.g. wavelength -> pitch, temperature -> tempo, count -> number of notes, impact -> percussion). State the mapping you chose.
 - Build to a musical peak at the twist; resolve to the home chord at the loop point.
-- The channel's sound is its own, synthesised by our code. Don't use the generic sound palette that other fun-fact channels share. Use the audio engine's music profiles (A guitarra, B sintetizador, C cristal; which one is the channel's sound is still open). Never chiptune / 8-bit. Master to about -14 LUFS, peaks at -1 dBFS, seamless audio loop.
+- The channel's sound is its own, synthesised by our code. Don't use the generic sound palette that other fun-fact channels share. Use music profile B (sintetizador), the channel's sound for now (picked 2026-11-28; A guitarra and C cristal also exist in the engine). Never chiptune / 8-bit. Master to about -14 LUFS, peaks at -1 dBFS, seamless audio loop.
 
 6. FACTS
 - Every on-screen claim must be true and sourced. Research first; prefer NASA, NIST, NOAA, peer-reviewed papers, university pages, then Wikipedia. If sources disagree, use the conservative figure or cut it.

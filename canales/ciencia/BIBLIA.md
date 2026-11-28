@@ -114,7 +114,7 @@ Bold flat vector in a "sticker / cut-paper" style:
     - **A "guitarra":** plucked guitar (Karplus-Strong), plucked bass, hand percussion (shaker, cajón, rim);
     - **B "sintetizador":** analog-style synth (detuned saws through a sweeping filter), sub bass, pluck arpeggio, synth kick, clap, hi-hats;
     - **C "cristal":** mallets and glass (FM marimba, kalimba, bells, glass-harmonica pad), wood blocks, timpani.
-  - Which profile becomes the channel's sound is open (section 14).
+  - **Profile B "sintetizador" is the channel's sound for now.** The collaborator picked it on 2026-11-28 after comparing the three versions of the lightning video, "just for now", so it can still change (section 14). *(Collaborator, 2026-11-28)*
   - Each mix is mastered to about −14 LUFS with peaks at −1 dBFS, and the audio loop is seamless.
 
 ## 11. Never do
@@ -163,7 +163,11 @@ Bold flat vector in a "sticker / cut-paper" style:
 
 ## 14. Open questions (not decided)
 - **The signature palette.** Suggested by the analysis: on the first run, render 3 palettes as style frames, let the user pick one, and keep it for every video.
-- **Which music profile becomes the channel's sound:** A "guitarra", B "sintetizador" or C "cristal" (section 10). Compare the three versions of the first video in `canales/ciencia/salida/rayo/` (local only).
+- **Whether profile B "sintetizador" stays the channel's sound for good.** It was picked "just for now" on 2026-11-28 (section 10). A and C still exist in the engine.
+- **A block-world look (test, 2026-11-28).** The collaborator asked for a version closer to the original style bible (the history channel's block world, "the Minecrafty look"), keeping the rhythm, everything that moves on the beat, and the typeface.
+  - The test redraws the same lightning video with cubes: lit top faces, shaded side faces, thick outline, flat colours with a slight per-block variation. There are no pixel textures (rejected "look v2") and no game assets, textures or fonts.
+  - Code: `codigo/biblioteca/bloques.py` and `codigo/videos/rayo/escena_bloques.py` (`build.py bloques`). Output (local only): `salida/rayo/rayo_bloques_B_sintetizador.mp4`.
+  - Not decided. If the block look is adopted, section 5 changes, the vector rules move to section 15, and DECISIONES needs a note that this channel shares the block world with history (it is an exception to "each channel has its own style").
 - **The palette is still open.** A provisional palette is in use, marked PROVISIONAL in `codigo/biblioteca/paleta.py`.
 - Final channel name and platforms.
 - **The language of the on-screen text.** The first test video uses English.
@@ -171,6 +175,7 @@ Bold flat vector in a "sticker / cut-paper" style:
 - **Discovery stories** (e.g. Fleming and antibiotics) overlap with the history channel. Which channel gets them?
 
 ## 15. History: overridden or rejected
+- **2026-11-28, after the first test video:** the open question "which music profile becomes the channel's sound (A, B or C)" was answered for now with **B "sintetizador"** (section 10).
 - **2026-11-28, first test video:**
   - The stack rule said "pycairo (or skia-python)". It is now **pycairo** (decided by the collaborator; it installed cleanly into the project venv).
   - "Where the code lives" moved from section 14 (open) to section 12 (decided: `canales/ciencia/codigo/`).
