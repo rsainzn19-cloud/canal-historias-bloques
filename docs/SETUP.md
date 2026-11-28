@@ -15,6 +15,16 @@ Python packages:
 python -m pip install -r requirements.txt
 ```
 
+**Microsoft Store Python:** it installs packages in a per-user folder that `python -I` ignores (`No module named 'numpy'`). Use a project environment instead; `.venv` is not ignored by `.gitignore`, so exclude it locally:
+```powershell
+python -m venv .venv
+Add-Content .git\info\exclude ".venv/"
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+Then run the pipeline with `..\.venv\Scripts\python.exe -I producir.py ...` from `pipeline\`.
+
+Blender 5.3.0 also passes `--chequeo` (collaborator's PC, 2026-11-27). Do not push `.blend` files saved in a newer Blender than the other person has.
+
 ## 2. Tell the pipeline where Blender and ffmpeg are (only if not at the default paths)
 ```powershell
 setx BLENDER_EXE "C:\path\to\blender.exe"

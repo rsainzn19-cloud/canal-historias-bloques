@@ -1,6 +1,12 @@
 # ESTADO — where the project stands and where to pick up
 
-_Last updated: 2026-11-27 by the owner's Claude. Update this file at the end of every session._
+_Last updated: 2026-11-27 by the collaborator's Claude. Update this file at the end of every session._
+
+## Machines
+| Who | Blender | Notes |
+|---|---|---|
+| Owner | 5.2.x LTS | AMD RX 6800M |
+| Collaborator (SeveralStuds) | **5.3.0** (Steam) | NVIDIA. `--chequeo` passes. Does not push `.blend` files saved in 5.3. Eevee look vs 5.2 not compared yet. |
 
 ## In progress (claim work here: who · what · branch)
 - _(nobody right now)_
@@ -33,7 +39,7 @@ Done:
    - Suspects: the fighter (`vuela` caza) passing through the camera, a fire or explosion light, or the `nubes_suben` effect.
    - Inspect that shot alone with `--revision` or render a few frames.
 2. **Snow shots (`aterriza_cerca`) are cluttered.** Alkemade half-lying fills the frame with limbs (around 0:55–1:03). Try a wider plano or a new named plano in `bosque_nieve`.
-3. **QA still reports ~50 serious intersections**, mostly the gunner's arms against the turret glass and the soldier near the wreck. See `salida/historia-alkemade/qa_escena.json` (regenerate with `--chequeo`).
+3. **QA still reports ~50 serious intersections** (47 on the collaborator's run, 2026-11-27), mostly the gunner's arms against the turret glass and the soldier near the wreck. See `salida/historia-alkemade/qa_escena.json` (regenerate with `--chequeo`).
 4. **Explosion and fire look pale in some lights.** Untested in every night set.
 
 ### Then

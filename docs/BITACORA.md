@@ -12,6 +12,12 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-27 · collaborator's Claude (SeveralStuds) · main
+- Did: set up the collaborator's PC (Windows 11, NVIDIA GPU). Uses **Blender 5.3.0** (Steam copy) through `BLENDER_EXE`, ffmpeg 9.1 (winget), the 3 Piper voices, and a project `.venv` (see SETUP.md: the Microsoft Store Python hides its packages from `python -I`).
+- Result: `producir.py guiones\historia-alkemade.json --chequeo` passes with Blender 5.3: 58/58 shots, scene built in 131 s, voice 99.8 s. QA: 3 framing warnings (shots 5, 6, 38) and **47 serious intersections**, the same known problems as the owner's run (soldier_b near the wreck, gunner's arms in the turret).
+- Broken / not verified: no frames rendered yet on this PC, so Eevee 5.3 vs 5.2 look is not compared. The collaborator will not push `.blend` files saved in 5.3.
+- Next: pick a task from ESTADO "Open problems" and claim it there first.
+
 ## 2026-11-27 · owner's Claude · main
 - Did: created this repo and its handoff docs (CLAUDE.md, docs/ESTADO.md, DECISIONES.md, SETUP.md, COMO_SE_HACE_UN_VIDEO.md). Made the Blender and ffmpeg paths configurable (`BLENDER_EXE`, `FFMPEG_EXE`).
 - Result: project shareable; renders, models and third-party media stay out of git.
