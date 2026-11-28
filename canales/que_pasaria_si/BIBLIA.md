@@ -36,9 +36,8 @@ Same format as `canales/historia/BIBLIA.md`. Sections marked **Not decided** are
 - **"Chain of fixes"** (`referencia/ANALISIS_LOWPOLY_WHATIF.md`): "If you do X, you get Y. But Z happens. So you do W…", 4–7 links, and the ending returns to the first line.
 
 ## 4. World and characters
-**Not decided.** Starting points:
-- Reuse the history channel's block people and kit, which is cheaper. Or give the channel its own look so the two channels are told apart.
-- One character in one set that keeps changing, which is cheap per video (`ANALISIS_LOWPOLY_WHATIF.md`).
+**Not decided.** Rule: **this channel gets its own look** unless stated otherwise (DECISIONES 2026-11-28). Reusing the history channel's voxel people would need a written decision.
+Starting point: one character in one set that keeps changing, which is cheap per video (`ANALISIS_LOWPOLY_WHATIF.md`).
 
 ## 5. Look: materials, light and colour
 **Not decided.** Starting point: the colour tells you which world you're in. "Our universe" is sepia or desaturated, the alternate universe is fully saturated with its own label (`ANALISIS_MEXAVERSO.md`).
@@ -50,7 +49,7 @@ Same format as `canales/historia/BIBLIA.md`. Sections marked **Not decided** are
 **Not decided.** Starting point: in El Mexaverso's measurements, its most-viewed Shorts cut every ~1.3 s and its least-viewed every 2–2.4 s (`ANALISIS_MEXAVERSO.md`).
 
 ## 8. Acting and animation
-**Not decided.** If the block people are reused, the acting rules in `canales/historia/BIBLIA.md` §8 already work with them.
+**Not decided.**
 
 ## 9. On-screen text and graphics
 **Not decided.** The montage can already draw a top title, a timeline, big yellow text, labels, one-word subtitles and sepia grading (`pipeline/montar.py`).
@@ -75,7 +74,7 @@ Shared with every channel until decided otherwise:
 
 ## 14. Open questions (not decided)
 - Name, language, platforms, length.
-- Same block style as the history channel, or a different look?
+- Which look? (It will be its own, not the history channel's voxel style or the science channel's vector style, unless stated otherwise.)
 - Story structure: the El Mexaverso style, the chain of fixes, or something else?
 - Recurring character or not?
 - How much real science or fact goes into each scenario, and does it need sources?

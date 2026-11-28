@@ -4,6 +4,8 @@ Append new decisions at the top. The owner has the final word on creative direct
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-28 | **Science and fun facts channel ("Fun Fact") style:**<br>• bold flat vector art drawn entirely by code (pycairo/skia, numpy, ffmpeg);<br>• **no voiceover**;<br>• music and animation on one beat timeline;<br>• 40–60 s seamless loop.<br>Full rules: `canales/ciencia/BIBLIA.md` and `PROMPT.md`. It replaces the earlier starting points for that channel. *Decided by the collaborator (SeveralStuds); the owner can still change it.* | It comes from an analysis of @bit_wonder (pixel-art science Shorts made in code) with everything specific to that creator removed and pixel art switched to vector, so the channel doesn't copy it or its many pixel-art imitators. |
+| 2026-11-28 | **Each channel has its own visual style** unless stated otherwise. The history channel's voxel look is for history only. *Decided by the collaborator; the owner can still change it.* | Viewers should be able to tell the channels apart. |
 | 2026-11-23 | **Keep "look A"** (current materials and colours). The look v2 test is rejected. | Owner: "A se ve mejor". From Craftonomista he only wants the **shot style**: eye level, centred subject, calm camera, normal lens. |
 | 2026-11-20 | Rejected TRELLIS.2 / ComfyUI for characters. Maybe later for complex props (generate → voxelize). | Needs an NVIDIA GPU with ~24 GB (the owner has an AMD RX 6800M). Our box characters are simpler and more stable. |
 | 2026-11-19 | Story #2 = **Nicholas Alkemade**. Real-story format of **~90–100 s** (do not shorten). | Strongest signal from the topic finder (Yarnhub ×7.9, Aquish skydiving ×16.5). |

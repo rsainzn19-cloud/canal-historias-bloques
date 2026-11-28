@@ -12,6 +12,17 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Fun Fact style + ideas
+- Did:
+  - The science channel ("Fun Fact") got its style. It is bold flat vector drawn by code, with no voiceover and music and animation on one beat timeline. The style comes from the collaborator's analysis of @bit_wonder, made in another session, with that creator's specifics removed and pixel art switched to vector.
+    - `canales/ciencia/BIBLIA.md` was rewritten in the 15-section format. The old starting points are in its §15.
+    - New `PROMPT.md` holds the paste-ready prompt.
+  - New rule: **each channel has its own style unless stated otherwise.** It is recorded in DECISIONES, AGENTS, `canales/README.md` and the what-if and health bibles.
+  - New `IDEAS.md` in every channel, with 21 ideas in total, including the CPR-songs idea for health.
+- Not verified: no idea's facts are checked. Nothing for the vector channel is built (no library, no palette).
+- Waiting on the owner: confirm both 2026-11-28 decisions in DECISIONES.
+- Next: pick the vector channel's signature palette (render 3 options as style frames). Research the first ideas.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · science channel
 - Did: added a fourth planned channel, **science and fun facts** (how stars are born, how engines work, how antibiotics were discovered). Its bible is `canales/ciencia/BIBLIA.md`, with the same 15 sections, open questions, and starting points from `referencia/`: Zack D. Films, the "Science in 8bit" direction rules, block-world metaphors, insert shots, the chain of fixes.
 - Result: listed in `canales/README.md`, the ESTADO plan, AGENTS and README.

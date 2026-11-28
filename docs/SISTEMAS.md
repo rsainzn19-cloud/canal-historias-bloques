@@ -65,7 +65,7 @@ The fixed prefix makes it searchable: `grep "^## \[" docs/SISTEMAS.md | tail -10
 | **Agent instructions** | One source of truth for every AI agent; thin entry files per tool. | `AGENTS.md` (all) · `CLAUDE.md` (Claude Code) · `GEMINI.md` (Antigravity, Gemini CLI) | active |
 | **State, sessions, decisions** | Where to pick up · who did what · what was decided and why. | `docs/ESTADO.md` · `docs/BITACORA.md` · `docs/DECISIONES.md` | active |
 | **This catalog** | What exists and what was added. | `docs/SISTEMAS.md` | active |
-| **Channel style bibles** | One `BIBLIA.md` per channel with the same 15 sections (identity, content, structure, world, look, camera, pacing, acting, text, sound, never do, production, references, open questions, history). | `canales/README.md` · `canales/historia/` · `canales/que_pasaria_si/` · `canales/salud/` · `canales/ciencia/` | active |
+| **Channel style bibles** | One `BIBLIA.md` per channel with the same 15 sections, plus an `IDEAS.md` (video ideas) per channel and an optional paste-ready `PROMPT.md` (identity, content, structure, world, look, camera, pacing, acting, text, sound, never do, production, references, open questions, history). | `canales/README.md` · `canales/historia/` · `canales/que_pasaria_si/` · `canales/salud/` · `canales/ciencia/` | active |
 
 ---
 
@@ -111,3 +111,12 @@ Entries before 2026-11-27 were rebuilt from `docs/BITACORA.md` and `docs/DECISIO
 
 ## [2026-11-28] nuevo | collaborator SeveralStuds (Claude) | Science channel bible (`canales/ciencia/`)
 - Fourth channel bible, same 15 sections. Open questions and starting points only.
+
+## [2026-11-28] cambio | collaborator SeveralStuds (Claude) | Science channel style: vector, no voice, beat-synced
+- `canales/ciencia/BIBLIA.md` was rewritten with the decided style: bold flat vector drawn by code (pycairo/skia, numpy, ffmpeg), no voiceover, one beat timeline for music and animation, 40–60 s loop. The earlier starting points moved to its §15.
+- New `canales/ciencia/PROMPT.md`: the same rules as a paste-ready prompt to hand an AI agent per video.
+- Not built yet: no vector library or `build.py` in the repo.
+
+## [2026-11-28] nuevo | collaborator SeveralStuds (Claude) | Video ideas file per channel (`IDEAS.md`)
+- `canales/<channel>/IDEAS.md` in every channel folder, with status values (idea → researched → in production → published) and a "Done or dropped" section.
+- 21 starting ideas (history 5, what if 5, health 6, science 5). Their facts are not checked yet.

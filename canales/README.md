@@ -1,15 +1,24 @@
 # Channels
 
-One folder per channel. Each has a `BIBLIA.md` (style bible) with the same 15 sections, so any AI agent can compare channels or start a new one from the same template.
+One folder per channel. Every bible has the same 15 sections, so any AI agent can compare channels or start a new one from the same template.
 
-| Channel | Folder | Status |
-|---|---|---|
-| History: true stories about specific people | [`historia/`](historia/BIBLIA.md) | in production |
-| What if…? scenarios | [`que_pasaria_si/`](que_pasaria_si/BIBLIA.md) | idea |
-| Health tips for an older audience (Facebook) | [`salud/`](salud/BIBLIA.md) | idea |
-| Science and fun facts: how stars are born, how engines work, how antibiotics were discovered | [`ciencia/`](ciencia/BIBLIA.md) | idea |
+**Each channel has its own visual style unless stated otherwise** (DECISIONES 2026-11-28). Never carry one channel's look into another without a written decision.
+
+| Channel | Folder | Style | Status |
+|---|---|---|---|
+| History: true stories about specific people | [`historia/`](historia/BIBLIA.md) | Voxel blocks, Blender, narrator voice | in production |
+| What if…? scenarios | [`que_pasaria_si/`](que_pasaria_si/BIBLIA.md) | not decided | idea |
+| Health tips for an older audience (Facebook) | [`salud/`](salud/BIBLIA.md) | not decided | idea |
+| Science and fun facts ("Fun Fact"): how stars are born, how engines work, how antibiotics were discovered | [`ciencia/`](ciencia/BIBLIA.md) | Bold flat vector drawn by code, no voice, beat-synced music | style decided, nothing built |
 
 All channels are planned to be managed from one app that posts to YouTube, Instagram, Facebook and maybe TikTok and shows analytics. It is not started (see `docs/ESTADO.md`, "The bigger plan").
+
+## Files in each channel folder
+| File | What it is |
+|---|---|
+| `BIBLIA.md` | The style bible: the 15 sections below. Every channel has one. |
+| `IDEAS.md` | Video ideas waiting to be researched, with their status. Every channel has one. |
+| `PROMPT.md` | Optional. The same rules as a paste-ready prompt for an AI agent. Only `ciencia/` has one so far. When present, change it together with `BIBLIA.md`. |
 
 ## The 15 sections of every bible
 1. Channel identity
@@ -32,4 +41,4 @@ All channels are planned to be managed from one app that posts to YouTube, Insta
 - A section holds only decided rules, each with its date and source.
 - Anything not decided goes in section 14.
 - Never delete a rule. Move it to section 15 with the date and the reason.
-- To add a channel, copy a bible, keep the headings, and add a row to this table and to `docs/SISTEMAS.md`.
+- To add a channel, copy a bible, keep the headings, give it its own `IDEAS.md`, and add a row to this table and to `docs/SISTEMAS.md`.

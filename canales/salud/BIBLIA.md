@@ -33,7 +33,7 @@ Same format as `canales/historia/BIBLIA.md`. Sections marked **Not decided** are
 **Not decided.**
 
 ## 4. World and characters
-**Not decided.** Should it share the block style with the other channels, or have its own look?
+**Not decided.** Rule: **this channel gets its own look** unless stated otherwise (DECISIONES 2026-11-28). Which look is still open.
 
 ## 5. Look: materials, light and colour
 **Not decided.**
@@ -68,7 +68,7 @@ Shared with every channel until decided otherwise:
 ## 14. Open questions (not decided)
 - Name, language, platforms besides Facebook, length.
 - Which sources count as trustworthy, and how they are cited.
-- The look, the presenter, and the pacing for an older audience.
+- The look (its own, per the 2026-11-28 rule), the presenter, and the pacing for an older audience.
 - Which existing health channels to study as references.
 
 ## 15. History: overridden or rejected

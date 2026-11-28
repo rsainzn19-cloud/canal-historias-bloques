@@ -1,13 +1,24 @@
-# Style bible: Science and fun facts channel
+# Style bible: Science and fun facts channel ("Fun Fact")
 
-**Channel:** science explained through facts and fun facts, for example how stars are born, how engines work, or how antibiotics were discovered.
-**Status:** idea. Nothing is decided or built yet.
+**Channel:** short science explainers and fun facts, for example how stars are born, how engines work, how antibiotics were discovered.
+**Status:** style decided, nothing built yet.
+**Decided:** 2026-11-28 by the collaborator (SeveralStuds). The owner can still change it.
 **Last updated:** 2026-11-28.
 
-Same format as `canales/historia/BIBLIA.md`. Sections marked **Not decided** are still open. "Starting points" are ideas from the repo's existing research, **not decisions**.
+**This channel has its own style.**
+- It does **not** use the history channel's Blender voxel pipeline.
+- Everything is **bold flat vector art drawn by code**.
+- There is **no voiceover**: on-screen text and music carry the story.
+- The music and the animation follow **one beat timeline**.
+
+**Two files, one set of rules:**
+- This file is the bible, in the shared 15-section format.
+- [`PROMPT.md`](PROMPT.md) is the same rules as a paste-ready prompt to give an AI agent for each video.
+- **Change both together.**
 
 **How to edit:**
-- When something is decided, replace "Not decided" with the rule, the date and who decided it.
+- Only decided rules go here, with the date and who decided.
+- Open items go in section 14.
 - Never delete a rule. Move it to section 15 with the date and the reason.
 
 ---
@@ -15,89 +26,133 @@ Same format as `canales/historia/BIBLIA.md`. Sections marked **Not decided** are
 ## 1. Channel identity
 | Item | Rule | Source |
 |---|---|---|
-| Topic | Science facts and fun facts: how things work (engines), how nature works (how stars are born), how discoveries happened (antibiotics). | Collaborator, 2026-11-28 |
-| Audience | Not decided. | — |
-| Platforms | Managed from the planned all-in-one app (YouTube, Instagram, Facebook, maybe TikTok). Which ones for this channel: **not decided**. | ESTADO plan |
-| Format | Not decided (probably vertical Shorts like the other channels). | — |
-| Length | Not decided. | — |
-| Language | Not decided. | — |
-| Presenter | Not decided. | — |
+| Topic | Science facts and fun facts: how things work, how nature works, how discoveries happened. | Collaborator, 2026-11-28 |
+| Working name | "Fun Fact". The final name is not decided. | Collaborator, 2026-11-28 |
+| Format | Vertical 1080×1920, 30 fps (60 fps allowed for very smooth motion). | PROMPT §1 |
+| Length | 40–60 s, a **seamless loop**: the last frame flows into the first. | PROMPT §1 |
+| Voice | **None.** On-screen text and music tell the story. | PROMPT §3 |
+| Platforms | Through the planned all-in-one app. Which platforms: not decided. | ESTADO plan |
 
 ## 2. Content rules
-**Not decided.** Questions to settle:
-- **Sources:** facts and numbers will likely need sources, like the history channel's rule 5. Which sources count? Textbooks, NASA or ESA, universities, science museums?
-- **Simplifying without getting it wrong:** analogies are needed to explain science, but must not teach something false. Who checks that?
-- **Overlap with the history channel:** discovery stories ("how antibiotics were discovered" is Alexander Fleming's story) are also stories about a specific person. Which channel gets them? See section 14.
+- **Every on-screen claim must be true and sourced.** Research first.
+- **Source order:** NASA, NIST, NOAA, peer-reviewed papers, university pages, then Wikipedia.
+- If sources disagree, use the conservative figure or cut the claim.
+- **Round numbers honestly:** "about", "~", "up to".
+*(PROMPT §6)*
 
 ## 3. Story structure
-**Not decided.** Starting points:
-- **Science explained as a story:** why something happens, told like a story, for example the microwave or why the sky is blue. This was one of the history channel's story types on 2026-11-08, and the microwave video already works this way. *(`FORMATO_HISTORIAS.md`)*
-- **Zack D. Films** (inventions and facts, median 10 M views; `referencia/ANALISIS_SHORTS_FAMOSOS.md`):
-  - starts in the middle of the action, with no introduction;
-  - every sentence is a visible physical action;
-  - ends on the result, with no moral;
-  - 28–41 s.
-- **"Chain of fixes"** (`referencia/ANALISIS_LOWPOLY_WHATIF.md`): "If you do X, you get Y. But Z happens. So you do W…". The analysis says it fits science and inventions, for example how an engine was improved step by step.
+- **One continuous journey:**
+  1. hook: the everyday thing;
+  2. zoom in to the mechanism (down to molecule, cell or atom level when relevant);
+  3. the mechanism step by step;
+  4. the twist or surprising fact;
+  5. pull back out;
+  6. loop to the start.
+- **First frame:** the hook number or claim, 2–4 words, big in the top third (e.g. "15,000 VOLTS"). Then the full question as the title.
+- **Music shape:** build to a musical peak at the twist, then resolve to the home chord at the loop point.
+*(PROMPT §3, §4, §5)*
 
 ## 4. World and characters
-**Not decided.** Starting points:
-- **Explain with the rules of our block world.** Craftonomista explains real things through game metaphors (`referencia/ANALISIS_CRAFTONOMISTA.md` §9). The analysis suggests the same for explaining concepts.
-- Reuse the history channel's block people and kit, which is cheaper. Or give the channel its own look so the channels are told apart.
+- **One clear setting per topic,** built from 3 layers (background, subject, foreground) with gentle parallax.
+- **Ambient motion:** drifting particles, bobbing objects, slow rotation.
+- **No recurring mascot or character** is defined.
+*(PROMPT §2)*
 
 ## 5. Look: materials, light and colour
-**Not decided.** Starting point: Zack D. Films uses a clean single-colour background (cyan) for invention stories (`ANALISIS_SHORTS_FAMOSOS.md`).
+Bold flat vector in a "sticker / cut-paper" style:
+- **Fills:** flat colour, no gradients except at most one subtle background gradient.
+- **Outlines:** thick, uniform and dark on **every** object (about 6–8 px at 1080 wide), with rounded joins and caps.
+- **One fixed signature palette in every video:** 1 dark outline colour, 1 off-white paper colour and 5–6 bold accent colours. The hex codes are written once into the shared library and never improvised. The palette is not picked yet (section 14).
+- **Paper grain:** a light paper-grain or noise texture over the whole frame (2–4 % opacity), so it feels printed, not digital.
+- **Shapes:** simple geometry (circles, rounded rectangles, clean curves) with slightly chunky, friendly proportions.
+- **Shadows** are flat offset shapes in the outline colour, never blurred.
+- **Composition:** the subject centred, strong contrast, lots of breathing room.
+- **Never:** glows, lens flares, soft blur.
+*(PROMPT §2)*
 
 ## 6. Camera and shots
-**Not decided.** Starting points:
-- **Cheap insert shots,** about 1 s each: an object or number on a coloured background, a map, a globe, an icon. They need no full set. *(`ANALISIS_MEXAVERSO.md`)*
-- **First-person shots** with a block arm holding the tool are cheap: no face and no full body. *(`ANALISIS_AQUISH.md`)*
+- **Transitions are morphs, match-cuts or zoom-throughs,** not hard cuts. The exception is a hard cut that lands on a downbeat.
+- The subject stays centred. The camera journey is a zoom in to the mechanism and a pull back out.
+*(PROMPT §2, §4)*
 
 ## 7. Pacing and editing
-**Not decided.**
+- **Everything follows one event timeline measured in beats.**
+- Choose a tempo that fits the mood (70–120 BPM) and a key.
+- Every scene change starts on a bar's downbeat.
+- Every visual event (text pop, morph, impact, particle burst, colour change, line draw-on) is placed on the beat or the 8th-note grid.
+*(PROMPT §5)*
 
 ## 8. Acting and animation
-**Not decided.** Starting point: the direction rules of the "Science in 8bit" reel (29.9 M views in 23 days; `ANALISIS_AQUISH.md` §2):
-- one key moment per shot, landing on the word;
-- anticipation before the action;
-- know where the eye goes;
-- a perfect loop.
-
-The history channel already adopted these rules (DECISIONES 2026-11-19). If the block people are reused, the acting rules in `canales/historia/BIBLIA.md` §8 apply too.
+- **Use what vector does best:**
+  - shapes morph into each other;
+  - lines draw themselves on;
+  - objects squash and stretch on impacts;
+  - things split apart to reveal what's inside.
+- **Eased motion only:** ease-in-out, with a slight overshoot on arrivals. Never linear, never shaky.
+- **The scene breathes with the music:** small objects pulse slightly (2–4 % scale) on every beat.
+*(PROMPT §4, §5)*
 
 ## 9. On-screen text and graphics
-**Not decided.** Starting points:
-- Zack D. Films' explaining tricks: a glowing yellow outline on the object being discussed, a red ✗ when something fails, a thought bubble, a calendar that flips pages for passing time. *(`ANALISIS_SHORTS_FAMOSOS.md`)*
-- **Diagrams and counters already exist:**
-  - arrows and dashed routes (`efectos.py`);
-  - a HUD counter (`montar.py`), which could show temperature, speed or pressure;
-  - big yellow text for numbers.
+- **Font:** bold, thick, heavy sans-serif with a free licence (e.g. Anton, Bebas Neue Bold, Archivo Black). It is large and has the same thick dark outline as the artwork, so text and drawings feel like one style.
+- **Fact labels:** at most ~6 words, with the key word in the accent colour that matches the thing it names.
+- **Big numbers** get their own full-width card and count up on the beat.
+- **Text entry and exit:** text pops in on a beat (scale 0 → 110 % → 100 %) and leaves cleanly.
+*(PROMPT §3)*
 
 ## 10. Voice, music and sound
-**Not decided.** The pipeline already has Piper voices and music by code.
+- **No voiceover.**
+- **The soundtrack is generated from the same beat timeline,** so picture and sound can never drift apart. It has a soft pad and a bass carrying the chords, a light beat, and a synth note for each visual event.
+- **Sonify the science:** map the topic's key quantity to pitch, rhythm or timbre, and state the mapping chosen. For example:
+  - wavelength → pitch;
+  - temperature → tempo;
+  - a count → the number of notes;
+  - an impact → percussion.
+*(PROMPT §5)*
 
 ## 11. Never do
-Shared with every channel until decided otherwise:
-- No assets, characters, fonts or names from existing games or franchises.
-- No extremist symbols.
-- Never re-upload reference videos.
+- No stock footage, no AI-generated images or video, no audio samples we didn't synthesise. *(PROMPT §1)*
+- No glows, lens flares, soft blur, extra gradients, linear motion or shaky motion. *(PROMPT §2, §4)*
+- **Don't copy the reference channel @bit_wonder.** That means no mascot, username sign, headphone icon, pixel font or caption wording from it. *(Collaborator, 2026-11-28)*
+- **No pixel art,** so the channel doesn't look like @bit_wonder or its many imitators. *(Collaborator, 2026-11-28)*
+- No assets, characters, fonts or names from existing games or franchises; no extremist symbols. *(shared with every channel)*
 
 ## 12. Production
-**Not decided.** The history pipeline (`pipeline/producir.py`) could probably make these videos. Science may need new kinds of shots (diagrams, cutaways of machines, space scenes); none exist yet.
+- **Stack:** Python with pycairo (or skia-python) for smooth vector drawing, numpy for audio, ffmpeg to put picture and sound together. *(PROMPT §1)*
+- **One project folder per video** with a single `build.py` that renders everything from scratch.
+- **One small shared library** of shapes, easing curves, text helpers and the palette, so every video shares one style.
+- **Workflow, stopping for review after each step:**
+  1. Research: 6–10 facts, each with its source URL. Flag anything uncertain.
+  2. Beat sheet: a table of bars → what's on screen → on-screen text → sound event.
+  3. Style frames: a contact sheet of 9–12 stills.
+  4. Full render: MP4 and WAV, then a contact sheet of the final for QA.
+  5. Caption.
+- **Caption:**
+  - line 1 is the title as a question;
+  - then a short paragraph that answers the question in its first sentence and tells the story in 3–5 sentences;
+  - then "Sources:" (publisher, "page title");
+  - a one-line note in our own words that AI tools helped make the video;
+  - 5 hashtags: 2 topic tags, the field (#physics, #biology…) and 2 style tags (e.g. #motiondesign #animation).
+  *(PROMPT §7, §8)*
+- **Nothing is built yet.** The repo has no vector library and no `build.py`; see section 14.
 
-## 13. References (our analyses, in `referencia/`)
-- `ANALISIS_SHORTS_FAMOSOS.md`: Zack D. Films, the leading Shorts channel for inventions and facts.
-- `ANALISIS_AQUISH.md`: the "Science in 8bit" reel and its direction rules; HUD and diagrams.
-- `ANALISIS_CRAFTONOMISTA.md`: explaining real concepts with block-world metaphors.
-- `ANALISIS_MEXAVERSO.md`: cheap insert shots, one shot per keyword.
-- `ANALISIS_LOWPOLY_WHATIF.md`: the "chain of fixes" format, which fits science and inventions.
+## 13. References
+- **@bit_wonder (Instagram):** pixel-art science Shorts made in code, where the music and the animation follow one beat timeline. The collaborator's "Video creator prompt analysis" session studied it on 2026-11-28, removed everything specific to that creator, and switched to bold vector art. The analysis itself is not in the repo.
+- **Free fonts:** Anton, Bebas Neue, Archivo Black. Check each licence before use.
 
 ## 14. Open questions (not decided)
-- Name, audience, language, platforms, length.
-- **Where discovery stories go:** this channel or the history channel? One possible split: history covers the person's story, and this channel covers how the thing works.
-- Same block style as the history channel, or a different look?
-- Story structure: a story (Zack D.), a chain of fixes, a straight explanation, or a mix?
-- Which sources are trusted, and who checks simplified explanations?
-- Recurring character or presenter?
+- **The signature palette.** Suggested by the analysis: on the first run, render 3 palettes as style frames, let the user pick one, and keep it for every video.
+- Final channel name, platforms, and the language of the on-screen text.
+- 30 or 60 fps.
+- **Where the code lives:** a new folder in this repo (e.g. `canales/ciencia/codigo/`) or a separate repo.
+- **Discovery stories** (e.g. Fleming and antibiotics) overlap with the history channel. Which channel gets them?
 
 ## 15. History: overridden or rejected
-*(none yet)*
+- **2026-11-28,** when the vector style was decided: the earlier starting points for this channel are no longer the plan. They were:
+  - reuse the history channel's Blender voxel people;
+  - Zack D. Films storytelling with a voice;
+  - block-world metaphors;
+  - one-second insert shots;
+  - the "chain of fixes" format;
+  - Zack D.'s single-colour backgrounds.
+
+  They remain in `referencia/` (`ANALISIS_SHORTS_FAMOSOS.md`, `ANALISIS_CRAFTONOMISTA.md`, `ANALISIS_MEXAVERSO.md`, `ANALISIS_LOWPOLY_WHATIF.md`). The direction rules of the "Science in 8bit" reel (`ANALISIS_AQUISH.md`) mostly live on in the beat-synced key moments of section 7.
