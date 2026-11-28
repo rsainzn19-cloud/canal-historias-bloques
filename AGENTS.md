@@ -42,6 +42,8 @@ Narration is in Spanish first, English versions second. Target length ~90–100 
 - Both may be away. Leave the repo in a state the other person's agent can pick up from `docs/ESTADO.md` alone.
 
 ## Hard creative rules (the owner set these; do not break them)
+These rules are for the **history channel**, the one this pipeline currently makes. Its full style bible is `canales/historia/BIBLIA.md`. The other planned channels (what if, health) have their own bibles in `canales/` with the same sections. Read the bible of the channel you are working on.
+
 1. **Show the action.** Every shot shows **people doing what is narrated** (enlisting, working, falling, signing). Never a shot of only an object or a number on a pedestal. Numbers and years go as text over a scene with people.
 2. **Own style, no IP.** No Minecraft assets, mobs, items, skins or font. No copying a specific existing game or character. No Nazi or extremist symbols, even in WWII stories: use plain grey uniforms without insignia.
 3. **Look A.** Keep the current materials and colours. A "look v2" test (pixel textures at fixed density, AgX, pixel font, `blender/scripts/look_v2.py`) was **rejected** by the owner. Do not apply it.
@@ -73,9 +75,10 @@ Narration is in Spanish first, English versions second. Target length ~90–100 
 | `blender/scripts/efectos.py` | Effects: fire, tracers, smoke, snow, gas, explosions, dashed routes, arrows, rising clouds. |
 | `blender/scripts/colision.py` | Rotated-box collision checks used by the QA. |
 | `blender/scripts/construir_props.py` → `blender/PROPS.blend` + `blender/props/catalogo.json` | Props library. Rebuild PROPS.blend after editing props. |
+| `canales/` | **One style bible per channel** (`historia/`, `que_pasaria_si/`, `salud/`), all with the same 15 sections. Index in `canales/README.md`. |
 | `referencia/*.md` | Our analyses of reference channels (what to copy and what not). The media itself is not in the repo. |
 | `docs/` | `ESTADO.md` (state and next steps), `BITACORA.md` (session log), `SISTEMAS.md` (catalog of systems + log of additions), `DECISIONES.md` (decisions and why), `SETUP.md` (install on a new machine), `COMO_SE_HACE_UN_VIDEO.md` (end-to-end workflow). |
-| `ESTRATEGIA_NOTICIAS.md`, `FORMATO_HISTORIAS.md`, `blender/KIT.md`, `referencia/BIBLIA_ANIMACION.md` | Older planning docs. Useful background, partly outdated (the news format and the hosts Kino/NEKO were dropped). |
+| `ESTRATEGIA_NOTICIAS.md`, `FORMATO_HISTORIAS.md`, `blender/KIT.md` | Older planning docs (the old animation bible is now §8 of `canales/historia/BIBLIA.md`). Useful background, partly outdated (the news format and the hosts Kino/NEKO were dropped). |
 
 The code, comments, file names and JSON keys are in **Spanish** (`guion` = script, `toma` = shot, `plano` = framing, `set` = scene, `reparto` = cast, `acciones` = actions, `salida` = output, `borrador` = draft). Keep them in Spanish for consistency.
 

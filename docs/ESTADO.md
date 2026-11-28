@@ -7,9 +7,9 @@ _Told to the collaborator's Claude on 2026-11-28. The owner confirms the details
 
 | Channel | Topic | Audience / platforms | Style | Status |
 |---|---|---|---|---|
-| **History (this repo)** | True stories about **specific people** (Percy Spencer, Nicholas Alkemade). | YouTube Shorts, Instagram, Facebook, maybe TikTok | Look A, voxel blocks, Craftonomista shots. Style references: `referencia/ANALISIS_ESTILO.md` (visual language), `BIBLIA_ANIMACION.md` (acting and expressions), `ANALISIS_CRAFTONOMISTA.md` (shots), `ANALISIS_SHORTS_FAMOSOS.md` (Zack D. Films format), rules in `AGENTS.md`. `FORMATO_HISTORIAS.md` is outdated (hosts dropped, length now ~90–100 s). | in production |
-| **What if** | "What if aliens invaded Earth?", "What if everyone got magic powers?" | not decided | Not decided. Related analyses: `ANALISIS_MEXAVERSO.md` ("¿Y si…?" Shorts), `ANALISIS_LOWPOLY_WHATIF.md` and `ANALISIS_WHATIF_ANIMATOR.md` (cheap one-character format). | idea |
-| **Health** | Practical tips to stay healthy. | Older audience, mainly **Facebook** | Not decided. Nothing in the repo yet. | idea |
+| **History (this repo)** | True stories about **specific people** (Percy Spencer, Nicholas Alkemade). | YouTube Shorts, Instagram, Facebook, maybe TikTok | Look A, voxel blocks, Craftonomista shots. **Bible: `canales/historia/BIBLIA.md`** (every established rule, with sources). | in production |
+| **What if** | "What if aliens invaded Earth?", "What if everyone got magic powers?" | not decided | Not decided. **Bible: `canales/que_pasaria_si/BIBLIA.md`** (open questions and starting points from `referencia/`). | idea |
+| **Health** | Practical tips to stay healthy. | Older audience, mainly **Facebook** | Not decided. **Bible: `canales/salud/BIBLIA.md`** (open questions). | idea |
 
 - **Management app (later, not started):** one place to manage every account. One upload posts to YouTube, Instagram, Facebook and maybe TikTok, and it shows each video's analytics. Do not start it until both people ask.
 - Things to check before the new channels start:

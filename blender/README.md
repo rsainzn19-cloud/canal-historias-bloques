@@ -33,5 +33,5 @@ Blender 5.2.3 LTS · Eevee · 1080×1920 (Shorts) · 30 fps · color "Khronos PB
 ```
 Renderizar la demo a 540×960 tarda unos 26 s para 120 frames (0.2 s por frame).
 
-## Reglas de animación aplicadas (ver `referencia/BIBLIA_ANIMACION.md`)
+## Reglas de animación aplicadas (ver `canales/historia/BIBLIA.md` (§8))
 Cara que cambia en 1 frame · anticipación de 3 frames y tirón · parpadeo de 2 frames · boca cada 2-4 frames · los ojos se mueven antes que la cabeza · pausas que siguen moviéndose.

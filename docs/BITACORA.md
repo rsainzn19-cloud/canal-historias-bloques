@@ -12,6 +12,16 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · channel bibles
+- Did: created `canales/` with one style bible per channel, all with the same 15 sections.
+  - `historia/BIBLIA.md` gathers every rule established before today, each with its source. The old `referencia/BIBLIA_ANIMACION.md` is merged into its §8 (NEXO notes kept in §8.4).
+  - Rejected or overridden ideas (hosts, 45–60 s, look v2, wide lens and handheld camera) are in its §15.
+  - `que_pasaria_si/` and `salud/` hold only open questions and starting points from `referencia/`.
+  - AGENTS.md, README, ESTADO, SISTEMAS, `blender/README.md` and the docstring of `nexo_anim.py` point to the new files.
+- Result: each channel has a place for its decisions. Nothing new was decided for the history channel.
+- Not verified: the owner hasn't reviewed whether the history bible matches what they intended. In §8 (rules 4–6), the trailer's gag rules were adapted to the calm camera; that adaptation is my reading, so the owner should check it.
+- Next: the owner reviews `canales/historia/BIBLIA.md`. Both decide the open questions of the new channels.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · channel plan
 - Did: wrote the bigger plan into `docs/ESTADO.md` ("The bigger plan"). There will be three channels: history about specific people (this repo), what-if scenarios, and health tips for an older Facebook audience. Later, one app will manage every account (cross-posting and analytics).
 - Result: the history channel's style files are listed, and so are the existing what-if analyses. Nothing exists yet for health.

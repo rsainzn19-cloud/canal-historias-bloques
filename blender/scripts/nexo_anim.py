@@ -1,4 +1,4 @@
-"""Funciones de animación de NEXO con las reglas de BIBLIA_ANIMACION.md.
+"""Funciones de animación de NEXO con las reglas de canales/historia/BIBLIA.md (§8, antes BIBLIA_ANIMACION.md).
 
 Se importa dentro de Blender (con NEXO.blend abierto):
     import sys; sys.path.append(r"D:\\CanalNoticias\\blender\\scripts"); import nexo_anim as na
