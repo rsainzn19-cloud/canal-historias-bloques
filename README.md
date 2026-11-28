@@ -16,7 +16,7 @@ Then say: *"Ponte al día con el proyecto y dime dónde vamos"* / *"Get up to sp
 | [`docs/ESTADO.md`](docs/ESTADO.md) | Current state, open problems, next steps |
 | [`docs/BITACORA.md`](docs/BITACORA.md) | Session log: who did what |
 | [`docs/SISTEMAS.md`](docs/SISTEMAS.md) | Catalog of every system + log of new additions |
-| [`canales/`](canales/README.md) | One style bible per channel: history, what if, health |
+| [`canales/`](canales/README.md) | One style bible per channel: history, what if, health, science |
 | [`docs/DECISIONES.md`](docs/DECISIONES.md) | Decisions and why |
 | [`docs/SETUP.md`](docs/SETUP.md) | Install on a new machine |
 | [`docs/COMO_SE_HACE_UN_VIDEO.md`](docs/COMO_SE_HACE_UN_VIDEO.md) | End-to-end workflow |

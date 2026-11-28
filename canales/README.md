@@ -7,6 +7,7 @@ One folder per channel. Each has a `BIBLIA.md` (style bible) with the same 15 se
 | History: true stories about specific people | [`historia/`](historia/BIBLIA.md) | in production |
 | What if…? scenarios | [`que_pasaria_si/`](que_pasaria_si/BIBLIA.md) | idea |
 | Health tips for an older audience (Facebook) | [`salud/`](salud/BIBLIA.md) | idea |
+| Science and fun facts: how stars are born, how engines work, how antibiotics were discovered | [`ciencia/`](ciencia/BIBLIA.md) | idea |
 
 All channels are planned to be managed from one app that posts to YouTube, Instagram, Facebook and maybe TikTok and shows analytics. It is not started (see `docs/ESTADO.md`, "The bigger plan").
 

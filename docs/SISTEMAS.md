@@ -65,7 +65,7 @@ The fixed prefix makes it searchable: `grep "^## \[" docs/SISTEMAS.md | tail -10
 | **Agent instructions** | One source of truth for every AI agent; thin entry files per tool. | `AGENTS.md` (all) · `CLAUDE.md` (Claude Code) · `GEMINI.md` (Antigravity, Gemini CLI) | active |
 | **State, sessions, decisions** | Where to pick up · who did what · what was decided and why. | `docs/ESTADO.md` · `docs/BITACORA.md` · `docs/DECISIONES.md` | active |
 | **This catalog** | What exists and what was added. | `docs/SISTEMAS.md` | active |
-| **Channel style bibles** | One `BIBLIA.md` per channel with the same 15 sections (identity, content, structure, world, look, camera, pacing, acting, text, sound, never do, production, references, open questions, history). | `canales/README.md` · `canales/historia/` · `canales/que_pasaria_si/` · `canales/salud/` | active |
+| **Channel style bibles** | One `BIBLIA.md` per channel with the same 15 sections (identity, content, structure, world, look, camera, pacing, acting, text, sound, never do, production, references, open questions, history). | `canales/README.md` · `canales/historia/` · `canales/que_pasaria_si/` · `canales/salud/` · `canales/ciencia/` | active |
 
 ---
 
@@ -108,3 +108,6 @@ Entries before 2026-11-27 were rebuilt from `docs/BITACORA.md` and `docs/DECISIO
 - `canales/historia/BIBLIA.md` gathers every style rule already established for the history channel, each with its source: AGENTS rules, DECISIONES, what the reference analyses decided to take, and the animation bible.
 - `canales/que_pasaria_si/BIBLIA.md` and `canales/salud/BIBLIA.md` use the same 15 sections. They hold open questions and starting points only; nothing is decided.
 - Retired: `referencia/BIBLIA_ANIMACION.md`, merged into §8 of the history bible (still in git history).
+
+## [2026-11-28] nuevo | collaborator SeveralStuds (Claude) | Science channel bible (`canales/ciencia/`)
+- Fourth channel bible, same 15 sections. Open questions and starting points only.

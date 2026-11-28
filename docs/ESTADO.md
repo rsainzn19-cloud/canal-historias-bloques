@@ -10,6 +10,7 @@ _Told to the collaborator's Claude on 2026-11-28. The owner confirms the details
 | **History (this repo)** | True stories about **specific people** (Percy Spencer, Nicholas Alkemade). | YouTube Shorts, Instagram, Facebook, maybe TikTok | Look A, voxel blocks, Craftonomista shots. **Bible: `canales/historia/BIBLIA.md`** (every established rule, with sources). | in production |
 | **What if** | "What if aliens invaded Earth?", "What if everyone got magic powers?" | not decided | Not decided. **Bible: `canales/que_pasaria_si/BIBLIA.md`** (open questions and starting points from `referencia/`). | idea |
 | **Health** | Practical tips to stay healthy. | Older audience, mainly **Facebook** | Not decided. **Bible: `canales/salud/BIBLIA.md`** (open questions). | idea |
+| **Science and fun facts** | How stars are born, how engines work, how antibiotics were discovered. | not decided | Not decided. **Bible: `canales/ciencia/BIBLIA.md`** (open questions and starting points). Overlaps with history on discovery stories (see its §14). | idea |
 
 - **Management app (later, not started):** one place to manage every account. One upload posts to YouTube, Instagram, Facebook and maybe TikTok, and it shows each video's analytics. Do not start it until both people ask.
 - Things to check before the new channels start:

@@ -12,6 +12,12 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · science channel
+- Did: added a fourth planned channel, **science and fun facts** (how stars are born, how engines work, how antibiotics were discovered). Its bible is `canales/ciencia/BIBLIA.md`, with the same 15 sections, open questions, and starting points from `referencia/`: Zack D. Films, the "Science in 8bit" direction rules, block-world metaphors, insert shots, the chain of fixes.
+- Result: listed in `canales/README.md`, the ESTADO plan, AGENTS and README.
+- Open: discovery stories (e.g. Fleming and antibiotics) overlap with the history channel. To decide which channel gets them.
+- Next: both decide the open questions.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · channel bibles
 - Did: created `canales/` with one style bible per channel, all with the same 15 sections.
   - `historia/BIBLIA.md` gathers every rule established before today, each with its source. The old `referencia/BIBLIA_ANIMACION.md` is merged into its §8 (NEXO notes kept in §8.4).
