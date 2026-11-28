@@ -12,6 +12,12 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Fun Fact: game textures allowed
+- Did: the collaborator lifted the ban on game assets **for the Fun Fact channel only**: game textures are allowed under the game's usage guidelines (no implied endorsement, a disclaimer in the bio and descriptions). BIBLIA §11, §12, §14, §15 and DECISIONES updated. Characters, fonts and names from games stay banned.
+- Not done: the collaborator also asked to upload the texture pack. It was **not pushed**: game EULAs forbid redistributing their files and the repo is public, so it stays git-ignored. Each person copies it from their own copy.
+- Not changed: `AGENTS.md` rule 2 (history channel, no Minecraft assets) is the owner's rule.
+- Next: the owner may want to review this; the collaborator picks the channel's look.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Fun Fact: local texture test + faster 3D render
 - Did:
   - At the collaborator's request, rendered the 3D lightning video once with a **third-party block texture pack** the collaborator keeps on their PC. The code that loads it is now committed: `rayo3d_blender.py` reads PNGs from the folder in the env variable `RAYO_TEXTURAS` (only when it is set) and maps them onto the grass, dirt, house, tree, cloud, ice, graupel and arrows. Without the variable it renders look A as before.

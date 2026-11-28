@@ -122,9 +122,15 @@ Bold flat vector in a "sticker / cut-paper" style:
 - No glows, lens flares, soft blur, extra gradients, linear motion or shaky motion. *(PROMPT §2, §4)*
 - **Don't copy the reference channel @bit_wonder.** That means no mascot, username sign, headphone icon, pixel font or caption wording from it. *(Collaborator, 2026-11-28)*
 - **No pixel art,** so the channel doesn't look like @bit_wonder or its many imitators. *(Collaborator, 2026-11-28)*
-- No assets, characters, fonts or names from existing games or franchises; no extremist symbols. *(shared with every channel)*
+- No characters, fonts or names from existing games or franchises, and no extremist symbols. *(shared with every channel)*
+- **Game textures are allowed on this channel** (collaborator, 2026-11-28), e.g. block textures from the collaborator's own copy of a game. Follow that game's usage guidelines:
+  - never suggest the game's maker endorses or runs the channel;
+  - put a disclaimer in the channel bio and in every video description that uses them;
+  - keep it lawful.
+  - The texture files themselves stay out of this public repo (see section 12).
 
 ## 12. Production
+- **Third-party texture packs** go in `canales/ciencia/Textures/` on each PC, which git ignores. Each person copies them from their own licensed copy of the game; they are never pushed to the public repo. *(Collaborator, 2026-11-28)*
 - **Retention review (standing rule for every channel, collaborator, 2026-11-28).** Make every video as a hypercritical creator aiming for the most viewer retention possible while keeping it entertaining. The cross-channel rule is in `AGENTS.md` ("Rule for every channel: make it for maximum retention") and `docs/DECISIONES.md`.
   - At every workflow step below, check that:
     - the hook lands in the first 1–2 s;
@@ -164,6 +170,7 @@ Bold flat vector in a "sticker / cut-paper" style:
 ## 14. Open questions (not decided)
 - **The signature palette.** Suggested by the analysis: on the first run, render 3 palettes as style frames, let the user pick one, and keep it for every video.
 - **Whether profile B "sintetizador" stays the channel's sound for good.** It was picked "just for now" on 2026-11-28 (section 10). A and C still exist in the engine.
+- **Textured 3D (test, 2026-11-28).** The 3D video can load an external block texture pack (env `RAYO_TEXTURAS`). Game textures are allowed on this channel since 2026-11-28 (section 11). If adopted, decide how it fits the "no pixel art" rule (section 11), since 16×16 textures read as pixel art up close.
 - **A block-world look (test, 2026-11-28).** The collaborator asked for a version closer to the original style bible (the history channel's block world, "the Minecrafty look"), keeping the rhythm, everything that moves on the beat, and the typeface.
   - The test redraws the same lightning video with cubes: lit top faces, shaded side faces, thick outline, flat colours with a slight per-block variation. There are no pixel textures (rejected "look v2") and no game assets, textures or fonts.
   - Code: `codigo/biblioteca/bloques.py` and `codigo/videos/rayo/escena_bloques.py` (`build.py bloques`). Output (local only): `salida/rayo/rayo_bloques_B_sintetizador.mp4`.
@@ -178,6 +185,7 @@ Bold flat vector in a "sticker / cut-paper" style:
 - **Discovery stories** (e.g. Fleming and antibiotics) overlap with the history channel. Which channel gets them?
 
 ## 15. History: overridden or rejected
+- **2026-11-28, texture test:** the rule "No assets, characters, fonts or names from existing games or franchises" (section 11) now allows **game textures** on this channel, under that game's usage guidelines (decided by the collaborator). Characters, fonts and names from games stay banned. The history channel's rule 2 in `AGENTS.md` (no Minecraft assets) is the owner's and is unchanged.
 - **2026-11-28, after the first test video:** the open question "which music profile becomes the channel's sound (A, B or C)" was answered for now with **B "sintetizador"** (section 10).
 - **2026-11-28, first test video:**
   - The stack rule said "pycairo (or skia-python)". It is now **pycairo** (decided by the collaborator; it installed cleanly into the project venv).
