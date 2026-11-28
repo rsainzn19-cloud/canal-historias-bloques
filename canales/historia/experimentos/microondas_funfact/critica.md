@@ -1,0 +1,29 @@
+# Retention review: microwave experiment (Fun Fact style)
+
+This applies the standing rule for every channel (collaborator, 2026-11-28): act as a hypercritical creator aiming for maximum retention while keeping it entertaining. Retention never overrides facts. The style rules here are Fun Fact's, because this is a style experiment.
+
+## Checklist
+| Check | Result |
+|---|---|
+| Hook in the first 1–2 s | **Pass.** Frame 1 already shows "A MELTED CHOCOLATE BAR..." over Percy's shocked face, with chocolate dripping from his pocket and microwave rings hitting it. The card pops in during the last 3 s of the loop, so there is no blank start. |
+| No dead stretches | **Mostly pass.** Something happens on every beat: drips, windows lighting up, magnetrons popping onto the shelves, waves, popcorn, the egg. The weakest stretch is the childhood (4–10 s). It survives because the windows light up on the beat, but it is the first place to cut if the video needs to be shorter. |
+| Every text readable in its time | **Pass after fixes.** Each label has ≤ 6 words and stays on screen ≥ 1.75 s. The "750 LB" count was fixed (below). The smallest lines ("(OR SO THE STORY GOES)", "RAYTHEON'S USUAL BONUS PER PATENT") are secondary and can be missed without losing the story. |
+| Twist pays off | **Pass.** There are two payoffs: the egg BOOM at the midpoint (musical peak, ~28 s) and the "$2" reveal at 50 s, set up by a music drop on "HIS BONUS FOR THE MICROWAVE?". |
+| Ending makes people rewatch | **Pass.** The last 4 s cut back to the pocket. The hook card returns and the chocolate starts melting again, so bar 28 resolves into bar 1 with no seam. |
+
+## What failed in review and was fixed
+1. **Things appeared at the wrong times.** The show/hide helper was inverted, so the bowl, kettle, egg, 1947 oven and colleague were missing exactly when needed, and the mill windows lit up in reverse.
+2. **The hook didn't read in one second.** It was a close-up of a coat and a dark square. It is now a medium close-up: Percy's shocked face, a chocolate bar with a red wrapper in his pocket, and drips.
+3. **The magnetron read as a stack of plates.** It was redesigned with a copper body, red magnets, fins, a cathode and a glowing orange core when running, and blue rings now travel from it to the pocket on every beat.
+4. **The molecules were tiny and pale on pale yellow.** They are now 60 % bigger on deep blue, and "heat" turns them orange instead of cheese-yellow.
+5. **Blocked shots.** The magnetron hid the BOOM and the egg-on-face shots, and Percy stood between the camera and the popcorn bowl. Those cameras moved.
+6. **No background behind the reverse shots.** The lab got a front wall, a right wall and a ceiling (backdrop only, no shadows).
+7. **"750 LB" flashed meaningless numbers and held for only 0.4 s.** It now counts 250 → 500 → 750 on 8th notes and holds for over 1 s.
+8. **The $2 bill was hidden behind the card.** It is now held lower and the card is smaller.
+9. **The boy in the 1906 shot started off-frame.** He now starts inside the frame.
+
+## Still open (not fixed)
+- **The Percy figure is the History kit's**, so it is the History channel's look under Fun Fact textures. It is a blend, not a pure Fun Fact video.
+- **The text is in English** (Fun Fact's language). The History channel is Spanish first, so a Spanish version would need new cards.
+- **The chocolate story has no primary source.** It is marked "(or so the story goes)", but that line is small.
+- **Not published anywhere:** game textures are banned on the History channel (owner's rule 2).

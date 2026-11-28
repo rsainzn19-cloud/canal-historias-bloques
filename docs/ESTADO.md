@@ -67,6 +67,11 @@ Done:
 
 ## Finished
 - **Story #1 "Percy Spencer / microwave"** (`historia-microondas.json`, version v10): approved pacing ("v7 rhythm with v8 colours"). Spanish 99.7 s and English 84.5 s versions exist locally.
+  - **Style experiment (2026-11-28, collaborator):** the same story retold in the Fun Fact channel's textured 3D style. It has no narrator, English Anton text cards, the synth music on one beat timeline, and runs as a 56 s loop.
+    - Code: `canales/historia/experimentos/microondas_funfact/`. The retention review is in `critica.md` there.
+    - Video: `salida/microondas_tex_B_sintetizador.mp4` in that folder, on the collaborator's PC only.
+    - It uses the third-party texture pack, so it **can't be published on the History channel** without the owner's OK (rule 2).
+    - The History bible was not changed. It is an experiment, not a decision.
 
 ## Backlog (agreed ideas, not started)
 - Kit + instructions so a cheaper model can write guiones from a topic. `pipeline/prompts/escribir_historia.md` is outdated: it must include the visual rules, the contracts and the new shot types.

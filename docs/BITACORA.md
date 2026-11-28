@@ -12,6 +12,22 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · History: microwave in the Fun Fact style (experiment)
+- Did: the collaborator asked for the Percy Spencer story in "the current style of the what-if channel, with the custom textures".
+  - The What-if chat confirmed it has no style yet, and the textures are the Fun Fact channel's.
+  - So the collaborator picked Fun Fact's textured 3D style: no narrator, text and music only, as a local experiment.
+  - Built `canales/historia/experimentos/microondas_funfact/`:
+    - a beat timeline (120 BPM, 28 bars, 56 s loop);
+    - a Blender scene with 3 sets (the 1945 lab, the 1906 mill town, inside the egg);
+    - Percy, a colleague and young Percy from `gente.py`;
+    - Anton text cards and music profile B.
+  - Every fact comes from the existing guion's sourced `hechos`. The chocolate story is marked "(or so the story goes)".
+  - Retention review (standing rule): three rounds of style frames and fixes, listed in `critica.md`. Highlights: the inverted show/hide helper, the hook reframed, the magnetron redesigned, bigger molecules, blocked cameras moved, and a readable 750 LB count.
+- Result: `salida/microondas_tex_B_sintetizador.mp4` (56.00 s, −14 LUFS) and a contact sheet, both local and not in git. Blender render ~5 min on the collaborator's PC.
+- Not changed: `canales/historia/BIBLIA.md` (the collaborator asked to only read the bibles). Shared code (`blender/scripts/`, `canales/ciencia/codigo/`) was only read.
+- Not verified: the untextured look A version (`MW_SIN_TEXTURAS=1`) was not rendered. The owner hasn't seen it.
+- Next: the collaborator and the owner watch it and decide whether anything from it carries over to the History channel.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Fun Fact: game textures allowed
 - Did: the collaborator lifted the ban on game assets **for the Fun Fact channel only**: game textures are allowed under the game's usage guidelines (no implied endorsement, a disclaimer in the bio and descriptions). BIBLIA §11, §12, §14, §15 and DECISIONES updated. Characters, fonts and names from games stay banned.
 - Not done: the collaborator also asked to upload the texture pack. It was **not pushed**: game EULAs forbid redistributing their files and the repo is public, so it stays git-ignored. Each person copies it from their own copy.

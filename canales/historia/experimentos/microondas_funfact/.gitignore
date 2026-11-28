@@ -1,0 +1,3 @@
+# Renders, frames, audio, video and contact sheets stay on the local PC (never in git)
+salida/
+__pycache__/
