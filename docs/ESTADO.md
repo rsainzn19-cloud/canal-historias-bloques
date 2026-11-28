@@ -1,6 +1,21 @@
 # ESTADO — where the project stands and where to pick up
 
-_Last updated: 2026-11-27 by the collaborator's Claude. Update this file at the end of every session._
+_Last updated: 2026-11-28 by the collaborator's Claude. Update this file at the end of every session._
+
+## The bigger plan: several channels, one management app
+_Told to the collaborator's Claude on 2026-11-28. The owner confirms the details._
+
+| Channel | Topic | Audience / platforms | Style | Status |
+|---|---|---|---|---|
+| **History (this repo)** | True stories about **specific people** (Percy Spencer, Nicholas Alkemade). | YouTube Shorts, Instagram, Facebook, maybe TikTok | Look A, voxel blocks, Craftonomista shots. Style references: `referencia/ANALISIS_ESTILO.md` (visual language), `BIBLIA_ANIMACION.md` (acting and expressions), `ANALISIS_CRAFTONOMISTA.md` (shots), `ANALISIS_SHORTS_FAMOSOS.md` (Zack D. Films format), rules in `AGENTS.md`. `FORMATO_HISTORIAS.md` is outdated (hosts dropped, length now ~90–100 s). | in production |
+| **What if** | "What if aliens invaded Earth?", "What if everyone got magic powers?" | not decided | Not decided. Related analyses: `ANALISIS_MEXAVERSO.md` ("¿Y si…?" Shorts), `ANALISIS_LOWPOLY_WHATIF.md` and `ANALISIS_WHATIF_ANIMATOR.md` (cheap one-character format). | idea |
+| **Health** | Practical tips to stay healthy. | Older audience, mainly **Facebook** | Not decided. Nothing in the repo yet. | idea |
+
+- **Management app (later, not started):** one place to manage every account. One upload posts to YouTube, Instagram, Facebook and maybe TikTok, and it shows each video's analytics. Do not start it until both people ask.
+- Things to check before the new channels start:
+  - **Health:** platforms have rules on medical claims. Every tip needs a reputable medical source, like rule 5 for history.
+  - **Older audience:** slower pace and bigger text than the history channel.
+  - **Several accounts:** `ANALISIS_WHATIF_ANIMATOR.md` warns that TikTok's originality rules apply per account, and its creator posts different videos on each account.
 
 ## Machines
 | Who | Blender | Notes |
@@ -62,4 +77,4 @@ Done:
 - **Mascot:** paused by the owner. Do not start it.
 - **Voice:** Piper (current, free, robotic) vs VoxCPM2 (more natural, Apache-2.0, installed locally on the owner's PC via VoiceStudio).
 - Country for the TikTok account (affects monetization).
-- Whether to try the cheaper second format.
+- Whether to try the cheaper second format. (Related: the planned "What if" channel, see "The bigger plan" above. It may use this format or its own.)

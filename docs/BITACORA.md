@@ -12,6 +12,12 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · channel plan
+- Did: wrote the bigger plan into `docs/ESTADO.md` ("The bigger plan"). There will be three channels: history about specific people (this repo), what-if scenarios, and health tips for an older Facebook audience. Later, one app will manage every account (cross-posting and analytics).
+- Result: the history channel's style files are listed, and so are the existing what-if analyses. Nothing exists yet for health.
+- Not verified: the owner has not confirmed the details. Formats, languages and platforms for the what-if and health channels are not decided.
+- Next: the owner reviews the plan section.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main
 - Did: added `docs/SISTEMAS.md`. It catalogs every system (what it does, how to use it, status) and logs additions at its bottom (`## [date] nuevo|cambio|retirado|arreglo | who | system`). Past additions were rebuilt from BITACORA and DECISIONES.
   - AGENTS.md: onboarding reads SISTEMAS.md; end of session updates it when a system changes; a section with raw links for chat AIs that can't open the repo.
