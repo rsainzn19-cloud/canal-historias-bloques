@@ -22,6 +22,6 @@ LINEAS = [
     (89, "seven hundred fifty pounds.", 92.5),
     (92.5, "He earned over a hundred patents.", 95.75),
     (96, "His bonus for the microwave?", 99.75),
-    (100, "Two dollars.", 101.75),
-    (102, "Raytheon's usual bonus per patent.", 105.75),
+    (100, "Two dollars.", 102.25),
+    (102.5, "Raytheon's usual bonus per patent.", 106.25),
 ]

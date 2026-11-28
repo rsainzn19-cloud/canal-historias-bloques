@@ -194,3 +194,9 @@ Entries before 2026-11-27 were rebuilt from `docs/BITACORA.md` and `docs/DECISIO
 - `voz_kokoro.py <voice>` saves fitted takes (at most 1.3× speed-up). `narrado.py kokoro:<voice>` builds the narrated video with them.
 - Lines are shared in `lineas_narracion.py`. Install steps are in the experiment's README.
 - Not verified: voice quality by ear. Whisper `base.en` is small, so its "clarity" scores are rough.
+
+## [2026-11-28] nuevo | collaborator SeveralStuds (Claude) | Intonation editor `entonacion.py` (microwave experiment) — tried, not adopted
+- What it does: edits the melody of a synthetic voice line, using Whisper word times and Praat (Parselmouth) PSOLA resynthesis.
+  - Per line: `rango` (widen pitch movement), `acentos` (raise and stretch a key word), `pausas` (silence after a word), `final` (`pregunta` rise, `caida` / `caida_fuerte` fall).
+- How to run: `entonacion.py <voice> [lines]` with the `herramientas/voz_ligera` Python. Default: `am_fenrir`, line 0 only. It writes a before/after MP3.
+- Tested on the hook: pitch sd went from 4.3 to 6.9 semitones and Whisper still heard every word. The collaborator chose ElevenLabs instead, so this isn't used in any video.

@@ -12,6 +12,14 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: intonation editor (tried, not adopted)
+- Did: the collaborator said Kokoro's words sound right but are said flatly; the melody doesn't follow the meaning.
+  - Built `entonacion.py`, a free, local "voice director": Whisper word times plus Praat (Parselmouth) PSOLA. It raises and stretches key words, adds pauses, widens the line's pitch range, and adds a question rise or a falling end.
+  - Tested on the hook line only, at the collaborator's request. Pitch movement went from 4.3 to 6.9 semitones, Whisper still heard every word, and the line still fit its slot.
+  - The last narrator line moved half a beat later (`lineas_narracion.py`) to give "Two dollars." room.
+- Result: the collaborator prefers to use **ElevenLabs** (cloud) instead. The editor stays in the experiment folder as a documented tool, not adopted.
+- Next: ElevenLabs needs an account, a plan and an API key that the collaborator sets themself as an environment variable.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: Kokoro voice + voice checks
 - Did:
   - The collaborator found the Piper narration flat. VoxCPM2 was offered, but its ~9 GB download was declined.
