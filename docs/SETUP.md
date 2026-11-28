@@ -18,7 +18,6 @@ python -m pip install -r requirements.txt
 **Microsoft Store Python:** it installs packages in a per-user folder that `python -I` ignores (`No module named 'numpy'`). Use a project environment instead (`.venv/` is in `.gitignore`):
 ```powershell
 python -m venv .venv
-Add-Content .git\info\exclude ".venv/"
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 Then run the pipeline with `..\.venv\Scripts\python.exe -I producir.py ...` from `pipeline\`.
