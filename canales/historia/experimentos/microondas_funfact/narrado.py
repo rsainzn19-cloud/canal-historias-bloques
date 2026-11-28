@@ -1,0 +1,219 @@
+"""PRUEBA CON NARRADOR del experimento 'microondas al estilo Fun Fact'.
+
+Pregunta del colaborador (2026-11-28): ¿cómo funcionaría una voz de narrador con un vídeo así, que va
+todo en el beat? Propuesta: la voz manda y lo demás se ajusta a la rejilla.
+- Cada frase empieza en el beat de su tarjeta (o en la corchea siguiente). La voz no va "en el beat",
+  pero cada frase arranca en uno.
+- Las tarjetas pasan a ser palabras clave (textos_narrado.py): el texto no repite la frase entera.
+- La música baja ~10 dB mientras habla (ducking) y los golpes grandes (BOOM, $2) caen en los huecos.
+- No hace falta volver a renderizar en Blender: usa los frames ya hechos por build.py video.
+
+Voz: Piper local, en_US-ryan-high, con el mismo filtro que pipeline/voz.py para el narrador inglés.
+
+Uso:  python -I narrado.py            # voz + mezcla + vídeo + hoja  (necesita salida/3d<suf>/frames)
+      python -I narrado.py voz        # solo genera y mide las frases (rápido)
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import wave
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(AQUI, "..", "..", "..", ".."))
+sys.path.insert(0, AQUI)
+sys.path.insert(1, os.path.join(REPO, "canales", "ciencia", "codigo"))
+
+import numpy as np  # noqa: E402
+
+import build  # noqa: E402
+import linea_tiempo as L  # noqa: E402
+import textos_narrado  # noqa: E402
+from biblioteca import formas as F  # noqa: E402
+from biblioteca import video as V  # noqa: E402
+from biblioteca.audio import motor as MOT  # noqa: E402
+from biblioteca.audio.perfiles import PERFILES, componer  # noqa: E402
+
+MODELO = os.path.join(REPO, "pipeline", "voz", "modelos", "en_US-ryan-high.onnx")
+VELOCIDAD = .85
+FILTRO = "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5,volume=1.3"
+SEG_BEAT = L.R.seg_beat
+DUCK_DB = -10.0
+VOZ_LUFS = -15.0           # nivel de la voz sola (partes habladas) antes del máster
+DIR_VOZ = os.path.join(build.SALIDA, "voz_en")
+
+# (beat de inicio, frase, beat límite: tiene que haber terminado antes)
+# Todos los datos salen de hechos.md (los mismos que las tarjetas).
+LINEAS = [
+    (0.5, "A melted chocolate bar gave us the microwave.", 7.75),
+    (8.5, "Percy Spencer left school at twelve,", 13.75),
+    (14, "then taught himself electricity.", 19.75),
+    (20.5, "In World War Two, he mass-produced magnetrons, the heart of radar.", 27.75),
+    (28.5, "One day, next to a running one,", 33.75),
+    (34, "his chocolate bar melted. Or so the story goes.", 39.75),
+    (40, "So he tried popcorn.", 43.75),
+    (48, "Next, an egg, in a kettle.", 51.75),
+    (52, "A doubting colleague leaned in...", 55.75),
+    (60, "Egg. On his face.", 63.75),
+    (64.5, "Why? Microwaves make the water in food shake.", 69.75),
+    (70, "And shaking makes heat.", 73.75),
+    (74, "In an egg, steam can't get out.", 77.75),
+    (80.5, "Nineteen forty-seven: the first microwave oven.", 86),
+    (86, "Nearly six feet tall...", 88.5),
+    (89, "seven hundred fifty pounds.", 92.5),
+    (92.5, "He earned over a hundred patents.", 95.75),
+    (96, "His bonus for the microwave?", 99.75),
+    (100, "Two dollars.", 101.75),
+    (102, "Raytheon's usual bonus per patent.", 105.75),
+]
+
+
+def _ffmpeg():
+    return os.environ.get("FFMPEG_EXE", "ffmpeg")
+
+
+def _lee_wav(ruta):
+    with wave.open(ruta) as w:
+        a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+        return a, w.getframerate()
+
+
+def genera_voz():
+    """Sintetiza cada frase (con caché por texto) y devuelve [(beat, texto, límite, audio mono 48 kHz)]."""
+    from piper import PiperVoice, SynthesisConfig
+    os.makedirs(DIR_VOZ, exist_ok=True)
+    voz = None
+    out = []
+    for k, (b, txt, lim) in enumerate(LINEAS):
+        fin = os.path.join(DIR_VOZ, f"{k:02d}.wav")
+        marca = fin + ".txt"
+        if not (os.path.exists(fin) and os.path.exists(marca) and open(marca, encoding="utf-8").read() == f"{VELOCIDAD}|{txt}"):
+            if voz is None:
+                voz = PiperVoice.load(MODELO)
+            crudo = os.path.join(DIR_VOZ, f"{k:02d}_crudo.wav")
+            with wave.open(crudo, "wb") as wf:
+                voz.synthesize_wav(txt, wf, syn_config=SynthesisConfig(length_scale=VELOCIDAD))
+            recorte = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                       "silenceremove=start_periods=1:start_threshold=-45dB,areverse")
+            subprocess.run([_ffmpeg(), "-y", "-loglevel", "error", "-i", crudo, "-af", FILTRO + "," + recorte,
+                            "-ar", str(MOT.SR), "-ac", "1", fin], check=True)
+            os.remove(crudo)
+            with open(marca, "w", encoding="utf-8") as f:
+                f.write(f"{VELOCIDAD}|{txt}")
+        a, sr = _lee_wav(fin)
+        assert sr == MOT.SR
+        out.append((b, txt, lim, a))
+    return out
+
+
+def informe(lineas):
+    """Comprueba que cada frase termina antes de su límite. Devuelve la lista de las que no caben."""
+    malas = []
+    print(f"{'beat':>6} {'s':>6} {'dura':>5} {'hueco':>6}  frase")
+    for b, txt, lim, a in lineas:
+        dura = len(a) / MOT.SR
+        hueco = (lim - b) * SEG_BEAT - dura
+        print(f"{b:6.2f} {b * SEG_BEAT:6.2f} {dura:5.2f} {hueco:6.2f}  {txt}")
+        if hueco < 0:
+            malas.append((b, txt, round(-hueco, 2)))
+    if malas:
+        print("NO CABEN:", malas)
+    return malas
+
+
+def pista_voz(lineas, n):
+    v = np.zeros(n, dtype=np.float32)
+    tramos = []
+    for b, _, _, a in lineas:
+        i = int(round(b * SEG_BEAT * MOT.SR))
+        j = min(n, i + len(a))
+        v[i:j] += a[:j - i]
+        tramos.append((i, j))
+    return v, tramos
+
+
+def envolvente_ducking(n, tramos, previo=.08, cola=.30, suave=.06):
+    m = np.zeros(n, dtype=np.float32)
+    for i, j in tramos:
+        m[max(0, i - int(previo * MOT.SR)):min(n, j + int(cola * MOT.SR))] = 1.0
+    k = max(1, int(suave * MOT.SR))
+    m = np.convolve(m, np.ones(k, dtype=np.float32) / k, mode="same")
+    g = 10 ** (DUCK_DB / 20)
+    return 1.0 - (1.0 - g) * m
+
+
+def mezcla(lineas):
+    musica = componer(L.R, PERFILES["B"], L.INTENSIDAD, L.MELODIA_PICO)
+    musica, lufs_m, _ = MOT.master(musica, lufs_obj=-14.0, pico_db=-1.0)
+    n = musica.shape[1]
+    v, tramos = pista_voz(lineas, n)
+    # nivel de la voz: medida solo en las partes habladas
+    hablado = np.concatenate([v[i:j] for i, j in tramos])
+    l_voz = MOT._lufs_ffmpeg(np.stack([hablado, hablado]))
+    v *= 10 ** ((VOZ_LUFS - l_voz) / 20)
+    duck = envolvente_ducking(n, tramos)
+    mix = musica * duck[None, :] + np.stack([v, v]) * 0.92
+    y, lufs, pico = MOT.master(mix, lufs_obj=-14.0, pico_db=-1.0)
+    ruta = os.path.join(build.SALIDA, "microondas_narrado_B_sintetizador.wav")
+    MOT.escribe_wav(ruta, y)
+    print(f"Mezcla: {ruta} (música sola {lufs_m:.1f} LUFS; voz hablada {l_voz:.1f} -> {VOZ_LUFS} LUFS; "
+          f"ducking {DUCK_DB} dB; final {lufs:.1f} LUFS, pico {pico:.1f} dBFS)", flush=True)
+    return ruta, tramos
+
+
+def componer_frame(i):
+    png = os.path.join(build.FRAMES, f"{i + 1:04d}.png")
+    import cairo
+    sup, ctx = F.lienzo(1080, 1920)
+    img = cairo.ImageSurface.create_from_png(png)
+    ctx.set_source_surface(img, 0, 0)
+    ctx.paint()
+    textos_narrado.textos(ctx, L.R.beat_de_frame(i) % L.NB)
+    sup.flush()
+    return bytes(sup.get_data())
+
+
+def video(wav):
+    n = L.R.frames
+    faltan = [f for f in range(1, n + 1) if not os.path.exists(os.path.join(build.FRAMES, f"{f:04d}.png"))]
+    if faltan:
+        raise SystemExit(f"Faltan {len(faltan)} frames de Blender: corre antes 'build.py video'.")
+    mudo = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado_mudo.mp4")
+    V.render_mp4(componer_frame, n, mudo, fps=L.R.fps,
+                 progreso=lambda i, m, s: print(f"  texto + vídeo: {i}/{m} frames, {100 * i / m:.0f}% ({s:.0f} s)",
+                                                flush=True))
+    mp4 = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado.mp4")
+    V.mezclar(mudo, wav, mp4)
+    movil = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado_movil.mp4")
+    subprocess.run([_ffmpeg(), "-y", "-loglevel", "error", "-i", mp4, "-vf", "scale=720:1280", "-c:v", "libx264",
+                    "-crf", "26", "-preset", "medium", "-c:a", "aac", "-b:a", "160k", movil], check=True)
+    imgs, etis = [], []
+    for c in range(L.R.compases):
+        b = c * 4 + 1.6
+        i = int(L.R.seg(b) * L.R.fps)
+        imgs.append(V.a_imagen(componer_frame(i)))
+        etis.append(f"bar {c + 1} ({L.R.seg(b):.1f}s)")
+    hoja = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado_hoja.jpg")
+    V.hoja_contacto(imgs, etis, hoja, columnas=7, ancho_mini=200)
+    print("Vídeo:", mp4, f"({V.duracion(mp4):.2f} s)\nMóvil:", movil, "\nHoja:", hoja, flush=True)
+    return mp4
+
+
+def main():
+    pasos = sys.argv[1:] or ["voz", "mezcla", "video"]
+    lineas = genera_voz()
+    malas = informe(lineas)
+    with open(os.path.join(DIR_VOZ, "tiempos.json"), "w", encoding="utf-8") as f:
+        json.dump([{"beat": b, "s": round(b * SEG_BEAT, 3), "dura_s": round(len(a) / MOT.SR, 3), "limite_beat": lim,
+                    "texto": t} for b, t, lim, a in lineas], f, ensure_ascii=False, indent=1)
+    if malas and "forzar" not in pasos:
+        raise SystemExit("Hay frases que no caben en su hueco: acórtalas (o 'forzar').")
+    if "mezcla" in pasos or "video" in pasos:
+        wav, _ = mezcla(lineas)
+        if "video" in pasos:
+            video(wav)
+
+
+if __name__ == "__main__":
+    main()

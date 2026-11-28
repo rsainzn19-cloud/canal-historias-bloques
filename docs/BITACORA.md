@@ -12,6 +12,20 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: narrated test + textures at one scale
+- Did:
+  - **Narrated test** (`narrado.py`, `textos_narrado.py`): the collaborator asked how a narrator would work over a beat-synced video. The answer, built as a test:
+    - the voice leads, and each line starts on its card's beat (local Piper `en_US-ryan-high`);
+    - the cards shrink to keywords, but the hook and the number cards stay full;
+    - the music ducks 10 dB under speech, and the payoffs land in the gaps.
+    - All 20 lines fit their slots after 4 rewordings. Made from the same Blender frames.
+  - **Textures at one scale** (the collaborator's note: textures stretched with the piece size, and the door was its bottom texture stretched):
+    - `malla()` now maps every face at 16 px per 16-unit block with "copycat" edges: small pieces show the texture's borders, long pieces keep the ends and repeat the middle.
+    - The mill, house, tree and bench are rebuilt from whole blocks. The door is two blocks tall with its bottom and top textures, and the windows are framed panes.
+- Result: `salida/microondas_tex_narrado.mp4` (56.00 s, −14 LUFS, voice ~9 dB over the ducked music) and the re-rendered silent `microondas_tex_B_sintetizador.mp4`, plus phone copies. All local, not in git. Full Blender re-render: 373 s.
+- Not verified: nobody has listened to the mix on speakers or a phone yet. The levels were set by measurement only.
+- Next: the collaborator compares the silent and narrated versions. If a narrator is wanted, a Spanish version needs fewer words or more bars (Spanish runs ~25 % longer).
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · History: microwave in the Fun Fact style (experiment)
 - Did: the collaborator asked for the Percy Spencer story in "the current style of the what-if channel, with the custom textures".
   - The What-if chat confirmed it has no style yet, and the textures are the Fun Fact channel's.

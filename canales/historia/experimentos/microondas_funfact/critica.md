@@ -21,6 +21,13 @@ This applies the standing rule for every channel (collaborator, 2026-11-28): act
 7. **"750 LB" flashed meaningless numbers and held for only 0.4 s.** It now counts 250 → 500 → 750 on 8th notes and holds for over 1 s.
 8. **The $2 bill was hidden behind the card.** It is now held lower and the card is smaller.
 9. **The boy in the 1906 shot started off-frame.** He now starts inside the frame.
+10. **Stretched textures** (the collaborator's note): every box showed the whole texture, whatever its size. The mill door was the door's bottom texture stretched to full height, bricks were half-size, and planks were squashed. Now everything uses one scale (16 px per block) with copycat edges for pieces of other sizes. The mill, house, tree and bench are built from whole blocks, and the door is two blocks tall with its bottom and top textures. Making the windows whole blocks merged four of them into one black hole, so they became framed 10×12 panes set into the brick wall.
+
+## Narrated test (narrado.py)
+- **The voice doesn't have to be on the beat; each line starts on one.** Each line starts on its card's beat or the next 8th note. The script measures every line and refuses to mix if one runs past its slot. Four lines were reworded to fit, for example "seven hundred fifty pounds" instead of "and seven hundred and fifty pounds".
+- **Text doesn't repeat the voice.** The cards drop to 1–3 keywords. The hook keeps its full text because the first frame is seen without sound, and the number cards (6 FT / 750 LB, $2) stay as they are.
+- **Music under speech:** −10 dB ducking with an 80 ms lead and a 300 ms release. The silent gaps are left for the payoffs: the popcorn pops, BOOM, the burst, and the beat of silence before "Two dollars."
+- **Hook check:** the voice starts at 0.25 s, so the claim is heard and read in the first 2 s.
 
 ## Still open (not fixed)
 - **The Percy figure is the History kit's**, so it is the History channel's look under Fun Fact textures. It is a blend, not a pure Fun Fact video.

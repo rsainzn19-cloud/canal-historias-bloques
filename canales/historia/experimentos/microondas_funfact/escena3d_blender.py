@@ -116,6 +116,7 @@ MAPA_TEX = {
     "tejado": ("spruce_planks", "#b07a52", 0, False),
     "chimenea": ("cobblestone", None, 0, False),
     "puerta": ("spruce_door_bottom", None, 0, True),
+    "puerta_arriba": ("spruce_door_top", None, 0, True),
     "ventana_off": ("black_concrete", "#3a4a6a", 0, False),
     "ventana_on": ("glowstone", None, 3.0, False),
     "tronco": ("oak_log", None, 0, False),
@@ -199,32 +200,56 @@ def mat_color_obj(nombre, archivo="white_concrete", emit=0.5):
 
 
 # ---------------------------------------------------------------- mallas de cubos
+BLOQUE = 16.0 * S        # un bloque = 16 unidades = 1 m = una textura entera (16 píxeles)
+
+# Cada cara: (normal, eje u, eje v) en ejes de Blender. u va hacia la derecha mirando la cara desde
+# fuera y v hacia arriba (en las caras de arriba y abajo, v va hacia -Y / +Y), así nada sale espejado.
+_CARAS = [((1, 0, 0), (0, 1, 0), (0, 0, 1)), ((-1, 0, 0), (0, -1, 0), (0, 0, 1)),
+          ((0, 1, 0), (-1, 0, 0), (0, 0, 1)), ((0, -1, 0), (1, 0, 0), (0, 0, 1)),
+          ((0, 0, 1), (1, 0, 0), (0, 1, 0)), ((0, 0, -1), (1, 0, 0), (0, -1, 0))]
+
+
+def _tramos_copycat(largo):
+    """Cómo se reparte la textura a lo largo de un lado de `largo` (en bloques), a escala fija.
+    Como el bloque 'copycat': los bordes de la pieza muestran los bordes de la textura.
+    - largo <= 1: primera mitad = borde inicial de la textura, segunda mitad = borde final.
+    - largo > 1: medio bloque de borde inicial, el centro se repite, medio bloque de borde final.
+    Devuelve [(t0, t1, u0, u1)] en bloques (t sobre la pieza, u en la textura; u > 1 se repite)."""
+    if largo <= 1.0 + 1e-6:
+        h = largo / 2
+        return [(0.0, h, 0.0, h), (h, largo, 1.0 - h, 1.0)]
+    return [(0.0, .5, 0.0, .5), (.5, largo - .5, .5, largo - .5), (largo - .5, largo, .5, 1.0)]
+
+
 def malla(nombre, cubos, col, mats, origen=(0, 0, 0), sombra=True):
     """Una sola malla con muchos cubos. cubos = [(x, y, z, lado, i_mat)] en diseño, relativos a
-    `origen`. lado puede ser (ancho, alto, fondo). i_mat puede ser (arriba, lados, abajo)."""
+    `origen`. lado puede ser (ancho, alto, fondo). i_mat puede ser (arriba, lados, abajo).
+    Las texturas van SIEMPRE a la misma escala (16 píxeles por bloque de 16 unidades) con reparto
+    'copycat' (_tramos_copycat): nada sale estirado, sea la pieza más chica o más grande que un bloque."""
     bm = bmesh.new()
-    for (x, y, z, lado, mi) in cubos:
-        r = bmesh.ops.create_cube(bm, size=1.0)
-        lx, ly, lz = lado if isinstance(lado, tuple) else (lado, lado, lado)
-        for v in r["verts"]:
-            v.co = Vector((v.co.x * lx * S, v.co.y * lz * S, v.co.z * ly * S))
-        bmesh.ops.translate(bm, verts=r["verts"], vec=V(x, y, z))
-        for f in {f for v in r["verts"] for f in v.link_faces}:
-            if isinstance(mi, tuple):
-                f.normal_update()
-                f.material_index = mi[0] if f.normal.z > .5 else (mi[2] if f.normal.z < -.5 else mi[1])
-            else:
-                f.material_index = mi
     uv = bm.loops.layers.uv.new("UVMap")
-    for f in bm.faces:
-        n = f.normal
-        ax = (1, 2) if abs(n.x) > .5 else ((0, 2) if abs(n.y) > .5 else (0, 1))
-        cs = [lp.vert.co for lp in f.loops]
-        lo = [min(c[a] for c in cs) for a in ax]
-        hi = [max(c[a] for c in cs) for a in ax]
-        for lp in f.loops:
-            c = lp.vert.co
-            lp[uv].uv = tuple((c[a] - lo[i]) / ((hi[i] - lo[i]) or 1) for i, a in enumerate(ax))
+    for (x, y, z, lado, mi) in cubos:
+        lx, ly, lz = lado if isinstance(lado, tuple) else (lado, lado, lado)
+        c = V(x, y, z)
+        media = Vector((lx * S / 2, lz * S / 2, ly * S / 2))    # medio tamaño en ejes de Blender
+        for n, eu, ev in _CARAS:
+            n, eu, ev = Vector(n), Vector(eu), Vector(ev)
+            hu = abs(eu.dot(media))
+            hv = abs(ev.dot(media))
+            centro = c + Vector((n.x * media.x, n.y * media.y, n.z * media.z))
+            origen_cara = centro - eu * hu - ev * hv
+            if isinstance(mi, tuple):
+                im = mi[0] if n.z > .5 else (mi[2] if n.z < -.5 else mi[1])
+            else:
+                im = mi
+            for (tu0, tu1, u0, u1) in _tramos_copycat(2 * hu / BLOQUE):
+                for (tv0, tv1, v0, v1) in _tramos_copycat(2 * hv / BLOQUE):
+                    esquinas = [(tu0, tv0, u0, v0), (tu1, tv0, u1, v0), (tu1, tv1, u1, v1), (tu0, tv1, u0, v1)]
+                    vs = [bm.verts.new(origen_cara + eu * (a * BLOQUE) + ev * (b * BLOQUE)) for a, b, _, _ in esquinas]
+                    f = bm.faces.new(vs)
+                    f.material_index = im
+                    for lp, (_, _, uu, vv) in zip(f.loops, esquinas):
+                        lp[uv].uv = (uu, vv)
     me = bpy.data.meshes.new(nombre)
     bm.to_mesh(me)
     bm.free()
@@ -403,12 +428,12 @@ def lab_cuarto(col):
     for x in (-60, 40):
         caja(f"lampara_{x}", 10, 3, 10, (x, 96, -60), M("lampara_on", glow(f"lamp_g{x}", "#ffe3a8", 4)), col, sombra=False)
     # mesa de trabajo
-    mesa = []
-    for i in range(-6, 6):
-        for j in range(3):
-            mesa.append(((i + .5) * 8, BANCO_Y - 2, -64 + (j + .5) * 8, (8, 4, 8), 0))
+    mesa = []                       # tablero de losas de un bloque (16 x 4 x 16)
+    for i in range(-3, 3):
+        for zc in (-64, -48):
+            mesa.append(((i + .5) * 16, BANCO_Y - 2, zc, (16, 4, 16), 0))
     for x in (-44, 44):
-        for z in (-60, -44):
+        for z in (-68, -44):
             mesa.append((x, (BANCO_Y - 4) / 2, z, (4, BANCO_Y - 4, 4), 1))
     malla("mesa", mesa, col, [M("banco", mate("#b98a55", 0, .06)), M("pata", mate("#5a3b24", 0, .05))])
     # estantes en la pared del fondo (para la producción en masa)
@@ -707,7 +732,7 @@ def patentes(col):
 XP = 2000.0
 MOLINO = (XP + 22, -70)          # centro de la fachada del molino (x, z de su frente)
 NINO_INI = (XP + 6, 16)
-NINO_FIN = (XP + 18, -50)
+NINO_FIN = (XP + 14, -54)
 
 
 def pueblo_suelo(col):
@@ -733,30 +758,41 @@ def pueblo_suelo(col):
 
 
 def molino(col):
-    """Fábrica de ladrillo con 6 ventanas que se encienden (la electricidad)."""
+    """Fábrica de ladrillo en bloques enteros de 16 (4 de ancho, 4 de alto): puerta de 2 bloques
+    (textura de abajo y de arriba) y 6 ventanas de un bloque que se encienden (la electricidad)."""
     x0, z0 = MOLINO
-    c = 8
+    c = 16
+    VENT = [(x0 - 22, 45), (x0 + 6, 45), (x0 + 22, 45), (x0 - 22, 21), (x0 + 6, 21), (x0 + 22, 21)]   # (x, y)
+    PUERTA = {(-1, 0), (-1, 1)}
     cubos = []
-    for i in range(-4, 4):
-        for j in range(7):
-            for k in range(-5, 0):
-                if -5 < k < -1 and -4 < i < 3 and j < 6:
+    for i in range(-2, 2):
+        for j in range(4):
+            for k in range(-3, 0):
+                frente = k == -1
+                if not frente and -2 < i < 1 and k == -2 and j < 3:
                     continue        # hueco
+                if frente and (i, j) in PUERTA:
+                    continue
                 cubos.append(((i + .5) * c, (j + .5) * c, (k + .5) * c, c, 0))
-    for t in range(4):              # tejado escalonado
-        for i in range(-5 + t, 5 - t):
-            for k in range(-6 + t, 1 - t):
-                cubos.append(((i + .5) * c, 56 + (t + .5) * c, (k + .5) * c - 2, c, 1))
-    for j in range(3):              # chimenea
-        cubos.append((2.5 * c, 80 + j * c, -3.5 * c, c, 2))
+    for t in range(2):              # tejado escalonado (vuela un bloque)
+        for i in range(-3 + t, 3 - t):
+            for k in range(-4 + t, 1 - t):
+                cubos.append(((i + .5) * c, 64 + (t + .5) * c, (k + .5) * c, c, 1))
+    for j in range(2):              # chimenea
+        cubos.append((1.5 * c, 96 + (j + .5) * c, -2.5 * c, c, 2))
     malla("molino", cubos, col, [M("ladrillo", mate("#9c4a36", 0, .07)), M("tejado", mate("#5a3b24", 0, .05)),
                                  M("chimenea", mate("#7b6c5d", 0, .06))], (x0, 0, z0))
-    vx.box("molino_puerta", 10, 20, 1.5, x0 - 4, 10, z0 + .5, M("puerta", mate("#5a3b24", 0, .05)), col)
-    POS_VENT = [(x0 - 20, 38), (x0, 38), (x0 + 20, 38), (x0 - 20, 16), (x0 + 12, 16), (x0 + 24, 16)]
+    # puerta de dos bloques: la textura de abajo y la de arriba, a escala
+    malla("molino_puerta", [(0, 8, 0, (16, 16, 3), 0), (0, 24, 0, (16, 16, 3), 1)], col,
+          [M("puerta", mate("#5a3b24", 0, .05)), M("puerta_arriba", mate("#5a3b24", 0, .05))],
+          (x0 - 8, 0, z0 - 3))
+    # ventanas: cristal de 10 x 12 con marco de madera, sobre la pared de ladrillo (escala copycat)
+    malla("molino_marcos", [(x - x0, y, .5, (14, 16, 1), 0) for x, y in VENT], col,
+          [M("tejado", mate("#5a3b24", 0, .05))], (x0, 0, z0))
     for n, b in enumerate(L.VENTANAS):
-        x, y = POS_VENT[n]
-        apagada = caja(f"ventana_off_{n}", 8, 9, 1.2, (x, y, z0 + .4), M("ventana_off", mate("#2a3550", 0, .04)), col)
-        encendida = caja(f"ventana_on_{n}", 8, 9, 1.2, (x, y, z0 + .45),
+        x, y = VENT[n]
+        apagada = caja(f"ventana_off_{n}", 10, 12, 1, (x, y, z0 + 1.1), M("ventana_off", mate("#2a3550", 0, .04)), col)
+        encendida = caja(f"ventana_on_{n}", 10, 12, 1, (x, y, z0 + 1.15),
                          M("ventana_on", glow("ventana_calida", "#ffcf6e", 5.0)), col, sombra=False)
         ventanas(apagada, [(b, NB)])
         ventanas(encendida, [(0, b)])
@@ -768,29 +804,31 @@ def molino(col):
 
 
 def arbol(col, x, z, nombre):
-    cubos = []
-    for j in range(8):
-        cubos.append((0, 4 + j * 8, 0, 8, 0))
+    """Árbol en bloques enteros: tronco de 4 bloques y copa redonda."""
+    c = 16
+    cubos = [(0, (j + .5) * c, 0, c, 0) for j in range(4)]
     for i in range(-2, 3):
-        for j in range(0, 4):
+        for j in range(3, 7):
             for k in range(-2, 3):
-                r = math.sqrt(i * i + (j - 1.4) ** 2 * 1.3 + k * k)
-                if r < 2.6:
-                    cubos.append((i * 14, 66 + j * 14, k * 14, 14, 1))
+                if i == 0 and k == 0 and j < 4:
+                    continue
+                r = math.sqrt(i * i + (j - 4.6) ** 2 * 1.4 + k * k)
+                if r < 2.5:
+                    cubos.append((i * c, (j + .5) * c, k * c, c, 1))
     return malla(nombre, cubos, col, [M("tronco", mate("#6b4a2f", 0, .06)), M("hojas", mate("#3f8a3a", 0, .08))], (x, 0, z))
 
 
 def casita(col, x0, z0):
-    c = 12
+    c = 16
     cubos = []
-    for i in range(-3, 3):
-        for j in range(4):
-            for k in range(-2, 3):
-                cubos.append(((i + .5) * c, (j + .5) * c, k * c, c, 0))
-    for t in range(4):
-        for i in range(-4 + t, 4 - t):
-            for k in range(-3 + t // 2, 4 - t // 2):
-                cubos.append(((i + .5) * c, 48 + (t + .5) * c, k * c, c, 1))
+    for i in range(-2, 3):
+        for j in range(3):
+            for k in range(-2, 2):
+                cubos.append((i * c, (j + .5) * c, (k + .5) * c, c, 0))
+    for t in range(2):
+        for i in range(-3 + t, 4 - t):
+            for k in range(-3 + t, 3 - t):
+                cubos.append((i * c, 48 + (t + .5) * c, (k + .5) * c, c, 1))
     malla("casita", cubos, col, [M("casa", mate("#e4d5b5", 0, .05)), M("ladrillo", mate("#b23b2e", 0, .07))], (x0, 0, z0))
 
 

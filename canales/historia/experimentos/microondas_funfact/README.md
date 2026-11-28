@@ -23,6 +23,14 @@ The History channel's bible (`canales/historia/BIBLIA.md`) is **not** changed by
 | `hechos.md` | Every on-screen fact with its source. All of them come from the Spanish guion. |
 | `beat_sheet.md` | The video bar by bar. |
 | `critica.md` | The retention review (hypercritical-creator rule) and what was fixed. |
+| `narrado.py` + `textos_narrado.py` | **Narrated test**, made from the same Blender frames (no new render). It answers "how would a narrator voice work with a beat-synced video?" with three rules. The voice leads, and each line starts on its card's beat. The cards shrink to 1–3 keywords; the hook and the number cards stay full. The music ducks 10 dB under speech, and the big hits (BOOM, $2) land in the gaps. Voice: local Piper `en_US-ryan-high` with the same filter as `pipeline/voz.py`. Run `narrado.py voz` to only check that every line fits its slot. |
+
+## Textures at one scale ("copycat" mapping)
+Every textured box uses **16 texture pixels per block of 16 units (1 m)**, the game's scale, so blocks match a 28-unit person. `malla()` maps each face with `_tramos_copycat()`:
+- **Pieces up to one block:** each half of the face shows the matching edge of the texture. A thin slab, a window frame or a plank shows the texture's borders, never a stretched copy.
+- **Longer pieces:** the edges sit at both ends and the middle repeats.
+
+Walls, the mill, the house, the tree and the bench are built from whole 16-unit blocks. The mill door is two blocks tall, with the door's bottom and top textures.
 
 It only **reads** shared code, and changes none of it:
 - the History kit: `blender/scripts/voxel_lib.py` and `gente.py`;
@@ -36,6 +44,7 @@ cd canales\historia\experimentos\microondas_funfact
 ..\..\..\..\.venv\Scripts\python.exe -I build.py construir estilo   # scene + style frames (~3 min)
 ..\..\..\..\.venv\Scripts\python.exe -I build.py audio              # music (seconds)
 ..\..\..\..\.venv\Scripts\python.exe -I build.py video              # all 1,680 frames + text + music
+..\..\..\..\.venv\Scripts\python.exe -I narrado.py                  # narrated test from the same frames (~1 min)
 ```
 - **Textures:** taken from the `MW_TEXTURAS` folder, or from `canales/ciencia/Textures/block` if that exists. Output files then get the `_tex` suffix.
 - **Without textures:** set `$env:MW_SIN_TEXTURAS = '1'` to use the look A materials. That version contains no third-party art.
