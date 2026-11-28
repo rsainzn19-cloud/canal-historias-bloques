@@ -12,6 +12,21 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: Kokoro voice + voice checks
+- Did:
+  - The collaborator found the Piper narration flat. VoxCPM2 was offered, but its ~9 GB download was declined.
+  - Installed a **light voice setup** instead (~0.6 GB, git-ignored `herramientas/voz_ligera/`), with the collaborator's OK:
+    - **Kokoro-82M** (Apache-2.0, ONNX, no PyTorch);
+    - faster-whisper `base.en` to check that every word is understood;
+    - Parselmouth to measure pitch movement.
+  - New `voz_kokoro.py` compares 8 Kokoro voices with Piper on the 20 lines, then saves the chosen takes, speeding a line up by at most 1.3× if it overruns its slot.
+  - The lines moved to `lineas_narracion.py`. `narrado.py kokoro:<voice>` builds the version with that voice.
+- Result: two narrated versions, `am_fenrir` (male, the liveliest by measurement) and `af_heart` (Kokoro's best-rated voice), plus `muestra_8_voces.mp3`. All local. Measurements are in the experiment's `critica.md`.
+  - Finding: by pitch range, Piper is not flatter than Kokoro. What sounds flat is its timbre and its same tune on every line, so the choice needs ears.
+- Not verified: nobody has listened yet. Heart may blur "in a kettle", and a few lines are sped up to 1.24×.
+- Not changed: the History bible and the channel's voice (owner's decision).
+- Next: the collaborator picks a voice by ear. If Kokoro is liked, the owner decides whether it joins Piper and VoxCPM2 as a candidate for the channel.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: narrated test + textures at one scale
 - Did:
   - **Narrated test** (`narrado.py`, `textos_narrado.py`): the collaborator asked how a narrator would work over a beat-synced video. The answer, built as a test:

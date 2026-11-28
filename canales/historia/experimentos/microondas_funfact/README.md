@@ -25,6 +25,22 @@ The History channel's bible (`canales/historia/BIBLIA.md`) is **not** changed by
 | `critica.md` | The retention review (hypercritical-creator rule) and what was fixed. |
 | `narrado.py` + `textos_narrado.py` | **Narrated test**, made from the same Blender frames (no new render). It answers "how would a narrator voice work with a beat-synced video?" with three rules. The voice leads, and each line starts on its card's beat. The cards shrink to 1–3 keywords; the hook and the number cards stay full. The music ducks 10 dB under speech, and the big hits (BOOM, $2) land in the gaps. Voice: local Piper `en_US-ryan-high` with the same filter as `pipeline/voz.py`. Run `narrado.py voz` to only check that every line fits its slot. |
 
+| `lineas_narracion.py` | The 20 narrator lines: start beat, text, and the beat by which each must end. Pure data, read by both voice scripts. |
+| `voz_kokoro.py` | **Kokoro-82M voice** (light, local, Apache-2.0) plus checks, because I can't hear audio. For each voice it measures pitch movement (Parselmouth), whether Whisper `base.en` hears every word, and whether every line fits its slot. `probar` compares 8 voices against Piper and writes `muestra_voces.wav`. `<voice> [<voice>…]` saves takes to `salida/voz_kokoro/<voice>/`, speeding a line up by at most 1.3× if it overruns. Then `narrado.py kokoro:<voice>` builds that version. |
+
+### Light voice setup (this PC: `herramientas/voz_ligera/`, git-ignored, ~0.6 GB)
+```powershell
+& '<Python 3.11>' -m venv herramientas\voz_ligera\venv
+herramientas\voz_ligera\venv\Scripts\python.exe -m pip install kokoro-onnx==0.6.1 faster-whisper praat-parselmouth soundfile
+# models into herramientas\voz_ligera\modelos\ (from github.com/thewh1teagle/kokoro-onnx, release model-files-v1.0):
+#   kokoro-v1.0.onnx (310 MB) and voices-v1.0.bin (27 MB). Whisper base.en downloads itself on first use (~150 MB).
+cd canales\historia\experimentos\microondas_funfact
+..\..\..\..\herramientas\voz_ligera\venv\Scripts\python.exe -I voz_kokoro.py probar
+..\..\..\..\herramientas\voz_ligera\venv\Scripts\python.exe -I voz_kokoro.py am_fenrir af_heart
+..\..\..\..\.venv\Scripts\python.exe -I narrado.py kokoro:am_fenrir
+```
+VoxCPM2 (the bible's chosen upgrade) was not installed on this PC: it needs ~9 GB (PyTorch plus a 5 GB model).
+
 ## Textures at one scale ("copycat" mapping)
 Every textured box uses **16 texture pixels per block of 16 units (1 m)**, the game's scale, so blocks match a 28-unit person. `malla()` maps each face with `_tramos_copycat()`:
 - **Pieces up to one block:** each half of the face shows the matching edge of the texture. A thin slab, a window frame or a plank shows the texture's borders, never a stretched copy.

@@ -29,6 +29,20 @@ This applies the standing rule for every channel (collaborator, 2026-11-28): act
 - **Music under speech:** −10 dB ducking with an 80 ms lead and a 300 ms release. The silent gaps are left for the payoffs: the popcorn pops, BOOM, the burst, and the beat of silence before "Two dollars."
 - **Hook check:** the voice starts at 0.25 s, so the claim is heard and read in the first 2 s.
 
+## Voice: Piper vs Kokoro (voz_kokoro.py, measured, 2026-11-28)
+The collaborator found the Piper narration flat. Measurements over the 20 lines:
+
+| Voice | Pitch sd / range (semitones) | Whisper clarity | Total speech |
+|---|---|---|---|
+| Piper `en_US-ryan-high` | 4.4 / 14.4 | 0.94 | 34.3 s |
+| Kokoro `am_fenrir` (male) | 4.9 / 15.3 | 0.96 | 34.1 s |
+| Kokoro `af_heart` (female, Kokoro's top-rated voice) | 4.3 / 12.8 | 0.96 | 35.9 s |
+
+- **Pitch range alone doesn't explain "flat".** Piper moves about as much as Kokoro. The flatness you hear is its robotic timbre and the same tune on every line, which this number doesn't capture. Naturalness needs a human ear.
+- **Speed-ups to fit the slots:** Fenrir up to 1.19×, Heart up to 1.24× (the World War Two line). These lines may sound rushed.
+- **Possible unclear line:** with Heart, Whisper heard "in a kettle" as "and a cattle".
+- **Not verified by ear:** a person has to pick the voice from the two videos and `muestra_8_voces.mp3`.
+
 ## Still open (not fixed)
 - **The Percy figure is the History kit's**, so it is the History channel's look under Fun Fact textures. It is a blend, not a pure Fun Fact video.
 - **The text is in English** (Fun Fact's language). The History channel is Spanish first, so a Spanish version would need new cards.

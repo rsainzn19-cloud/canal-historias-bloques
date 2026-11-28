@@ -43,30 +43,7 @@ DUCK_DB = -10.0
 VOZ_LUFS = -15.0           # nivel de la voz sola (partes habladas) antes del máster
 DIR_VOZ = os.path.join(build.SALIDA, "voz_en")
 
-# (beat de inicio, frase, beat límite: tiene que haber terminado antes)
-# Todos los datos salen de hechos.md (los mismos que las tarjetas).
-LINEAS = [
-    (0.5, "A melted chocolate bar gave us the microwave.", 7.75),
-    (8.5, "Percy Spencer left school at twelve,", 13.75),
-    (14, "then taught himself electricity.", 19.75),
-    (20.5, "In World War Two, he mass-produced magnetrons, the heart of radar.", 27.75),
-    (28.5, "One day, next to a running one,", 33.75),
-    (34, "his chocolate bar melted. Or so the story goes.", 39.75),
-    (40, "So he tried popcorn.", 43.75),
-    (48, "Next, an egg, in a kettle.", 51.75),
-    (52, "A doubting colleague leaned in...", 55.75),
-    (60, "Egg. On his face.", 63.75),
-    (64.5, "Why? Microwaves make the water in food shake.", 69.75),
-    (70, "And shaking makes heat.", 73.75),
-    (74, "In an egg, steam can't get out.", 77.75),
-    (80.5, "Nineteen forty-seven: the first microwave oven.", 86),
-    (86, "Nearly six feet tall...", 88.5),
-    (89, "seven hundred fifty pounds.", 92.5),
-    (92.5, "He earned over a hundred patents.", 95.75),
-    (96, "His bonus for the microwave?", 99.75),
-    (100, "Two dollars.", 101.75),
-    (102, "Raytheon's usual bonus per patent.", 105.75),
-]
+from lineas_narracion import LINEAS  # noqa: E402  (beat, frase, beat límite)
 
 
 def _ffmpeg():
@@ -79,8 +56,20 @@ def _lee_wav(ruta):
         return a, w.getframerate()
 
 
+VOZ = next((a.split(":", 1)[1] for a in sys.argv[1:] if a.startswith("kokoro:")), None)
+SUF_VOZ = f"_{VOZ}" if VOZ else ""
+
+
 def genera_voz():
-    """Sintetiza cada frase (con caché por texto) y devuelve [(beat, texto, límite, audio mono 48 kHz)]."""
+    """Devuelve [(beat, texto, límite, audio mono 48 kHz)]. Con 'kokoro:<voz>' lee las tomas de
+    voz_kokoro.py (salida/voz_kokoro/<voz>/); si no, sintetiza con Piper (con caché por texto)."""
+    if VOZ:
+        out = []
+        for k, (b, txt, lim) in enumerate(LINEAS):
+            a, sr = _lee_wav(os.path.join(build.SALIDA, "voz_kokoro", VOZ, f"{k:02d}.wav"))
+            assert sr == MOT.SR
+            out.append((b, txt, lim, a))
+        return out
     from piper import PiperVoice, SynthesisConfig
     os.makedirs(DIR_VOZ, exist_ok=True)
     voz = None
@@ -155,7 +144,7 @@ def mezcla(lineas):
     duck = envolvente_ducking(n, tramos)
     mix = musica * duck[None, :] + np.stack([v, v]) * 0.92
     y, lufs, pico = MOT.master(mix, lufs_obj=-14.0, pico_db=-1.0)
-    ruta = os.path.join(build.SALIDA, "microondas_narrado_B_sintetizador.wav")
+    ruta = os.path.join(build.SALIDA, f"microondas_narrado{SUF_VOZ}_B_sintetizador.wav")
     MOT.escribe_wav(ruta, y)
     print(f"Mezcla: {ruta} (música sola {lufs_m:.1f} LUFS; voz hablada {l_voz:.1f} -> {VOZ_LUFS} LUFS; "
           f"ducking {DUCK_DB} dB; final {lufs:.1f} LUFS, pico {pico:.1f} dBFS)", flush=True)
@@ -183,9 +172,9 @@ def video(wav):
     V.render_mp4(componer_frame, n, mudo, fps=L.R.fps,
                  progreso=lambda i, m, s: print(f"  texto + vídeo: {i}/{m} frames, {100 * i / m:.0f}% ({s:.0f} s)",
                                                 flush=True))
-    mp4 = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado.mp4")
+    mp4 = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado{SUF_VOZ}.mp4")
     V.mezclar(mudo, wav, mp4)
-    movil = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado_movil.mp4")
+    movil = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado{SUF_VOZ}_movil.mp4")
     subprocess.run([_ffmpeg(), "-y", "-loglevel", "error", "-i", mp4, "-vf", "scale=720:1280", "-c:v", "libx264",
                     "-crf", "26", "-preset", "medium", "-c:a", "aac", "-b:a", "160k", movil], check=True)
     imgs, etis = [], []
@@ -194,17 +183,18 @@ def video(wav):
         i = int(L.R.seg(b) * L.R.fps)
         imgs.append(V.a_imagen(componer_frame(i)))
         etis.append(f"bar {c + 1} ({L.R.seg(b):.1f}s)")
-    hoja = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado_hoja.jpg")
+    hoja = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado{SUF_VOZ}_hoja.jpg")
     V.hoja_contacto(imgs, etis, hoja, columnas=7, ancho_mini=200)
     print("Vídeo:", mp4, f"({V.duracion(mp4):.2f} s)\nMóvil:", movil, "\nHoja:", hoja, flush=True)
     return mp4
 
 
 def main():
-    pasos = sys.argv[1:] or ["voz", "mezcla", "video"]
+    pasos = [a for a in sys.argv[1:] if not a.startswith("kokoro:")] or ["voz", "mezcla", "video"]
     lineas = genera_voz()
     malas = informe(lineas)
-    with open(os.path.join(DIR_VOZ, "tiempos.json"), "w", encoding="utf-8") as f:
+    os.makedirs(DIR_VOZ, exist_ok=True)
+    with open(os.path.join(DIR_VOZ, f"tiempos{SUF_VOZ}.json"), "w", encoding="utf-8") as f:
         json.dump([{"beat": b, "s": round(b * SEG_BEAT, 3), "dura_s": round(len(a) / MOT.SR, 3), "limite_beat": lim,
                     "texto": t} for b, t, lim, a in lineas], f, ensure_ascii=False, indent=1)
     if malas and "forzar" not in pasos:
