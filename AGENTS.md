@@ -6,16 +6,19 @@ You are joining a shared project. Two people (the **owner** and a **collaborator
 1. Read this file completely.
 2. Read `docs/ESTADO.md`: the current state, open problems and next steps. This is the "where to pick up" file.
 3. Read the last 3 entries of `docs/BITACORA.md`: who did what recently.
-4. Run `git pull` and `git log --oneline -15` to see the latest work.
-5. Tell your user, in 4-6 lines and in **their** language: what the project is, where it stands, what the next steps are, and what you suggest doing. Then ask what they want to do.
+4. Skim `docs/SISTEMAS.md`: the catalog of every system and the last entries of its additions log (`grep "^## \[" docs/SISTEMAS.md | tail -5`).
+5. Run `git pull` and `git log --oneline -15` to see the latest work.
+6. Tell your user, in 4-6 lines and in **their** language: what the project is, where it stands, what the next steps are, and what you suggest doing. Then ask what they want to do.
 
 ## End of every session (mandatory, even for small work)
 1. Update `docs/ESTADO.md` if the state changed: what is done, what is broken, what is next.
 2. Add an entry at the **top** of `docs/BITACORA.md` (format inside that file).
-3. Commit on a branch and push. Open a PR if it touches shared code (see "Working together"). Never commit renders or media (see below).
+3. If you **added, changed or retired a system** (script, engine feature, kind of shot, action, effect, set file, tool or workflow), update its row in `docs/SISTEMAS.md` and add an entry to the log at its bottom (format inside that file).
+4. Commit on a branch and push. Open a PR if it touches shared code (see "Working together"). Never commit renders or media (see below).
 
 ## Work economically (tokens and time)
 - Start from `docs/ESTADO.md`. It tells you what to touch, so don't explore the whole repo.
+- To find a system or check whether something already exists, look in `docs/SISTEMAS.md` before searching the code.
 - Big files: `pipeline/animar_historia.py` (~1,000 lines), `blender/scripts/sets_*.py`, `gente*.py`. **Search** them (grep / ripgrep) for the function or name you need and read only those lines.
 - Never open `pipeline/salida/` outputs in bulk. Look at one contact sheet (`revision.jpg` or a frame sheet), not hundreds of frames.
 - A full render costs ~10 min of machine time. Use `--chequeo` or `--revision` first, and render only when the stills look right.
@@ -71,7 +74,7 @@ Narration is in Spanish first, English versions second. Target length ~90–100 
 | `blender/scripts/colision.py` | Rotated-box collision checks used by the QA. |
 | `blender/scripts/construir_props.py` → `blender/PROPS.blend` + `blender/props/catalogo.json` | Props library. Rebuild PROPS.blend after editing props. |
 | `referencia/*.md` | Our analyses of reference channels (what to copy and what not). The media itself is not in the repo. |
-| `docs/` | `ESTADO.md` (state and next steps), `BITACORA.md` (session log), `DECISIONES.md` (decisions and why), `SETUP.md` (install on a new machine), `COMO_SE_HACE_UN_VIDEO.md` (end-to-end workflow). |
+| `docs/` | `ESTADO.md` (state and next steps), `BITACORA.md` (session log), `SISTEMAS.md` (catalog of systems + log of additions), `DECISIONES.md` (decisions and why), `SETUP.md` (install on a new machine), `COMO_SE_HACE_UN_VIDEO.md` (end-to-end workflow). |
 | `ESTRATEGIA_NOTICIAS.md`, `FORMATO_HISTORIAS.md`, `blender/KIT.md`, `referencia/BIBLIA_ANIMACION.md` | Older planning docs. Useful background, partly outdated (the news format and the hosts Kino/NEKO were dropped). |
 
 The code, comments, file names and JSON keys are in **Spanish** (`guion` = script, `toma` = shot, `plano` = framing, `set` = scene, `reparto` = cast, `acciones` = actions, `salida` = output, `borrador` = draft). Keep them in Spanish for consistency.
@@ -108,6 +111,15 @@ python -I producir.py guiones\historia-alkemade.json prueba        # 540x960
 - **Shared hot files:** `pipeline/animar_historia.py`, `blender/scripts/gente*.py`, `sets*.py`. Coordinate through ESTADO before big edits; keep edits focused; pull often.
 - **Decisions:** anything the owner decides goes into `docs/DECISIONES.md` with the date and the reason.
 - **Never push secrets** (API keys, tokens, passwords) or personal data.
+
+## Reading this repo from a chat AI (no file access)
+Chat AIs (ChatGPT, Gemini or Claude in the browser) cannot open the repo folder. The repo is public, so give them these links to the raw files:
+- https://raw.githubusercontent.com/rsainzn19-cloud/canal-historias-bloques/main/AGENTS.md
+- https://raw.githubusercontent.com/rsainzn19-cloud/canal-historias-bloques/main/docs/ESTADO.md
+- https://raw.githubusercontent.com/rsainzn19-cloud/canal-historias-bloques/main/docs/SISTEMAS.md
+- https://raw.githubusercontent.com/rsainzn19-cloud/canal-historias-bloques/main/docs/BITACORA.md
+
+Any other file: `https://raw.githubusercontent.com/rsainzn19-cloud/canal-historias-bloques/main/<path>`. A chat AI can advise and draft, but it cannot run the pipeline. Its output goes into the repo through one of the two agents.
 
 ## How to report back to your user
 When your user asks "what's going on" or "what's the status":

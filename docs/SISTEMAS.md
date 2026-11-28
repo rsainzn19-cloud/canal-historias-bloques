@@ -1,0 +1,104 @@
+# SISTEMAS — catalog of every system in the repo, plus a log of additions
+
+**What this file is for:** any AI agent (Claude, Gemini, Codex, a chat AI reading the repo) can see here **what exists, where it lives, how to use it, and what was added recently**, without exploring the code.
+- `docs/BITACORA.md` logs **sessions** (who worked, what happened).
+- This file logs **the toolkit**: systems, kit pieces and tools that were added, changed or retired.
+
+## Rules (every agent, every session)
+1. **Before building something,** check the catalog below. It may already exist, or a retired version may explain why not.
+2. **When you add, change or retire a system** (a script, an engine feature, a set file, a new kind of action or effect, a tool or workflow):
+   - update its row in the catalog, or add a new row;
+   - add one entry to the **log at the bottom** (newest at the bottom), in the fixed format below;
+   - mention it in your `docs/BITACORA.md` session entry.
+3. **Small additions inside an existing system** (one more set, action, prop or effect) only need a log entry. The contract `.md` files keep the individual names.
+4. Facts only. Write "not verified" when it is true, and date anything that changes, e.g. "36 actions (2026-11-28)".
+
+### Log entry format
+```
+## [YYYY-MM-DD] <nuevo|cambio|retirado|arreglo> | <who> (<agent>) | <system>
+- What changed, and the file or command to use it
+- How to use it, or what it replaces
+- Not verified: …
+```
+The fixed prefix makes it searchable: `grep "^## \[" docs/SISTEMAS.md | tail -10` shows the last 10 additions.
+
+---
+
+## Catalog (status as of 2026-11-28)
+
+### Production pipeline (`pipeline/`)
+| System | What it does | Entry point / how to use | Status |
+|---|---|---|---|
+| **Producer** | One command: validate → voice → build scene + QA → render what changed → audio → montage → measure. | `python -I producir.py guiones/<id>.json [borrador\|prueba\|final] [--chequeo] [--revision] [--sin-cache] [--adoptar]` | active |
+| **Story engine** | Runs inside Blender. Builds sets, cast, actions, effects, cameras, lights; runs the scene QA. Shot types: named plano, `actor` framing (`cara`/`bolsillo`/`cuerpo`/`pies`), `detalle`, `contrapicado`, `primera_persona`, `sigue`. Automatic unobstructed-angle search (`despeje`) and head-based framing. | `animar_historia.py` (called by `producir.py`). Syntax in its docstring. | active |
+| **Scene QA** | Per shot: intersections between pieces (rotated boxes) and framing rays (camera inside something, object covering the frame, subject not visible). | Runs with `--chequeo`. Output: `salida/<id>/qa_escena.json`. Uses `blender/scripts/colision.py`. | active |
+| **Per-shot render cache** | A hash per shot (plano, actions, cast, earlier actions in that set, kit, quality). Unchanged shots reuse their frames. Editing the engine or kit invalidates everything. | `plan_render.py` (automatic). Cache in `salida/<id>/cache/<calidad>/`. | active |
+| **Parallel render** | Renders stretches of `escena.blend`, keeping only the visible set. Up to 3 Blender processes depending on free RAM. | `render_escena.py` (automatic). Env `PARALELO` forces the count. | active |
+| **Voice** | Piper TTS, one synthesis per line, cached per line. Writes `voz.wav` and `tiempos.json` (line timings, estimated word timings, loudness per frame). | `voz.py` (automatic). Models in `pipeline/voz/modelos/` (not in git, see SETUP.md). | active |
+| **Music and SFX** | Music (light 1940s swing) and sound effects made by code, mixed with the voice. | `audio.py` (automatic). | active |
+| **Montage** | ffmpeg: top title, year timeline, big text per shot, tape-style labels, one-word subtitles, fall HUD, -14 LUFS, montage QA (black or frozen frames, duration, loudness). | `montar.py` (automatic). Output `salida/<id>/<id>.mp4`. | active |
+| **Guion validator** | Checks line count, tramo order, word count (~90–110 s), sources. | `python -I validar_guion.py guiones/<id>.json` | active |
+| **Guion generators** | A Python script per story generates its JSON and applies the calm-camera rule (`camara_tranquila`). **Edit the generator, not the JSON.** | `guiones/gen_alkemade.py` (template for new stories). | active |
+| **English versions** | Same scene, new narration; remaps the `desde` word indices. | `traducir_microondas_en.py` (microwave example). | active |
+| **Topic finder (×normal)** | Finds videos that did ×3+ better than their own channel's median, from a hand-curated channel list. | `python -I buscar_temas.py [--subs N] [--descubrir "…"] [--agregar]` · list in `temas/canales.txt` · output `temas/temas_<date>.md` | active |
+| **Motion QA** | Finds jumps and frozen stretches in a frame sequence. | `python -I medir_movimiento.py <frames> <from> <to>` | tool |
+| **Curve audit** | Finds drift, overshoot and pops in animation curves. | `blender --background <escena.blend> --python auditar_curvas.py -- <out.json>` | tool |
+| **Voice comparison** | Blind test of a VoiceStudio engine (e.g. VoxCPM2) against Piper. Needs VoiceStudio running on the owner's PC. | `python -I probar_voces.py guiones/<id>.json 0,12,25 [voxcpm2]` | tool |
+| **Quick review (old)** | One frame per line. Replaced by `producir.py --revision`. | `revisar_rapido.ps1` | retired |
+| **News format** | Daily news Shorts with the hosts Kino and NEKO. Dropped on 2026-11-08. | `buscar_noticias.py`, `animar_short.py`, `pipeline/README.md` (top part), `blender/PRESENTADOR_*.blend`, `NEKO_*.blend` | retired |
+
+### Blender kit (`blender/`)
+| System | What it does | Entry point / how to use | Status |
+|---|---|---|---|
+| **Voxel library** | Shared primitives, materials, rig helper. Units: 1 = 1/16 m, Y up, Z toward the camera. | `blender/scripts/voxel_lib.py` | active |
+| **Block people** | Configurable person (skin, hair, clothes), 16 painted face states, base animations. | `gente.persona(...)` in `gente.py` | active |
+| **Actions** | 36 actions (2026-11-28), `fn(rig, f0, f1, **params)`, with anticipation and an optional `clave`. Rigid-arm rule: hands reach the face from the front (`_apunta`). | `gente_v7.ACCIONES` · names in `pipeline/CONTRATO_V7.md`, `CONTRATO_ALKEMADE.md` | active |
+| **Sets** | 22 sets (2026-11-28). Each `fn(col)` returns `puntos`, `planos`, `objetos`, `limites`. 3 in `sets.py` (microwave originals), 13 in `sets_v7.py` (microwave v7), 6 in `sets_alk.py` (Alkemade: night sky, tail turret, snowy forest, hospital, POW camp, chemical plant). | `sets.SETS[name](col)` · contracts above | active |
+| **Effects** | 11 effects: fire, tracers, smoke, falling snow, gas, acid spray (`chorro`), breaking branches, big explosion, rising clouds, dashed route, arrow. | `efectos.py`, called from guion actions `{"efecto": …}` | active |
+| **Props library** | 56 props (2026-11-28), each a `prop_<name>` collection. Rebuild PROPS.blend after editing. | `construir_props.py` → `PROPS.blend` + `props/catalogo.json` | active |
+| **Look v2** | Pixel textures at fixed density, AgX, pixel font. **Rejected by the owner (2026-11-23). Do not apply.** | `blender/scripts/look_v2.py` | retired |
+| **Mascot NEXO** | LED-visor robot. **Paused by the owner.** Do not start without the owner. | `blender/NEXO.blend`, `construir_nexo.py`, `nexo_anim.py` | paused |
+
+### Collaboration and docs
+| System | What it does | Entry point | Status |
+|---|---|---|---|
+| **Agent instructions** | One source of truth for every AI agent; thin entry files per tool. | `AGENTS.md` (all) · `CLAUDE.md` (Claude Code) · `GEMINI.md` (Antigravity, Gemini CLI) | active |
+| **State, sessions, decisions** | Where to pick up · who did what · what was decided and why. | `docs/ESTADO.md` · `docs/BITACORA.md` · `docs/DECISIONES.md` | active |
+| **This catalog** | What exists and what was added. | `docs/SISTEMAS.md` | active |
+
+---
+
+## Log of additions (newest at the bottom)
+
+Entries before 2026-11-27 were rebuilt from `docs/BITACORA.md` and `docs/DECISIONES.md`. Older systems (producer, cache, voice, montage, microwave kit) existed before this log and have no recorded date.
+
+## [2026-11-08] retirado | owner | News format with hosts Kino and NEKO
+- Replaced by timeless true stories recreated in blocks. Files kept for reference (see catalog).
+
+## [2026-11-10] nuevo | owner's Claude | Rigid-arm rules and self-collision QA
+- The QA checks self-intersections; hands reach the face from the front (`gente_v7._apunta`).
+
+## [2026-11-19] nuevo | owner's Claude | Topic finder (×normal)
+- `buscar_temas.py` with the hand-curated `temas/canales.txt` (16 channels, EN and ES).
+
+## [2026-11-20] nuevo | owner's Claude | Alkemade kit
+- 6 sets in `sets_alk.py`, 14 new actions in `gente_v7.py`, new outfits, 17 props, the effects in `efectos.py`.
+- Engine: first-person shot (`primera_persona`), follow camera (`sigue`), object actions (`abre`, `cae_objeto`, `vuela`, `muestra_objeto`), fall HUD in `montar.py`.
+- Contract: `pipeline/CONTRATO_ALKEMADE.md`.
+
+## [2026-11-23] nuevo | owner's Claude | Camera search and head-based framing
+- Engine: automatic unobstructed-angle search (`despeje`) and framing by the actor's real head position.
+- Generator: calm-camera rule (`camara_tranquila`) in `gen_alkemade.py`.
+
+## [2026-11-23] retirado | owner | Look v2
+- Rejected by the owner; keep look A. `look_v2.py` stays only as a record.
+
+## [2026-11-27] cambio | owner's Claude | Configurable tool paths
+- `BLENDER_EXE` and `FFMPEG_EXE` environment variables (see `docs/SETUP.md`).
+
+## [2026-11-28] nuevo | owner (Claude) | Agent-neutral instructions
+- `AGENTS.md` is the single source of truth; `CLAUDE.md` and `GEMINI.md` import it.
+
+## [2026-11-28] nuevo | collaborator SeveralStuds (Claude) | Systems catalog and additions log
+- This file. `AGENTS.md` now asks every agent to read it at the start and update it when a system changes.
+- Not verified: not yet read by a Gemini or other non-Claude agent.

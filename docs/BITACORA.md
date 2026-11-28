@@ -12,6 +12,14 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · feat/registro-para-ias
+- Did: added `docs/SISTEMAS.md`. It catalogs every system (what it does, how to use it, status) and logs additions at its bottom (`## [date] nuevo|cambio|retirado|arreglo | who | system`). Past additions were rebuilt from BITACORA and DECISIONES.
+  - AGENTS.md: onboarding reads SISTEMAS.md; end of session updates it when a system changes; a section with raw links for chat AIs that can't open the repo.
+  - README and GEMINI.md point to it.
+- Result: any agent can see what exists and what was added recently without exploring the code.
+- Not verified: not yet read by a Gemini or other non-Claude agent. The counts (22 sets, 36 actions, 56 props, 11 effects) were taken from the code on 2026-11-28.
+- Next: the owner reviews the PR.
+
 ## 2026-11-28 · owner · Claude · main
 - Did: made the instructions agent-neutral so the project also runs with **Gemini 4 Neon** (Antigravity or Gemini CLI).
   - `CLAUDE.md` → `AGENTS.md`, the single source of truth.

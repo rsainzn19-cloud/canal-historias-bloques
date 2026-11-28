@@ -6,6 +6,7 @@ An animated YouTube Shorts / TikTok channel that retells true, timeless stories 
 - **Claude Code** loads it through [`CLAUDE.md`](CLAUDE.md).
 - **Gemini** (Antigravity or Gemini CLI) loads it through [`GEMINI.md`](GEMINI.md).
 - Any other agent: point it to `AGENTS.md`.
+- A chat AI without file access (ChatGPT, Gemini or Claude in the browser): give it the raw links in the "Reading this repo from a chat AI" section of `AGENTS.md`.
 
 Then say: *"Ponte al día con el proyecto y dime dónde vamos"* / *"Get up to speed on this project and tell me where we are."*
 
@@ -14,6 +15,7 @@ Then say: *"Ponte al día con el proyecto y dime dónde vamos"* / *"Get up to sp
 | [`AGENTS.md`](AGENTS.md) | Context, rules, repository map, how to collaborate (for every AI agent) |
 | [`docs/ESTADO.md`](docs/ESTADO.md) | Current state, open problems, next steps |
 | [`docs/BITACORA.md`](docs/BITACORA.md) | Session log: who did what |
+| [`docs/SISTEMAS.md`](docs/SISTEMAS.md) | Catalog of every system + log of new additions |
 | [`docs/DECISIONES.md`](docs/DECISIONES.md) | Decisions and why |
 | [`docs/SETUP.md`](docs/SETUP.md) | Install on a new machine |
 | [`docs/COMO_SE_HACE_UN_VIDEO.md`](docs/COMO_SE_HACE_UN_VIDEO.md) | End-to-end workflow |
