@@ -2,11 +2,16 @@
 
 An animated YouTube Shorts / TikTok channel that retells true, timeless stories in our own block style, generated entirely by code. The tools are Python, Blender 5.2 (headless), Piper TTS and ffmpeg.
 
-**Working with Claude?** Open this folder with Claude Code. It reads [`CLAUDE.md`](CLAUDE.md) automatically, and that file has the full context and the rules. Then say: *"Ponte al día con el proyecto y dime dónde vamos"* / *"Get up to speed on this project and tell me where we are."*
+**Working with an AI agent?** Open this folder with your agent. The full context and rules are in [`AGENTS.md`](AGENTS.md):
+- **Claude Code** loads it through [`CLAUDE.md`](CLAUDE.md).
+- **Gemini** (Antigravity or Gemini CLI) loads it through [`GEMINI.md`](GEMINI.md).
+- Any other agent: point it to `AGENTS.md`.
+
+Then say: *"Ponte al día con el proyecto y dime dónde vamos"* / *"Get up to speed on this project and tell me where we are."*
 
 | Read | For |
 |---|---|
-| [`CLAUDE.md`](CLAUDE.md) | Context, rules, repository map, how to collaborate |
+| [`AGENTS.md`](AGENTS.md) | Context, rules, repository map, how to collaborate (for every AI agent) |
 | [`docs/ESTADO.md`](docs/ESTADO.md) | Current state, open problems, next steps |
 | [`docs/BITACORA.md`](docs/BITACORA.md) | Session log: who did what |
 | [`docs/DECISIONES.md`](docs/DECISIONES.md) | Decisions and why |
@@ -14,4 +19,4 @@ An animated YouTube Shorts / TikTok channel that retells true, timeless stories 
 | [`docs/COMO_SE_HACE_UN_VIDEO.md`](docs/COMO_SE_HACE_UN_VIDEO.md) | End-to-end workflow |
 | [`pipeline/README.md`](pipeline/README.md) | Pipeline commands |
 
-Renders, voice models and reference media are not versioned; see "What is NOT in the repo" in `CLAUDE.md`.
+Renders, voice models and reference media are not versioned; see "What is NOT in the repo" in `AGENTS.md`.

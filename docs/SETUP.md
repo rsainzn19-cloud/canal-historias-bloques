@@ -15,7 +15,7 @@ Python packages:
 python -m pip install -r requirements.txt
 ```
 
-**Microsoft Store Python:** it installs packages in a per-user folder that `python -I` ignores (`No module named 'numpy'`). Use a project environment instead; `.venv` is not ignored by `.gitignore`, so exclude it locally:
+**Microsoft Store Python:** it installs packages in a per-user folder that `python -I` ignores (`No module named 'numpy'`). Use a project environment instead (`.venv/` is in `.gitignore`):
 ```powershell
 python -m venv .venv
 Add-Content .git\info\exclude ".venv/"

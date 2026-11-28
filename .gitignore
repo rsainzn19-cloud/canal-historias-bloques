@@ -28,6 +28,8 @@ pipeline/temas/subs/
 *.blend@
 
 # Python / OS / editor
+.venv/
+venv/
 __pycache__/
 *.pyc
 *.log
