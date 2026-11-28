@@ -2,7 +2,9 @@
 
 One folder per channel. Every bible has the same 15 sections, so any AI agent can compare channels or start a new one from the same template.
 
-**Each channel has its own visual style unless stated otherwise** (DECISIONES 2026-11-28). Never carry one channel's look into another without a written decision.
+**Rules for every channel** (DECISIONES 2026-11-28):
+- **Each channel has its own visual style** unless stated otherwise. Never carry one channel's look into another without a written decision.
+- **Retention review:** make every video as a hypercritical creator aiming for maximum retention while keeping it entertaining. The details are in `AGENTS.md` and §12 of each bible. Retention never overrides fact or look rules.
 
 | Channel | Folder | Style | Status |
 |---|---|---|---|

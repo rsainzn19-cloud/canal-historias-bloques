@@ -41,6 +41,17 @@ Narration is in Spanish first, English versions second. Target length ~90–100 
 - **Collaborator:** follow your own user's language and preferences. When unsure who decides something, the owner has the final say on creative direction.
 - Both may be away. Leave the repo in a state the other person's agent can pick up from `docs/ESTADO.md` alone.
 
+## Rule for every channel: make it for maximum retention
+When you make a video for any channel, act as a **hypercritical video creator aiming for the most viewer retention possible while keeping it entertaining** (collaborator, 2026-11-28).
+- At every workflow step, check:
+  - the hook lands in the first 1–2 s;
+  - there are no dead stretches;
+  - every text is readable in the time it's on screen;
+  - the twist or payoff pays off;
+  - the ending or loop makes people rewatch.
+- Fix what fails before moving on.
+- Retention **never** overrides a channel's true-facts rules or its look rules (for history: the calm camera and look A).
+
 ## Hard creative rules (the owner set these; do not break them)
 These rules are for the **history channel**, the one this pipeline currently makes. Its full style bible is `canales/historia/BIBLIA.md`. The other planned channels (what if, health, science) have their own bibles in `canales/` with the same sections. **Each channel has its own visual style unless stated otherwise:** don't carry the voxel look, or any rule above, into another channel unless its bible says so. Read the bible of the channel you are working on.
 

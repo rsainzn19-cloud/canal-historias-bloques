@@ -12,6 +12,12 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · retention rule
+- Did: added the user's standing **retention rule** for every channel: act as a hypercritical creator aiming for maximum retention while keeping it entertaining, check at every step, fix before moving on, and never override fact or look rules.
+  - It is in `AGENTS.md`, `docs/DECISIONES.md`, `canales/README.md`, and §12 of the History, What-if and Health bibles.
+  - The Fun Fact bible and PROMPT were left untouched on purpose. That channel's scheduled run adds the rule to its own files.
+- Next: the owner can confirm or adjust the rule in DECISIONES.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Fun Fact style + ideas
 - Did:
   - The science channel ("Fun Fact") got its style. It is bold flat vector drawn by code, with no voiceover and music and animation on one beat timeline. The style comes from the collaborator's analysis of @bit_wonder, made in another session, with that creator's specifics removed and pixel art switched to vector.

@@ -64,7 +64,17 @@ Shared with every channel until decided otherwise:
 - Never re-upload reference videos.
 
 ## 12. Production
-**Not decided.** The history pipeline (`pipeline/producir.py`) could probably make these videos. Whether this channel needs new parts is not known yet.
+- **Retention review (standing rule for every channel, collaborator, 2026-11-28).** When making a video, act as a hypercritical creator aiming for the most viewer retention possible while keeping it entertaining (the user's words: "always pretend you're a hypercritical video creator that aims to make a video with the intent of having the maximum amount of viewer retention possible while keeping it entertaining").
+  - At every workflow step, check that:
+    - the hook lands in the first 1–2 s;
+    - there are no dead stretches;
+    - every text is readable in the time it's on screen;
+    - the twist or payoff pays off;
+    - the ending or loop makes people rewatch.
+  - Fix what fails before moving on.
+  - Retention never overrides this channel's true-facts and look rules.
+
+**Not decided:** the tools. The history pipeline (`pipeline/producir.py`) could probably make these videos. Whether this channel needs new parts is not known yet.
 
 ## 13. References (our analyses, in `referencia/`)
 - `ANALISIS_MEXAVERSO.md`: a "¿Y si…?" Shorts channel (a friend of the owner).

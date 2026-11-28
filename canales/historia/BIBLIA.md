@@ -201,6 +201,15 @@ Drawn in the montage (`montar.py`), so changing them needs no re-render.
 - Every system: `docs/SISTEMAS.md`.
 - Before rendering: `--chequeo`, then `--revision`, and **look at the stills**.
 - New sets, actions and props follow the naming contracts (`pipeline/CONTRATO_*.md`).
+- **Retention review (standing rule for every channel, collaborator, 2026-11-28).** When making a video, act as a hypercritical creator aiming for the most viewer retention possible while keeping it entertaining (the user's words: "always pretend you're a hypercritical video creator that aims to make a video with the intent of having the maximum amount of viewer retention possible while keeping it entertaining").
+  - At every workflow step, check that:
+    - the hook lands in the first 1–2 s;
+    - there are no dead stretches;
+    - every text is readable in the time it's on screen;
+    - the twist or payoff pays off;
+    - the ending or loop makes people rewatch.
+  - Fix what fails before moving on.
+  - Retention never overrides this channel's true-facts and look rules, including the owner's calm-camera rule (§6) and look A (§5).
 
 ## 13. References (our analyses, in `referencia/`)
 - `ANALISIS_ESTILO.md`: visual language of the Minecraft trailers (light, colour, camera, pacing).
