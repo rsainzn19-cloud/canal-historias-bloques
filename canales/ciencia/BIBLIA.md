@@ -1,9 +1,9 @@
 # Style bible: Science and fun facts channel ("Fun Fact")
 
 **Channel:** short science explainers and fun facts, for example how stars are born, how engines work, how antibiotics were discovered.
-**Status:** style decided, nothing built yet.
+**Status:** style decided. First test video built on 2026-11-28 ("How does lightning form?", `codigo/videos/rayo/`), in 3 music profiles; waiting for the user to pick the profile and the palette.
 **Decided:** 2026-11-28 by the collaborator (SeveralStuds). The owner can still change it.
-**Last updated:** 2026-11-28.
+**Last updated:** 2026-11-28 (first test video, music profiles).
 
 **This channel has its own style.**
 - It does **not** use the history channel's Blender voxel pipeline.
@@ -108,6 +108,14 @@ Bold flat vector in a "sticker / cut-paper" style:
   - a count → the number of notes;
   - an impact → percussion.
 *(PROMPT §5)*
+- **The channel's sound is its own, synthesised by our code.** Don't use the generic sound palette that other fun-fact channels share. *(Collaborator, 2026-11-28)*
+  - Every instrument is built in numpy by the audio engine (`codigo/biblioteca/audio/`); there are no samples.
+  - The engine has 3 **music profiles** with the same tempo, key, chords and events, so only the sound differs:
+    - **A "guitarra":** plucked guitar (Karplus-Strong), plucked bass, hand percussion (shaker, cajón, rim);
+    - **B "sintetizador":** analog-style synth (detuned saws through a sweeping filter), sub bass, pluck arpeggio, synth kick, clap, hi-hats;
+    - **C "cristal":** mallets and glass (FM marimba, kalimba, bells, glass-harmonica pad), wood blocks, timpani.
+  - Which profile becomes the channel's sound is open (section 14).
+  - Each mix is mastered to about −14 LUFS with peaks at −1 dBFS, and the audio loop is seamless.
 
 ## 11. Never do
 - No stock footage, no AI-generated images or video, no audio samples we didn't synthesise. *(PROMPT §1)*
@@ -117,9 +125,23 @@ Bold flat vector in a "sticker / cut-paper" style:
 - No assets, characters, fonts or names from existing games or franchises; no extremist symbols. *(shared with every channel)*
 
 ## 12. Production
-- **Stack:** Python with pycairo (or skia-python) for smooth vector drawing, numpy for audio, ffmpeg to put picture and sound together. *(PROMPT §1)*
-- **One project folder per video** with a single `build.py` that renders everything from scratch.
-- **One small shared library** of shapes, easing curves, text helpers and the palette, so every video shares one style.
+- **Retention review (standing rule for every channel, collaborator, 2026-11-28).** Make every video as a hypercritical creator aiming for the most viewer retention possible while keeping it entertaining. The cross-channel rule is in `AGENTS.md` ("Rule for every channel: make it for maximum retention") and `docs/DECISIONES.md`.
+  - At every workflow step below, check that:
+    - the hook lands in the first 1–2 s;
+    - there are no dead stretches;
+    - every text is readable in the time it's on screen;
+    - the twist or payoff pays off;
+    - the ending or loop makes people rewatch.
+  - Fix what fails before moving on.
+  - Write a short, honest self-critique (`critica.md`) next to each video: what was changed for retention and what still feels weak.
+  - Retention never overrides this channel's true-facts rules (section 2) or its look and motion rules (sections 5–8).
+- **Stack:** Python with **pycairo** for smooth vector drawing, **numpy** for all audio, **ffmpeg** to encode and put picture and sound together, and the **Anton** font (SIL Open Font Licence) for text. *(PROMPT §1; pycairo + Anton decided by the collaborator, 2026-11-28)*
+- **Where the code lives:** `canales/ciencia/codigo/` in this repo. *(Collaborator, 2026-11-28)*
+  - `biblioteca/`: the one small shared library, so every video shares one style. It holds the palette (provisional), shapes with outlines and flat shadows, easing with overshoot, the text pop, Anton text helpers, paper grain, the beat timeline, the frame renderer and the audio engine with the 3 music profiles.
+  - `videos/<id>/`: **one project folder per video** with a single `build.py` that renders everything from scratch, plus `hechos.md`, `beat_sheet.md`, `critica.md` and `caption.md`.
+  - `fuentes/`: fonts. The `.ttf` files stay out of git; the README there says where to get them.
+  - Renders, audio and contact sheets go to `canales/ciencia/salida/<id>/`, which is **not** in git.
+  - How to run it: `codigo/README.md`.
 - **Workflow, stopping for review after each step:**
   1. Research: 6–10 facts, each with its source URL. Flag anything uncertain.
   2. Beat sheet: a table of bars → what's on screen → on-screen text → sound event.
@@ -133,7 +155,7 @@ Bold flat vector in a "sticker / cut-paper" style:
   - a one-line note in our own words that AI tools helped make the video;
   - 5 hashtags: 2 topic tags, the field (#physics, #biology…) and 2 style tags (e.g. #motiondesign #animation).
   *(PROMPT §7, §8)*
-- **Nothing is built yet.** The repo has no vector library and no `build.py`; see section 14.
+- **What exists (2026-11-28):** the shared library, the audio engine with 3 music profiles, and the first test video, "How does lightning form?" (`codigo/videos/rayo/`). Its on-screen text is in English for the test.
 
 ## 13. References
 - **@bit_wonder (Instagram):** pixel-art science Shorts made in code, where the music and the animation follow one beat timeline. The collaborator's "Video creator prompt analysis" session studied it on 2026-11-28, removed everything specific to that creator, and switched to bold vector art. The analysis itself is not in the repo.
@@ -141,12 +163,17 @@ Bold flat vector in a "sticker / cut-paper" style:
 
 ## 14. Open questions (not decided)
 - **The signature palette.** Suggested by the analysis: on the first run, render 3 palettes as style frames, let the user pick one, and keep it for every video.
-- Final channel name, platforms, and the language of the on-screen text.
-- 30 or 60 fps.
-- **Where the code lives:** a new folder in this repo (e.g. `canales/ciencia/codigo/`) or a separate repo.
+- **Which music profile becomes the channel's sound:** A "guitarra", B "sintetizador" or C "cristal" (section 10). Compare the three versions of the first video in `canales/ciencia/salida/rayo/` (local only).
+- **The palette is still open.** A provisional palette is in use, marked PROVISIONAL in `codigo/biblioteca/paleta.py`.
+- Final channel name and platforms.
+- **The language of the on-screen text.** The first test video uses English.
+- 30 or 60 fps (the first test uses 30).
 - **Discovery stories** (e.g. Fleming and antibiotics) overlap with the history channel. Which channel gets them?
 
 ## 15. History: overridden or rejected
+- **2026-11-28, first test video:**
+  - The stack rule said "pycairo (or skia-python)". It is now **pycairo** (decided by the collaborator; it installed cleanly into the project venv).
+  - "Where the code lives" moved from section 14 (open) to section 12 (decided: `canales/ciencia/codigo/`).
 - **2026-11-28,** when the vector style was decided: the earlier starting points for this channel are no longer the plan. They were:
   - reuse the history channel's Blender voxel people;
   - Zack D. Films storytelling with a voice;

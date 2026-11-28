@@ -1,0 +1,31 @@
+# Fun Fact channel code (`canales/ciencia/codigo/`)
+
+Stack: **pycairo** (vector drawing) + **numpy** (all sound, synthesised) + **ffmpeg** (encode and mux) + the **Anton** font (OFL). Rules: `../BIBLIA.md` and `../PROMPT.md`.
+
+## Setup (once)
+```powershell
+.venv\Scripts\python.exe -I -m pip install pycairo
+```
+Then download the font (see `fuentes/README.md`). ffmpeg must be on the PATH (or set `FFMPEG_EXE`).
+
+## Layout
+| Path | What |
+|---|---|
+| `biblioteca/paleta.py` | The palette. **PROVISIONAL** until the signature palette is chosen. |
+| `biblioteca/curvas.py` | Easing with overshoot, text pop 0 → 110 % → 100 %, beat pulse. |
+| `biblioteca/formas.py` | Shapes with thick dark outlines and flat offset shadows (cloud, polygons, bolt, arrows…). |
+| `biblioteca/texto.py` | Anton text with outline and shadow; key word in an accent colour: `"THE [AMARILLO:SUN]"`. |
+| `biblioteca/grano.py` | Paper grain (3 %). |
+| `biblioteca/tiempo.py` | The one beat timeline (`Ritmo`, `Evento`), checked against the 8th-note grid. |
+| `biblioteca/video.py` | Parallel frame render piped to ffmpeg, mux, contact sheets, duration and LUFS checks. |
+| `biblioteca/audio/motor.py` | Audio engine: Karplus-Strong, filtered additive saws, FM, filtered noise, buses, reverb, seamless loop wrap, master to −14 LUFS / −1 dBFS. |
+| `biblioteca/audio/perfiles.py` | The 3 music profiles (A guitarra, B sintetizador, C cristal) and `componer()`, which turns the timeline into music. |
+| `videos/<id>/` | One folder per video: `build.py`, `linea_tiempo.py`, `escena.py`, `hechos.md`, `beat_sheet.md`, `critica.md`, `caption.md`. |
+
+## Make a video
+```powershell
+cd canales\ciencia\codigo\videos\rayo
+..\..\..\..\..\.venv\Scripts\python.exe -I build.py          # everything (~2 min on this PC)
+..\..\..\..\..\.venv\Scripts\python.exe -I build.py estilo   # style frames only
+```
+Outputs go to `canales/ciencia/salida/<id>/`, which is not in git.

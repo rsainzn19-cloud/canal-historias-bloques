@@ -1,6 +1,6 @@
 # Video ideas: Science and fun facts channel ("Fun Fact")
 
-Ideas waiting to be researched. **None of the facts below have been checked yet.** They were written from memory on 2026-11-28.
+Ideas waiting to be researched. They were written from memory on 2026-11-28. **Their facts are not checked yet,** except idea #4 (lightning), whose facts are checked in `codigo/videos/rayo/hechos.md`.
 
 Each idea follows the channel's style (`BIBLIA.md`, `PROMPT.md`):
 - 40–60 s loop, **no voice**, bold vector art made by code, music on one beat timeline;
@@ -67,7 +67,8 @@ To make one, fill in the VIDEO BRIEF in `PROMPT.md` and do the research step fir
   7. loop.
 - **Sonify:** the charge building = rising pitch, the strike = percussion. A fun extra: counting the seconds between flash and thunder tells you the distance.
 - **Facts to check:** the bolt temperature, how charge separates, the seconds-per-kilometre rule. Possible sources: NOAA National Severe Storms Laboratory, National Weather Service.
-- **Status:** idea.
+- **Facts checked** (2026-11-28) in `codigo/videos/rayo/hechos.md`, from NOAA NSSL and NWS pages. The hook "HOTTER THAN THE SUN" is supported: about 50,000 °F, about 5 times the Sun's *surface* (NWS). The video says "~5× ITS SURFACE".
+- **Status:** in production (2026-11-28). First test video built in `codigo/videos/rayo/`, rendered with 3 music profiles; waiting for the user to pick the profile and the palette.
 
 ## 5. Velcro was invented on a dog walk
 - **First-frame hook:** "ONE DOG WALK"

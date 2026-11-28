@@ -1,0 +1,6 @@
+# Renders, audio, video and contact sheets stay on the local PC (never in git)
+salida/
+# Font files: download them (see codigo/fuentes/README.md)
+codigo/fuentes/*.ttf
+codigo/fuentes/*.otf
+__pycache__/

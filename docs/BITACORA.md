@@ -12,6 +12,16 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Fun Fact first video (scheduled run)
+- Did: built the Fun Fact channel's code in `canales/ciencia/codigo/` (pycairo + numpy + ffmpeg + Anton) and its first test video, "How does lightning form?" (idea #4).
+  - Facts checked against NOAA NSSL and NWS pages (`videos/rayo/hechos.md`). The hook "HOTTER THAN THE SUN" is supported (~50,000 °F, ~5× the Sun's surface); the screen says "~5× ITS SURFACE".
+  - Beat sheet, style frames (looked at and fixed twice), full render, caption and a self-critique (`critica.md`).
+  - Rendered the picture once and muxed it with 3 synthesised music profiles: A guitarra, B sintetizador, C cristal (mallets and glass).
+  - Bible + PROMPT: the channel's own-sound rule, the retention review, and where the code lives; §14 now asks which profile to keep.
+- Result: 48.0 s loop, 1080×1920, 30 fps, 120 BPM. 86 timeline events, all on the 8th-note grid. All three mixes are at −14.0 LUFS with peaks at −1.0 dBFS. The MP4s are **only on the collaborator's PC** in `canales/ciencia/salida/rayo/` (user's instruction: not on GitHub).
+- Broken / not verified: nobody has listened to the music or watched the video yet. The palette is provisional and the on-screen text is English for the test. A ~1 s loose moment when the camera pulls out of the cloud (~19 s). Global flash-rate fact not checked (NASA page refused), so it's not used.
+- Next: the user picks the music profile (A, B or C) and the palette. Then the next idea.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · retention rule
 - Did: added the user's standing **retention rule** for every channel: act as a hypercritical creator aiming for maximum retention while keeping it entertaining, check at every step, fix before moving on, and never override fact or look rules.
   - It is in `AGENTS.md`, `docs/DECISIONES.md`, `canales/README.md`, and §12 of the History, What-if and Health bibles.

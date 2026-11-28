@@ -65,6 +65,9 @@ The fixed prefix makes it searchable: `grep "^## \[" docs/SISTEMAS.md | tail -10
 | **Agent instructions** | One source of truth for every AI agent; thin entry files per tool. | `AGENTS.md` (all) · `CLAUDE.md` (Claude Code) · `GEMINI.md` (Antigravity, Gemini CLI) | active |
 | **State, sessions, decisions** | Where to pick up · who did what · what was decided and why. | `docs/ESTADO.md` · `docs/BITACORA.md` · `docs/DECISIONES.md` | active |
 | **This catalog** | What exists and what was added. | `docs/SISTEMAS.md` | active |
+| **Fun Fact vector library** | Shared drawing kit for the science channel: provisional palette, outlined shapes with flat offset shadows, easing with overshoot, text pop, Anton text with outline, paper grain, the beat timeline (`Ritmo`, 8th-note grid check), parallel frame render to ffmpeg, contact sheets. | `canales/ciencia/codigo/biblioteca/` · how to run: `canales/ciencia/codigo/README.md` | active |
+| **Fun Fact audio engine + 3 music profiles** | All sound synthesised in numpy (Karplus-Strong, filtered additive saws, FM, filtered noise, reverb, seamless loop wrap, master to −14 LUFS / −1 dBFS). Profiles: A `guitarra`, B `sintetizador`, C `cristal` (mallets and glass). `componer()` turns a video's timeline into music. | `canales/ciencia/codigo/biblioteca/audio/` (`motor.py`, `perfiles.py`) | active (profile not chosen) |
+| **Fun Fact video build** | One folder per video; `build.py` renders style frames, the silent video once, the 3 soundtracks, the 3 MP4s, a final contact sheet and checks (length, grid, loop seam, loudness). First video: lightning (`rayo`). | `python -I build.py [estilo\|audio\|video]` in `canales/ciencia/codigo/videos/rayo/` · output `canales/ciencia/salida/rayo/` (not in git) | active |
 | **Channel style bibles** | One `BIBLIA.md` per channel with the same 15 sections, plus an `IDEAS.md` (video ideas) per channel and an optional paste-ready `PROMPT.md` (identity, content, structure, world, look, camera, pacing, acting, text, sound, never do, production, references, open questions, history). | `canales/README.md` · `canales/historia/` · `canales/que_pasaria_si/` · `canales/salud/` · `canales/ciencia/` | active |
 
 ---
@@ -120,3 +123,16 @@ Entries before 2026-11-27 were rebuilt from `docs/BITACORA.md` and `docs/DECISIO
 ## [2026-11-28] nuevo | collaborator SeveralStuds (Claude) | Video ideas file per channel (`IDEAS.md`)
 - `canales/<channel>/IDEAS.md` in every channel folder, with status values (idea → researched → in production → published) and a "Done or dropped" section.
 - 21 starting ideas (history 5, what if 5, health 6, science 5). Their facts are not checked yet.
+
+## [2026-11-28] nuevo | collaborator SeveralStuds (Claude) | Fun Fact vector library (`canales/ciencia/codigo/biblioteca/`)
+- pycairo shapes with thick outlines and flat offset shadows, easing with overshoot, text pop 0 → 110 % → 100 %, Anton text helpers (rasterised with Pillow because pycairo on Windows can't load a loose .ttf), paper grain, the beat timeline, frame render piped to ffmpeg, contact sheets.
+- The palette in `paleta.py` is **PROVISIONAL** (the signature palette is not chosen).
+
+## [2026-11-28] nuevo | collaborator SeveralStuds (Claude) | Fun Fact audio engine with 3 music profiles
+- `biblioteca/audio/motor.py` (synthesis, buses, reverb, seamless loop, master) and `perfiles.py` (A guitarra, B sintetizador, C cristal + `componer()`).
+- Same tempo, key, chords and events in all three, so only the sound differs. No samples, no chiptune.
+- Not verified: nobody has listened to it yet; only loudness, peaks and seams were measured.
+
+## [2026-11-28] nuevo | collaborator SeveralStuds (Claude) | Fun Fact video build: first video "How does lightning form?" (`videos/rayo/`)
+- `build.py`, `linea_tiempo.py` (the one beat timeline), `escena.py` (drawing), plus `hechos.md`, `beat_sheet.md`, `critica.md`, `caption.md`.
+- Output (local only): `canales/ciencia/salida/rayo/` with `rayo_A_guitarra.mp4`, `rayo_B_sintetizador.mp4`, `rayo_C_cristal.mp4`, their WAVs, style frames and the final contact sheet.
