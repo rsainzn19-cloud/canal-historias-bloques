@@ -9,7 +9,7 @@ _Last updated: 2026-11-27 by the collaborator's Claude. Update this file at the 
 | Collaborator (SeveralStuds) | **5.3.0** (Steam) | NVIDIA. `--chequeo` passes. Does not push `.blend` files saved in 5.3. Eevee look vs 5.2 not compared yet. |
 
 ## In progress (claim work here: who · what · branch)
-- _(nobody right now)_
+- owner · Gemini · arreglar el cuadro crema de ~0:22.5 en Alkemade · gemini/cuadro-crema
 
 ## Current focus: story #2 "Alkemade" (Spanish, ~100 s)
 RAF tail gunner Nicholas Alkemade fell ~5,500 m without a parachute in 1944 and survived. After the war he also survived a falling steel beam, an electric shock with gas, and an acid spray (he dove into a barrel of lime).
