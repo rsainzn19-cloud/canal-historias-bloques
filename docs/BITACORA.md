@@ -12,6 +12,15 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Fun Fact: local texture test + faster 3D render
+- Did:
+  - At the collaborator's request, rendered the 3D lightning video once with a **third-party block texture pack** the collaborator keeps on their PC. The code that loads it is now committed: `rayo3d_blender.py` reads PNGs from the folder in the env variable `RAYO_TEXTURAS` (only when it is set) and maps them onto the grass, dirt, house, tree, cloud, ice, graupel and arrows. Without the variable it renders look A as before.
+  - **The pack itself is not in git** and must never be: it is a game's own art (AGENTS rule 2, no game assets) and the repo is public. `canales/ciencia/.gitignore` ignores `Textures/`. A video made with it can't be published.
+  - Speed-ups in `build3d.py` / `rayo3d_blender.py`: 16 Eevee samples instead of 32, uncompressed temp PNGs, and each Blender process renders only one set (the other collections are excluded). The house is now built from 12-unit cubes; terrain tops get separate top/side materials.
+- Result: `rayo_3d_tex_B_sintetizador.mp4` + phone copy + contact sheet, **local only** (`salida/rayo/3d_tex/`, `_tex` file names). Blender render 298 s vs ~345 s before (~14 % faster); scene build still ~70 s.
+- Broken / not verified: the per-chunk scene reload eats most of the gain. Not yet tried: fewer, bigger chunks; writing keyframes in bulk to speed up the build.
+- Next: the collaborator picks the channel's look (BIBLIA §14). If a textured feel is wanted for real, make our own pixel textures by code.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Fun Fact: 3D voxel remake of the lightning video
 - Did: by "a version in the original style", the collaborator meant a **3D rebuild from scratch** in the block world the channel had before the vector switch (the history channel's style), keeping the music and the typeface. So:
   - New `canales/ciencia/codigo/videos/rayo/rayo3d_blender.py` (runs inside Blender 5.3, Eevee on the RTX 3080 via Vulkan) and `build3d.py`. It reads the history kit (`voxel_lib.py`, `gente.py`) without editing it.

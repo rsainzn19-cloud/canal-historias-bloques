@@ -79,6 +79,59 @@ def mate(hexc, emit=0.0, amt=.06, rough=.85):
     return vx.mat_tex(key, cv.image(key), rough, emit)
 
 
+# Prueba LOCAL con una carpeta de texturas PNG de 16x16 (variable RAYO_TEXTURAS). Esas texturas
+# son de terceros: nunca van a git ni a un vídeo publicado (AGENTS: sin assets de juegos).
+TEX_DIR = os.environ.get("RAYO_TEXTURAS")
+MAPA_TEX = {   # clave -> (archivo, tinte, emisión, alfa)
+    "hierba": ("grass_block_top", "#a6e07a", 0, False), "hierba_lado": ("grass_block_side", None, 0, False),
+    "tierra": ("dirt", None, 0, False), "tierra2": ("dirt", "#b8b8b8", 0, False),
+    "tronco": ("oak_log", None, 0, False), "hojas": ("oak_leaves", "#5aa83c", 0, True),
+    "tablas": ("oak_planks", None, 0, False), "techo": ("bricks", None, 0, False),
+    "chimenea": ("cobblestone", None, 0, False), "puerta": ("oak_door_bottom", None, 0, True),
+    "nube0": ("white_wool", None, .55, False), "nube1": ("white_wool", None, .4, False),
+    "nube2": ("light_gray_wool", None, .4, False), "hielo": ("packed_ice", None, .3, False),
+    "graupel": ("snow", None, .08, False), "flecha": ("purple_concrete", None, .35, False),
+}
+
+
+def tex(archivo, tinte=None, emit=0.0, alfa=False):
+    key = f"tx_{archivo}_{tinte}_{int(emit * 100)}"
+    if key in vx._mats:
+        return vx._mats[key]
+    img = bpy.data.images.load(os.path.join(TEX_DIR, archivo + ".png"))
+    img.pack()
+    m = bpy.data.materials.new(key)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = img
+    t.interpolation = "Closest"
+    salida = t.outputs["Color"]
+    if tinte:
+        mul = nt.nodes.new("ShaderNodeVectorMath")
+        mul.operation = "MULTIPLY"
+        nt.links.new(salida, mul.inputs[0])
+        mul.inputs[1].default_value = hex2rgb(tinte)
+        salida = mul.outputs[0]
+    nt.links.new(salida, vx.sock(b, "Base Color"))
+    vx.sock(b, "Roughness").default_value = .9
+    if emit:
+        nt.links.new(salida, vx.sock(b, "Emission Color", "Emission"))
+        vx.sock(b, "Emission Strength").default_value = emit
+    if alfa:
+        nt.links.new(t.outputs["Alpha"], vx.sock(b, "Alpha"))
+    vx._mats[key] = m
+    return m
+
+
+def M(clave, defecto):
+    """Material con textura en el modo de prueba; si no, el material del look A."""
+    if TEX_DIR and clave in MAPA_TEX:
+        return tex(*MAPA_TEX[clave])
+    return defecto
+
+
 def mat_signo(nombre, fondo, signo, emit=1.2):
     """Cubo de carga: color con '+' o '−' claro pintado en cada cara (8x8 píxeles)."""
     if nombre in vx._mats:
@@ -100,10 +153,14 @@ def mat_color_obj(nombre, emit=0.5):
     m.use_nodes = True
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
-    cv = vx.Canvas(8, 8)
-    cv.noise("#ffffff", 0, 0, 8, 8, .07)
     t = nt.nodes.new("ShaderNodeTexImage")
-    t.image = cv.image(nombre + "_tx")
+    if TEX_DIR:
+        t.image = bpy.data.images.load(os.path.join(TEX_DIR, "white_wool.png"))
+        t.image.pack()
+    else:
+        cv = vx.Canvas(8, 8)
+        cv.noise("#ffffff", 0, 0, 8, 8, .07)
+        t.image = cv.image(nombre + "_tx")
     t.interpolation = "Closest"
     oi = nt.nodes.new("ShaderNodeObjectInfo")
     mul = nt.nodes.new("ShaderNodeVectorMath")
@@ -127,7 +184,11 @@ def malla(nombre, cubos, col, mats, origen=(0, 0, 0), sombra=True):
         r = bmesh.ops.create_cube(bm, size=lado * S)
         bmesh.ops.translate(bm, verts=r["verts"], vec=V(x, y, z))
         for f in {f for v in r["verts"] for f in v.link_faces}:
-            f.material_index = mi
+            if isinstance(mi, tuple):   # (arriba, lados, abajo)
+                f.normal_update()
+                f.material_index = mi[0] if f.normal.z > .5 else (mi[2] if f.normal.z < -.5 else mi[1])
+            else:
+                f.material_index = mi
     uv = bm.loops.layers.uv.new("UVMap")
     for f in bm.faces:
         n = f.normal
@@ -303,27 +364,37 @@ def suelo(col):
                 h += int((-300 - z) / 34) + rnd.randint(0, 1)
             h = max(-1, min(h, 9))
             for k in range(h, h - 3, -1):
-                mi = 0 if k == h else (1 if k > h - 2 else 2)
+                mi = (0, 3, 1) if k == h else (1 if k > h - 2 else 2)
                 cubos.append((x, k * B - B / 2, z, B, mi))
-    return malla("suelo", cubos, col, [mate(HIERBA, 0, .08), mate(TIERRA, 0, .07), mate(TIERRA2, 0, .07)])
+    return malla("suelo", cubos, col, [M("hierba", mate(HIERBA, 0, .08)), M("tierra", mate(TIERRA, 0, .07)),
+                                       M("tierra2", mate(TIERRA2, 0, .07)), M("hierba_lado", mate(HIERBA, 0, .08))])
 
 
 def casa(col):
     x0, z0 = CASA
-    vx.box("casa_muro", 72, 48, 56, x0, 24, z0, mate("#e4d5b5", 0, .05), col)
-    techo = mate("#b23b2e", 0, .07)
-    for k, (w, d) in enumerate(((88, 66), (66, 50), (44, 34), (22, 18))):
-        vx.box(f"casa_techo{k}", w, 10, d, x0, 53 + k * 10, z0, techo, col)
-    vx.box("casa_puerta", 16, 28, 2, x0 + 16, 14, z0 + 28.5, mate("#5a3b24", 0, .05), col)
-    vx.box("casa_ventana", 18, 16, 2, x0 - 14, 28, z0 + 28.5, glow("ventana_calida", "#ffcf6e", 5.0), col)
-    vx.box("casa_chimenea", 10, 22, 10, x0 + 22, 86, z0 - 8, mate("#7b6c5d", 0, .06), col)
+    c = 12
+    cubos = []
+    for i in range(-3, 3):
+        for j in range(4):
+            for k in range(-2, 3):
+                cubos.append(((i + .5) * c, (j + .5) * c, k * c, c, 0))
+    for t in range(4):
+        for i in range(-4 + t, 4 - t):
+            for k in range(-3 + t // 2, 4 - t // 2):
+                cubos.append(((i + .5) * c, 48 + (t + .5) * c, k * c, c, 1))
+    for j in range(2):
+        cubos.append((2.5 * c, 48 + (3.5 + j) * c, -1 * c, c, 2))
+    malla("casa", cubos, col, [M("tablas", mate("#e4d5b5", 0, .05)), M("techo", mate("#b23b2e", 0, .07)),
+                               M("chimenea", mate("#7b6c5d", 0, .06))], (x0, 0, z0))
+    vx.box("casa_puerta", 14, 26, 2, x0 + 16, 13, z0 + 31, M("puerta", mate("#5a3b24", 0, .05)), col)
+    vx.box("casa_ventana", 16, 14, 2, x0 - 14, 28, z0 + 31, glow("ventana_calida", "#ffcf6e", 5.0), col)
     ld = bpy.data.lights.new("luz_ventana", "POINT")
     ld.color = hex2rgb("#ffc56a")
     ld.energy = 120
     ld.shadow_soft_size = .3
     _corte(ld, 14)
     ob = bpy.data.objects.new("luz_ventana", ld)
-    ob.location = V(x0 - 14, 28, z0 + 40)
+    ob.location = V(x0 - 14, 28, z0 + 44)
     col.objects.link(ob)
 
 
@@ -338,7 +409,7 @@ def arbol(col):
                 r = math.sqrt(i * i + (j - 1.4) ** 2 * 1.3 + k * k)
                 if r < 2.6:
                     cubos.append((i * 14, 66 + j * 14, k * 14, 14, 1))
-    ob = malla("arbol", cubos, col, [mate("#6b4a2f", 0, .06), mate("#3f8a3a", 0, .08)], (x, 0, z))
+    ob = malla("arbol", cubos, col, [M("tronco", mate("#6b4a2f", 0, .06)), M("hojas", mate("#3f8a3a", 0, .08))], (x, 0, z))
     return ob
 
 
@@ -362,7 +433,8 @@ def nube_tormenta(col):
                     continue
                 mi = 2 if y < -40 else (1 if y < 20 else 0)
                 cubos.append((x, y, z, c, mi))
-    mats = [mate(NUBE_T[0], .55, .05), mate(NUBE_T[1], .38, .05), mate(NUBE_T[2], .22, .05)]
+    mats = [M("nube0", mate(NUBE_T[0], .55, .05)), M("nube1", mate(NUBE_T[1], .38, .05)),
+            M("nube2", mate(NUBE_T[2], .22, .05))]
     ob = malla("nube", cubos, col, mats, NUBE_C, sombra=False)
     latido_ciclico(ob, .012)
     return ob
@@ -643,7 +715,7 @@ def copo(nombre, col):
                  math.sin(ang) * 2.6 + math.sin(ang + lado * 1.0) * 1.2)
             celdas.add((round(p[0]), round(p[1])))
     cubos = [(i * c, j * c, 0, c, 0 if (i, j) != (0, 0) else 1) for i, j in celdas]
-    return malla(nombre, cubos, col, [mate(HIELO_C, .3, .04), mate(BLANCO_TIZA, .6, .02)], sombra=False)
+    return malla(nombre, cubos, col, [M("hielo", mate(HIELO_C, .3, .04)), mate(BLANCO_TIZA, .6, .02)], sombra=False)
 
 
 def grumo(nombre, col, semilla):
@@ -656,7 +728,7 @@ def grumo(nombre, col, semilla):
                 if i * i + j * j + k * k <= 7.5 + rnd.uniform(-1.5, 1.5):
                     rime = rnd.random() < .18
                     cubos.append((i * c, j * c, k * c, c, 1 if rime else 0))
-    return malla(nombre, cubos, col, [mate(GRAUPEL_C, .08, .06), mate(HIELO_C, .3, .04)], sombra=False)
+    return malla(nombre, cubos, col, [M("graupel", mate(GRAUPEL_C, .08, .06)), M("hielo", mate(HIELO_C, .3, .04))], sombra=False)
 
 
 def bocanada(nombre, col, semilla, c=16, r=3.0, emit=.35):
@@ -668,7 +740,7 @@ def bocanada(nombre, col, semilla, c=16, r=3.0, emit=.35):
             for k in range(-n, n + 1):
                 if (i / r) ** 2 + (j / (r * .7)) ** 2 + (k / r) ** 2 <= 1 + rnd.uniform(-.25, .2):
                     cubos.append((i * c, j * c, k * c, c, 0 if j >= 0 else 1))
-    return malla(nombre, cubos, col, [mate("#f2f5fb", emit, .04), mate("#d3dbea", emit * .8, .04)], sombra=False)
+    return malla(nombre, cubos, col, [M("nube0", mate("#f2f5fb", emit, .04)), M("nube1", mate("#d3dbea", emit * .8, .04))], sombra=False)
 
 
 def interior(col):
@@ -705,7 +777,7 @@ def interior(col):
 
 def flechas(col):
     """Aire que sube: tres flechas de cubos que se dibujan solas (los cubos aparecen de abajo arriba)."""
-    m = mate(MORADO, .35, .05)
+    m = M("flecha", mate(MORADO, .35, .05))
     cs = 9
     for j, (sx, sy) in enumerate(((250, 1500), (540, 1350), (830, 1500))):
         raiz = bpy.data.objects.new(f"flecha{j}", None)
@@ -1036,8 +1108,9 @@ def render(rapido=False):
     sc.frame_start, sc.frame_end = 1, NF
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGB"
+    sc.render.image_settings.compression = 0      # escribir y leer más rápido (son temporales)
     ee = sc.eevee
-    for a, v in (("use_raytracing", True), ("use_shadows", True), ("taa_render_samples", 12 if rapido else 32)):
+    for a, v in (("use_raytracing", True), ("use_shadows", True), ("taa_render_samples", 8 if rapido else 16)):
         try:
             setattr(ee, a, v)
         except Exception:

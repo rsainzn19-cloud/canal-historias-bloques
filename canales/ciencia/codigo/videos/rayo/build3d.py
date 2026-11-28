@@ -30,10 +30,17 @@ from biblioteca import formas as F  # noqa: E402
 from biblioteca import video as V  # noqa: E402
 
 SALIDA = os.path.abspath(os.path.join(RAIZ_COD, "..", "salida", "rayo"))
-DIR3D = os.path.join(SALIDA, "3d")
+# Prueba local con texturas externas (RAYO_TEXTURAS): archivos aparte, nada de eso va a git.
+SUF = "_tex" if os.environ.get("RAYO_TEXTURAS") else ""
+DIR3D = os.path.join(SALIDA, "3d" + SUF)
 BLEND = os.path.join(DIR3D, "rayo3d.blend")
 FRAMES = os.path.join(DIR3D, "frames")
 ESTILO_DIR = os.path.join(DIR3D, "estilo")
+# Partes del vídeo: cada proceso de Blender carga solo el set que se ve (las otras colecciones
+# quedan excluidas y no se evalúan). Frames 1-based, beats x 15.
+SETS = ("Exterior", "Interior", "Aire")
+PARTES = [(1, 240, "Exterior"), (241, 570, "Interior"), (571, 960, "Exterior"), (961, 1200, "Aire"),
+          (1201, 1440, "Exterior")]
 WAV = os.path.join(SALIDA, "rayo_B_sintetizador.wav")
 ESCENA3D = os.path.join(AQUI, "rayo3d_blender.py")
 BLENDER = os.environ.get("BLENDER_EXE") or r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
@@ -94,41 +101,58 @@ def estilo():
     for (b, eti), f in zip(ESTILO, frames):
         imgs.append(V.a_imagen(componer_archivo(os.path.join(ESTILO_DIR, f"{f:04d}.png"), (f - 1) / 15)))
         etis.append(eti)
-    ruta = os.path.join(SALIDA, "estilo_fotogramas_3d.jpg")
+    ruta = os.path.join(SALIDA, f"estilo_fotogramas_3d{SUF}.jpg")
     V.hoja_contacto(imgs, etis, ruta, columnas=7, ancho_mini=220)
     print("Fotogramas de estilo 3D:", ruta, flush=True)
     return ruta
 
 
+def _trozos(tam=120):
+    """Trozos de frames que faltan, cada uno dentro de una sola parte (un solo set)."""
+    out = []
+    for a, b, visible in PARTES:
+        faltan = [f for f in range(a, b + 1) if not os.path.exists(os.path.join(FRAMES, f"{f:04d}.png"))]
+        while faltan:
+            s = faltan[0]
+            e = min(faltan[-1], s + tam - 1)
+            out.append((s, e, visible))
+            faltan = [f for f in faltan if f > e]
+    return out
+
+
 def video(procesos=3):
     os.makedirs(FRAMES, exist_ok=True)
     n = R.frames
-    faltan = [f for f in range(1, n + 1) if not os.path.exists(os.path.join(FRAMES, f"{f:04d}.png"))]
-    if faltan:
-        a, b = faltan[0], faltan[-1]
-        tramo = (b - a + procesos) // procesos
-        trabajos = []
+    cola = _trozos()
+    if cola:
         t = time.time()
-        for k in range(procesos):
-            s, e = a + k * tramo, min(b, a + (k + 1) * tramo - 1)
-            if s > e:
-                continue
-            log = open(os.path.join(DIR3D, f"render_{k}.log"), "w", encoding="utf-8", errors="replace")
-            trabajos.append((subprocess.Popen([BLENDER, "-b", BLEND, "-o", os.path.join(FRAMES, "####"), "-F", "PNG",
-                                               "-s", str(s), "-e", str(e), "-a"], stdout=log,
-                                              stderr=subprocess.STDOUT), log))
-        while any(p.poll() is None for p, _ in trabajos):
-            time.sleep(10)
+        activos = []
+        k = 0
+        while cola or activos:
+            while cola and len(activos) < procesos:
+                s, e, visible = cola.pop(0)
+                fuera = [c for c in SETS if c != visible]
+                expr = ("import bpy; lc = bpy.context.view_layer.layer_collection.children; "
+                        f"[setattr(lc[c], 'exclude', True) for c in {fuera!r}]")
+                log = open(os.path.join(DIR3D, f"render_{k}.log"), "w", encoding="utf-8", errors="replace")
+                k += 1
+                activos.append((subprocess.Popen([BLENDER, "-b", BLEND, "--python-expr", expr,
+                                                  "-o", os.path.join(FRAMES, "####"), "-F", "PNG",
+                                                  "-s", str(s), "-e", str(e), "-a"],
+                                                 stdout=log, stderr=subprocess.STDOUT), log))
+            time.sleep(5)
+            for p, log in [x for x in activos if x[0].poll() is not None]:
+                log.close()
+                activos.remove((p, log))
+                if p.returncode != 0:
+                    raise RuntimeError(f"Un render de Blender falló (código {p.returncode}); mira {DIR3D}\\render_*.log")
             hechos = sum(1 for f in range(1, n + 1) if os.path.exists(os.path.join(FRAMES, f"{f:04d}.png")))
             print(f"Blender: {hechos}/{n} frames, {100 * hechos / n:.0f}% ({time.time() - t:.0f} s)", flush=True)
-        for p, log in trabajos:
-            log.close()
-            if p.returncode != 0:
-                raise RuntimeError(f"Un render de Blender falló (código {p.returncode}); mira {DIR3D}\\render_*.log")
-    mudo = os.path.join(SALIDA, "rayo_3d_mudo.mp4")
+        print(f"Blender terminó en {time.time() - t:.0f} s", flush=True)
+    mudo = os.path.join(SALIDA, f"rayo_3d{SUF}_mudo.mp4")
     V.render_mp4(componer, n, mudo, fps=R.fps,
                  progreso=lambda i, m, s: print(f"  texto + vídeo: {i}/{m} frames ({s:.0f} s)", flush=True))
-    mp4 = os.path.join(SALIDA, "rayo_3d_B_sintetizador.mp4")
+    mp4 = os.path.join(SALIDA, f"rayo_3d{SUF}_B_sintetizador.mp4")
     V.mezclar(mudo, WAV, mp4)
     ruta_hoja = hoja_final()
     print("Vídeo 3D:", mp4, f"({V.duracion(mp4):.2f} s)", "\nHoja final:", ruta_hoja, flush=True)
@@ -142,7 +166,7 @@ def hoja_final():
         i = int(R.seg(b) * R.fps)
         imgs.append(V.a_imagen(componer(i)))
         etis.append(f"bar {c + 1} ({R.seg(b):.1f}s)")
-    ruta = os.path.join(SALIDA, "rayo_3d_hoja_final.jpg")
+    ruta = os.path.join(SALIDA, f"rayo_3d{SUF}_hoja_final.jpg")
     V.hoja_contacto(imgs, etis, ruta, columnas=6, ancho_mini=220)
     return ruta
 
