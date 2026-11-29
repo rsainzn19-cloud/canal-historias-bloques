@@ -30,6 +30,12 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 - Update: the collaborator chose **A** ("excited, with emphasis") and asked for 3 levels of happiness.
   - New `gancho_voxcpm.py info_2 felicidad`: "slightly cheerful", "happy and cheerful", "very joyful and delighted". For each level it keeps the livelier of 2 takes.
   - Sent as `gancho_info_2_felicidad.mp3`. All fit, at ~3.9–4.2 semitones sd.
+- Update: the collaborator chose **level 3** ("excited, with emphasis, very joyful and delighted") for the hook.
+  - That exact take is fixed in `voz_voxcpm.py` (`FIJAS`): it is reused, not regenerated.
+  - The rest of the narration uses voice `info_2` with direction set `info2`.
+  - The collaborator ran low on tokens, so the full narration is a **one-time Windows scheduled task** at 21:50 today ("InfoChannels - microwave narration 2150", running `herramientas/voxcpm/tarea_narracion_2150.ps1`). It voices the 19 other lines, then `narrado.py voxcpm:info_2_info2`.
+  - Output: `salida/microondas_tex_narrado_voxcpm_info_2_info2.mp4`. Log: `salida/voz_voxcpm/tarea_2150.log`.
+  - Not verified yet: whether it ran. Check that log; the task can be deleted afterwards.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: VoxCPM2 "suave" (denoise, less eccentric)
 - Did: the collaborator asked for denoise on and "a smidge less eccentric".

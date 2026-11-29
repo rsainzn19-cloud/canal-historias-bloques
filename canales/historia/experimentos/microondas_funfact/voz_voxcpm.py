@@ -138,7 +138,11 @@ ESTILO_INFO2 = [
     "calm and slow, a small smile",
     "matter-of-fact, lightly wry",
 ]
+ESTILO_INFO2[0] = "excited, with emphasis, very joyful and delighted"   # gancho elegido (colaborador, 2026-11-28)
 ESTILOS = {"v1": ESTILO_V1, "suave": ESTILO_SUAVE, "info": ESTILO_INFO, "info2": ESTILO_INFO2}
+# Tomas FIJAS elegidas de oído: no se regeneran (VoxCPM2 cambia entre tomas), se copian tal cual.
+# (variante, frase) -> archivo dentro de salida/voz_voxcpm/
+FIJAS = {("info2", 0): os.path.join("gancho_info_2_felicidad", "nivel_3.wav")}
 ESTILO = ESTILOS[VARIANTE]
 assert all(len(e) == len(LINEAS) for e in ESTILOS.values())
 
@@ -225,6 +229,16 @@ def narrar(m, ref="ref_1", frases=None):
     filas = []
     for i, (b, texto, lim) in enumerate(LINEAS):
         if frases is not None and i not in frases:
+            continue
+        fija = FIJAS.get((VARIANTE, i))
+        if fija and os.path.exists(os.path.join(SALIDA, fija)):
+            import shutil
+            shutil.copy(os.path.join(SALIDA, fija), os.path.join(dest, f"{i:02d}.wav"))
+            a_f, sr_f = sf.read(os.path.join(dest, f"{i:02d}.wav"))
+            fila = dict(i=i, texto=texto, estilo=ESTILO[i], fija=fija, dura=round(len(a_f) / sr_f, 2), tempo=1.0,
+                        hueco_final=round((lim - b) * SEG_BEAT - len(a_f) / sr_f, 2))
+            filas.append(fila)
+            print(fila, flush=True)
             continue
         hueco = (lim - b) * SEG_BEAT - .08
         mejor = None
