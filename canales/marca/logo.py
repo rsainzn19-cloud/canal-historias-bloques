@@ -10,6 +10,7 @@
 Uso (desde la raíz del repo):
     .venv\\Scripts\\python.exe -I canales\\marca\\logo.py            # SVG + PNG 1024 de cada canal
     .venv\\Scripts\\python.exe -I canales\\marca\\logo.py --tam 800
+    .venv\\Scripts\\python.exe -I canales\\marca\\logo.py --idiomas es en pt de
 
 Salida:
 - canales/marca/logos/voxelhow_<canal>.svg/.png y revision_logos.png (hoja con el recorte circular
@@ -18,13 +19,23 @@ Salida:
   El logo va en un círculo y, fuera del círculo, un cuadrado de un tono algo más oscuro del mismo
   color: si al subirla el recorte queda un poco grande o movido, asoma ese tono y no un borde
   blanco. revision_perfiles.png en logos/ simula un recorte bien hecho y dos mal hechos.
+- **Versión por idioma** (opción B, elegida 2026-11-29): el código del idioma (ES, PT, DE…)
+  impreso en grueso en la cara izquierda del cubo, en isométrico, con la fuente Anton, en un tono
+  mucho más oscuro (o más claro) del mismo color. El inglés es la versión por defecto: sin código.
+  --idiomas es en pt de dibuja esas versiones en la hoja logos/revision_idiomas.png (no escribe
+  nada en las carpetas de los canales).
 Los PNG no entran en git; los SVG sí.
 """
 import argparse
 import math
 import os
 
+import sys
+
 import cairo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I no añade la carpeta
+from glifos import FuenteTTF, caja_texto, traza_texto  # noqa: E402
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(AQUI, "logos")
@@ -64,6 +75,17 @@ R_PERFIL = 440.0
 BORDE_OSCURO = 0.15   # el color del canal mezclado con este tanto de negro
 TAM_PERFIL = 1200     # px; el círculo queda en ~1056 px, por encima de los 800 que pide YouTube
 
+# Código de idioma en la cara izquierda del cubo.
+FUENTE_ANTON = os.path.join(CANALES_DIR, "ciencia", "codigo", "fuentes", "Anton-Regular.ttf")
+COD_ANCHO = 0.74      # ancho máximo del código, en fracción de la arista del cubo
+COD_ALTO = 0.56       # alto máximo
+COD_GROSOR = 0.008    # trazo fino alrededor de cada letra: engorda sin cerrar los huecos
+COD_ESPACIO = 0.08    # separación extra entre letras, en fracción del cuadratín
+IDIOMA_BASE = "en"    # el inglés es la foto por defecto: sin código
+COD_OSCURO = 0.68     # tono oscuro del código: el color del canal mezclado con este tanto de negro
+COD_CLARO = 0.82      # tono claro: mezclado con este tanto de blanco
+_fuente = None
+
 
 def rgb(h):
     h = h.lstrip("#")
@@ -72,6 +94,61 @@ def rgb(h):
 
 def mezcla(a, b, t):
     return tuple(x + (y - x) * t for x, y in zip(a, b))
+
+
+def fuente_codigo():
+    """Anton (OFL), la fuente de los rótulos, leída del .ttf (ver glifos.py). Si falta, None."""
+    global _fuente
+    if _fuente is None:
+        _fuente = FuenteTTF(FUENTE_ANTON) if os.path.exists(FUENTE_ANTON) else False
+        if not _fuente:
+            print("Aviso: falta Anton (canales/ciencia/codigo/fuentes/README.md); uso Impact.")
+    return _fuente or None
+
+
+def luminancia(c):
+    lin = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def contraste(a, b):
+    la, lb = sorted((luminancia(a), luminancia(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def color_codigo(c):
+    """Un tono mucho más oscuro o más claro del mismo color: el que más contraste dé sobre la cara."""
+    oscuro, claro = mezcla(c, (0, 0, 0), COD_OSCURO), mezcla(c, (1, 1, 1), COD_CLARO)
+    return max((oscuro, claro), key=lambda t: contraste(t, c))
+
+
+def codigo_en_cara(cr, idioma, c, cx, cy, s):
+    """Escribe el código en la cara izquierda del cubo, en su plano isométrico."""
+    texto = idioma.upper()
+    k = s * math.cos(math.radians(30))
+    cr.save()
+    cr.translate(cx - k / 2, cy + s / 4)  # centro de la cara izquierda
+    # eje x a lo largo de la arista superior de la cara (30° hacia abajo), eje y vertical
+    cr.transform(cairo.Matrix(math.cos(math.radians(30)), 0.5, 0, 1, 0, 0))
+    fuente = fuente_codigo()
+    if fuente:
+        x0, y0, x1, y1 = caja_texto(fuente, texto, COD_ESPACIO)
+        esc = min(COD_ANCHO * s / (x1 - x0), COD_ALTO * s / (y1 - y0))
+        traza_texto(cr, fuente, texto, -(x0 + x1) / 2 * esc, (y0 + y1) / 2 * esc, esc, COD_ESPACIO)
+    else:
+        cr.select_font_face("Impact", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+        cr.set_font_size(100)
+        ext = cr.text_extents(texto)
+        cr.set_font_size(100 * min(COD_ANCHO * s / ext.width, COD_ALTO * s / ext.height))
+        ext = cr.text_extents(texto)
+        cr.move_to(-ext.width / 2 - ext.x_bearing, -ext.height / 2 - ext.y_bearing)
+        cr.text_path(texto)
+    cr.set_source_rgb(*color_codigo(c))
+    cr.fill_preserve()
+    cr.set_line_width(COD_GROSOR * s)
+    cr.set_line_join(cairo.LINE_JOIN_ROUND)
+    cr.stroke()
+    cr.restore()
 
 
 def rect_redondeado(cr, x0, y0, x1, y1, r):
@@ -90,7 +167,7 @@ def poligono(cr, puntos):
     cr.close_path()
 
 
-def dibuja(cr, canal):
+def dibuja(cr, canal, idioma=None):
     fondo = CANALES[canal]
     cr.set_source_rgb(*rgb(fondo))
     cr.paint()
@@ -147,9 +224,11 @@ def dibuja(cr, canal):
         poligono(cr, puntos)
         cr.set_source_rgb(*color)
         cr.fill()
+    if idioma and idioma != IDIOMA_BASE:
+        codigo_en_cara(cr, idioma, c, cx, cy, s)
 
 
-def dibuja_perfil(cr, canal):
+def dibuja_perfil(cr, canal, idioma=None):
     """Cuadrado de un tono más oscuro y, dentro, el logo entero recortado en un círculo."""
     cr.set_source_rgb(*mezcla(rgb(CANALES[canal]), (0, 0, 0), BORDE_OSCURO))
     cr.paint()
@@ -159,23 +238,75 @@ def dibuja_perfil(cr, canal):
     cr.translate(500, 500)
     cr.scale(2 * R_PERFIL / 1000, 2 * R_PERFIL / 1000)
     cr.translate(-500, -500)
-    dibuja(cr, canal)
+    dibuja(cr, canal, idioma)
     cr.restore()
 
 
-def genera_perfil(canal, tam):
-    base = os.path.join(CANALES_DIR, canal, "foto_perfil")
-    svg = cairo.SVGSurface(base + ".svg", tam, tam)
-    cr = cairo.Context(svg)
-    cr.scale(tam / 1000, tam / 1000)
-    dibuja_perfil(cr, canal)
-    svg.finish()
+def imagen_perfil(canal, tam, idioma=None):
     png = cairo.ImageSurface(cairo.FORMAT_ARGB32, tam, tam)
     cr = cairo.Context(png)
     cr.scale(tam / 1000, tam / 1000)
-    dibuja_perfil(cr, canal)
+    dibuja_perfil(cr, canal, idioma)
+    return png
+
+
+def genera_perfil(canal, tam, idioma=None):
+    nombre = f"foto_perfil_{idioma}" if idioma else "foto_perfil"
+    base = os.path.join(CANALES_DIR, canal, nombre)
+    svg = cairo.SVGSurface(base + ".svg", tam, tam)
+    cr = cairo.Context(svg)
+    cr.scale(tam / 1000, tam / 1000)
+    dibuja_perfil(cr, canal, idioma)
+    svg.finish()
+    png = imagen_perfil(canal, tam, idioma)
     png.write_to_png(base + ".png")
     return png
+
+
+def circulo_perfil(cr, imagen, tam, x, y, d):
+    """La foto de perfil recortada justo por el círculo del logo, como la muestra la plataforma."""
+    cr.save()
+    cr.arc(x + d / 2, y + d / 2, d / 2, 0, 2 * math.pi)
+    cr.clip()
+    f = d / (2 * R_PERFIL / 1000 * tam)
+    cr.translate(x + d / 2, y + d / 2)
+    cr.scale(f, f)
+    cr.translate(-tam / 2, -tam / 2)
+    patron = cairo.SurfacePattern(imagen)
+    patron.set_filter(cairo.FILTER_GOOD)
+    cr.set_source(patron)
+    cr.paint()
+    cr.restore()
+
+
+def hoja_idiomas(imagenes, idiomas, tam):
+    """Una fila por canal, una columna por idioma: el círculo grande y, al lado, a 88 px."""
+    lado, margen, izq = 220, 24, 130
+    celda = lado + 10 + 88 + margen
+    ancho = izq + len(idiomas) * celda + margen
+    alto = 44 + len(CANALES) * (lado + margen) + margen
+    hoja = cairo.ImageSurface(cairo.FORMAT_ARGB32, ancho, alto)
+    cr = cairo.Context(hoja)
+    cr.set_source_rgb(0.93, 0.93, 0.93)
+    cr.paint()
+    cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    cr.set_font_size(20)
+    cr.set_source_rgb(*rgb(TINTA))
+    for j, idioma in enumerate(idiomas):
+        cr.move_to(izq + j * celda + lado / 2 - 12, 32)
+        cr.show_text(idioma.upper())
+    for i, canal in enumerate(CANALES):
+        y = 44 + margen + i * (lado + margen)
+        cr.set_source_rgb(*rgb(TINTA))
+        cr.move_to(margen, y + lado / 2)
+        cr.show_text(NOMBRES[canal])
+        for j, idioma in enumerate(idiomas):
+            x = izq + j * celda
+            circulo_perfil(cr, imagenes[(canal, idioma)], tam, x, y, lado)
+            circulo_perfil(cr, imagenes[(canal, idioma)], tam, x + lado + 10, y + (lado - 88) / 2, 88)
+    ruta = os.path.join(SALIDA, "revision_idiomas.png")
+    hoja.write_to_png(ruta)
+    return ruta
 
 
 def hoja_perfiles(perfiles, tam):
@@ -290,12 +421,17 @@ def hoja_revision(imagenes, tam):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tam", type=int, default=1024, help="lado en píxeles (YouTube pide 800 o más)")
+    ap.add_argument("--idiomas", nargs="*", default=[],
+                    help="códigos ISO 639-1 (es en pt de…) para la hoja logos/revision_idiomas.png")
     args = ap.parse_args()
     os.makedirs(SALIDA, exist_ok=True)
     imagenes = {c: genera(c, args.tam) for c in CANALES}
     print(hoja_revision(imagenes, args.tam))
     perfiles = {c: genera_perfil(c, TAM_PERFIL) for c in CANALES}
     print(hoja_perfiles(perfiles, TAM_PERFIL))
+    if args.idiomas:
+        por_idioma = {(c, i): imagen_perfil(c, TAM_PERFIL, i) for c in CANALES for i in args.idiomas}
+        print(hoja_idiomas(por_idioma, args.idiomas, TAM_PERFIL))
 
 
 if __name__ == "__main__":
