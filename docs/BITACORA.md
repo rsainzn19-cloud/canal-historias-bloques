@@ -92,7 +92,12 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
   - Seed picking now rejects cut-off takes (≥ 85 % of the median length, tail ≥ 40 ms), and each seed's takes are saved in their own folder.
   - At the collaborator's request, the lines were **cropped** instead of re-recorded. New `recorte_semilla.py` takes the fragment from a line where a pause separates it as a template (0.42 s), finds its end in each line with subsequence DTW on MFCCs, and cuts at the nearest energy dip.
   - 20 of 21 cropped automatically (0.29–0.56 s); line 8 by hand at 0.40 s.
-  - Video: `salida/microondas_tex_narrado_voxcpm_info_2_info2_sin_denoise_incredible_recortado.mp4`. The main chat updates AGENTS.md and `canales/README.md`.
+  - Video: `salida/microondas_tex_narrado_voxcpm_info_2_info2_sin_denoise_incredible_recortado.mp4`.
+- Update: the collaborator heard "Two dollars." and "Would you have taken that deal?" cut off at the end. Same cause as the seed: the model sometimes stops before the last sound ends; such takes have no tail (10–30 ms) and the echo picker chose them.
+  - `voz_voxcpm.py` now rejects takes with a tail under 40 ms or shorter than 85 % of the median, then picks the driest.
+  - Redone with 6 takes each: lines 7, 12, 18, 20 (tails now 70–130 ms).
+  - Re-cropped: `recorte_semilla.py` now takes forced cuts (`08.wav=0.40`) and no longer fails on stretches of pure silence.
+  - The video was remixed and not sent, at the collaborator's request. The main chat updates AGENTS.md and `canales/README.md`.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: calm "info" narrator samples
 - Did: the collaborator found the VoxCPM2 voice too aggressive and wanted it more informational.

@@ -321,12 +321,20 @@ def narrar(m, ref="ref_1", frases=None):
             crudo = np.asarray(wav, dtype=np.float32)
             a = recorta(crudo, sr)
             tomas.append(dict(a=a, dura=len(a) / sr, cola=cola_ms(crudo, sr), cabe=len(a) / sr <= hueco))
-        # la más seca (cola más corta) entre las que caben; si ninguna cabe, la más corta entre las secas
-        caben = [t for t in tomas if t["cabe"]]
+        # Fuera las tomas CORTADAS: el modelo a veces para antes de que acabe el último sonido; no tienen cola
+        # y parecían "las más secas" ("Two dollars." y la pregunta final salían cortadas, 2026-11-29).
+        med = float(np.median([t["dura"] for t in tomas]))
+        completas = [t for t in tomas if t["cola"] >= 40 and t["dura"] >= .85 * med]
+        if completas:
+            tomas_ok = completas
+        else:
+            tomas_ok = sorted(tomas, key=lambda t: -t["cola"])[:1]      # la de cola más larga: la menos cortada
+        # la más seca (cola más corta) entre las completas que caben; si ninguna cabe, la más corta entre las secas
+        caben = [t for t in tomas_ok if t["cabe"]]
         if caben:
             mejor_t = min(caben, key=lambda t: t["cola"])
         else:
-            secas = [t for t in tomas if t["cola"] <= COLA_MAX_MS] or tomas
+            secas = [t for t in tomas_ok if t["cola"] <= COLA_MAX_MS] or tomas_ok
             mejor_t = min(secas, key=lambda t: t["dura"])
         mejor = iguala(mejor_t["a"], sr)
         dura = len(mejor) / sr

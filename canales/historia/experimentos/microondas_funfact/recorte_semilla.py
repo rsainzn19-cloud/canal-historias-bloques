@@ -49,12 +49,16 @@ def primer_tramo(a, sr):
 def mfcc(a, sr):
     import librosa
     a16 = librosa.resample(a, orig_sr=sr, target_sr=16000)
-    return librosa.feature.mfcc(y=a16, sr=16000, n_mfcc=20, hop_length=160, n_fft=400)[1:]   # sin el nivel (c0)
+    a16 = a16 + 1e-5 * np.random.default_rng(0).standard_normal(len(a16)).astype(np.float32)   # sin ceros: el coseno no da NaN
+    m = librosa.feature.mfcc(y=a16, sr=16000, n_mfcc=20, hop_length=160, n_fft=400)[1:]   # sin el nivel (c0)
+    return m + 1e-4 * np.random.default_rng(1).standard_normal(m.shape)   # tramos de silencio puro: sin columnas nulas
 
 
 def main():
     import librosa
     carpeta = sys.argv[1] if len(sys.argv) > 1 else "info_2_info2_sin_denoise_incredible"
+    # cortes forzados a mano, p. ej. "08.wav=0.40" (comprobados mirando la energía)
+    forzados = {k: float(v) for k, v in (x.split("=") for x in sys.argv[2:])}
     orig = os.path.join(SALIDA, carpeta)
     dest = orig + "_recortado"
     os.makedirs(dest, exist_ok=True)
@@ -90,6 +94,8 @@ def main():
     for r in filas:
         a, sr = audios[r["linea"]]
         ok = r["coste"] <= limite and .2 <= r["corte_s"] <= .75
+        if r["linea"] in forzados:
+            r["corte_s"], ok, r["nota"] = forzados[r["linea"]], True, "corte forzado a mano"
         r["recortado"] = bool(ok)
         if ok:
             i = int(r["corte_s"] * sr)
