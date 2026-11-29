@@ -21,6 +21,8 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
     - The old bible is backed up as `BIBLIA_v1_respaldo.md` (not in use), and its overridden rules are listed in v2 §15.
     - Decision recorded in DECISIONES. ESTADO's History row and voice item are updated.
 - Not changed (not allowed from this chat): `AGENTS.md` hard rules 2–4 and `canales/README.md` still describe v1. Flagged to the main chat.
+- Result: `salida/microondas_tex_narrado_voxcpm_info_2_info2.mp4` (56.00 s), remade at 23:37 with the v2 script. The new hook take measures 3.9 semitones sd (not monotone).
+  - One line ("Yep. Egg, meet face.") runs 0.07 s past its limit, which still leaves a gap before the next line.
 - Not verified: the new narration by ear. Spanish v2 is untested.
 - Next: the collaborator listens to the v2 narrated video. The main chat updates AGENTS.md and `canales/README.md`.
 
