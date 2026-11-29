@@ -34,9 +34,12 @@ from lineas_narracion import LINEAS  # noqa: E402
 MODELO = os.path.join(REPO, "herramientas", "voxcpm", "modelos", "VoxCPM2")
 # Quitarruido de VoxCPM (ZipEnhancer, 16 kHz, ~19 MB de ModelScope): limpia SOLO el audio de referencia antes de clonar.
 DENOISER = os.path.join(REPO, "herramientas", "voxcpm", "modelos", "zipenhancer")
-# Versión "suave" (colaborador, 2026-11-28): "un pelín menos excéntrica" + denoise.
-# Se guarda aparte (salida/voz_voxcpm/<ref>_suave/) para poder comparar con la primera.
-VARIANTE = "suave"
+# Variantes de dirección (colaborador, 2026-11-28), cada una en su carpeta salida/voz_voxcpm/<ref>_<variante>/:
+#   v1     la primera, muy marcada ("energetic, playful...")
+#   suave  "un pelín menos excéntrica" + denoise
+#   info   "demasiado agresiva": narrador informativo, tranquilo y claro (diseño de voz propio: info_1..3)
+# Se elige con la variable VOX_VARIANTE (por defecto info).
+VARIANTE = os.environ.get("VOX_VARIANTE", "info")
 CFG = 1.8                # antes 2.0: sigue el estilo con algo menos de fuerza
 TEMPO_MAX = 1.2          # aceleración máxima (atempo, sin cambiar el tono) si una frase no cabe (antes 1.15)
 DENOISE = True
@@ -46,8 +49,13 @@ SEG_BEAT = 0.5
 SR_FINAL = 48000
 FFMPEG = os.environ.get("FFMPEG_EXE", "ffmpeg")
 
-DESCRIPCION = ("An adult American man in his thirties, a warm, energetic and expressive documentary storyteller, "
-               "clear voice, playful and curious, like a popular science YouTube narrator")
+DISENOS = {
+    "ref": ("An adult American man in his thirties, a warm, energetic and expressive documentary storyteller, "
+            "clear voice, playful and curious, like a popular science YouTube narrator"),
+    "info": ("A calm, clear adult American man in his forties, a friendly but measured documentary narrator, "
+             "informative and neutral tone, steady medium pace, relaxed and natural"),
+}
+DESCRIPCION = DISENOS["ref"]
 FRASE_REF = "Every great invention starts with a small accident, and this one started in a coat pocket."
 
 # Dirección de cada frase (mismo orden que LINEAS).
@@ -61,7 +69,7 @@ ESTILO_V1 = [
     "wry and ironic",
 ]
 # Versión "suave": la misma intención, un pelín menos excéntrica.
-ESTILO = [
+ESTILO_SUAVE = [
     "upbeat and intrigued",
     "warm storyteller, brisk",
     "warm and upbeat",
@@ -83,7 +91,32 @@ ESTILO = [
     "deadpan, slow",
     "dry and wry",
 ]
-assert len(ESTILO) == len(LINEAS)
+# Versión "info": informativa y tranquila; solo toques pequeños en la pregunta y el remate.
+ESTILO_INFO = [
+    "calm and clear, a hint of intrigue",
+    "calm, informative",
+    "calm, informative",
+    "calm, informative",
+    "calm, slightly lower",
+    "calm, a light smile at the end",
+    "calm, informative",
+    "calm, informative",
+    "calm, slightly lower",
+    "calm, lightly amused",
+    "calm, explaining clearly",
+    "calm, explaining clearly",
+    "calm, explaining clearly",
+    "calm, informative",
+    "calm, informative",
+    "calm, stressing the number",
+    "calm, informative",
+    "calm, a simple question",
+    "calm and slow",
+    "calm, matter-of-fact",
+]
+ESTILOS = {"v1": ESTILO_V1, "suave": ESTILO_SUAVE, "info": ESTILO_INFO}
+ESTILO = ESTILOS[VARIANTE]
+assert all(len(e) == len(LINEAS) for e in ESTILOS.values())
 
 
 def modelo():
@@ -132,17 +165,17 @@ def semilla(n):
     np.random.seed(n)
 
 
-def disenar(m):
+def disenar(m, nombre="ref"):
     os.makedirs(SALIDA, exist_ok=True)
     sr = m.tts_model.sample_rate
     for k in (1, 2, 3):
         semilla(100 + k)
-        wav = m.generate(text=f"({DESCRIPCION}){FRASE_REF}", cfg_value=2.0, inference_timesteps=10)
+        wav = m.generate(text=f"({DISENOS[nombre]}){FRASE_REF}", cfg_value=2.0, inference_timesteps=10)
         a = recorta(np.asarray(wav, dtype=np.float32), sr)
-        sf.write(os.path.join(SALIDA, f"ref_{k}.wav"), a, sr)
-        print(f"ref_{k}.wav: {len(a) / sr:.2f} s", flush=True)
-    with open(os.path.join(SALIDA, "ref.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(descripcion=DESCRIPCION, frase=FRASE_REF, sample_rate=sr), f, ensure_ascii=False, indent=1)
+        sf.write(os.path.join(SALIDA, f"{nombre}_{k}.wav"), a, sr)
+        print(f"{nombre}_{k}.wav: {len(a) / sr:.2f} s", flush=True)
+    with open(os.path.join(SALIDA, f"{nombre}.json"), "w", encoding="utf-8") as f:
+        json.dump(dict(descripcion=DISENOS[nombre], frase=FRASE_REF, sample_rate=sr), f, ensure_ascii=False, indent=1)
 
 
 def _a48(a, sr, ruta, tempo=1.0):
@@ -162,7 +195,7 @@ def narrar(m, ref="ref_1", frases=None):
         raise SystemExit(f"Falta {ref_wav}: corre antes 'disenar'.")
     if DENOISE:
         ref_wav = referencia_limpia(ref_wav)
-    dest = os.path.join(SALIDA, f"{ref}_{VARIANTE}" if VARIANTE else ref)
+    dest = os.path.join(SALIDA, ref if (not VARIANTE or ref.startswith(VARIANTE)) else f"{ref}_{VARIANTE}")
     os.makedirs(dest, exist_ok=True)
     sr = m.tts_model.sample_rate
     filas = []
@@ -203,7 +236,7 @@ def main():
     paso = sys.argv[1] if len(sys.argv) > 1 else "narrar"
     m = modelo()
     if paso == "disenar":
-        disenar(m)
+        disenar(m, sys.argv[2] if len(sys.argv) > 2 else "ref")
     else:
         ref = sys.argv[2] if len(sys.argv) > 2 else "ref_1"
         frases = [int(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 else None

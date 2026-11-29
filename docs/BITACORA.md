@@ -12,6 +12,15 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: calm "info" narrator samples
+- Did: the collaborator found the VoxCPM2 voice too aggressive and wanted it more informational.
+  - Designed a calm narrator (`DISENOS["info"]`: calm, clear, measured documentary tone) as 3 takes.
+  - Added `ESTILO_INFO`: almost all "calm, informative".
+  - At the collaborator's request, voiced only 3 sample lines per voice (the hook, "His bonus for the microwave?", "Two dollars.") instead of all 20, and sent them as audio only.
+- Result: `salida/voz_voxcpm/voz_tranquila_1..3.mp3`, local. All 9 samples fit their slots with no speed-up.
+- Not verified: by ear. No video was made for the calm voice.
+- Next: the collaborator picks a calm voice (1, 2 or 3). Then voice all 20 lines with it and remix onto the existing video (~3 min + 16 s).
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: VoxCPM2 "suave" (denoise, less eccentric)
 - Did: the collaborator asked for denoise on and "a smidge less eccentric".
   - Downloaded ZipEnhancer (~19 MB, ModelScope) with their OK. VoxCPM's built-in `denoise` hung for 11 min on this PC (`torchcodec` can't find FFmpeg DLLs), so the reference is now cleaned once with the same network (`referencia_limpia()`).

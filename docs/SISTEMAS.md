@@ -219,3 +219,8 @@ Entries before 2026-11-27 were rebuilt from `docs/BITACORA.md` and `docs/DECISIO
   - `ESTILO_V1` keeps the first, more marked directions.
 - `narrado.py` reuses `*_narrado_mudo.mp4` when it is newer than the frames and the text files, so swapping only the voice is a ~16 s remix and mux.
 - Not verified: by ear.
+
+## [2026-11-28] cambio | collaborator SeveralStuds (Claude) | VoxCPM2 narrator: calm "info" design and direction set (`voz_voxcpm.py`)
+- `DISENOS` holds several narrator descriptions (`ref` energetic, `info` calm and informative): `disenar <name>` writes `<name>_1..3.wav`.
+- `ESTILOS` = `v1` / `suave` / `info`, chosen with env `VOX_VARIANTE` (default `info`). `narrar info_<k> [lines]` writes to `salida/voz_voxcpm/info_<k>/`.
+- Not verified: by ear.
