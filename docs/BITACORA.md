@@ -12,6 +12,12 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude (main chat) · main · Brand name "Voxel How" and logo generator
+- Did: recorded the name the collaborator chose, **Voxel How**, and built `canales/marca/logo.py`. It draws one shared logo, a flat magnifying glass with a plain isometric cube, on a primary colour per channel: History yellow, What if red, Health green, Fun Fact blue.
+- Result: 8 SVGs in `canales/marca/logos/` (4 channels × cube `color` / `blanco`). PNGs and the review sheet `revision_logos.png` are local (regenerate with the script). Recorded in DECISIONES, ESTADO, SISTEMAS, `canales/README.md` and the History and Fun Fact bibles §14.
+- Checked: everything fits the circular profile crop, and the logo reads at 40 px. A quick web search found no existing YouTube channel called "Voxel How"; the handles weren't checked on each platform.
+- Next: the collaborator picks the cube variant; the owner confirms the name and colours.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude (main chat) · main · AGENTS.md rules updated to History style v2
 - Did: rewrote the project paragraph and the hard creative rules in `AGENTS.md` to match `canales/historia/BIBLIA.md` v2. Rule 2 allows game block textures as surfaces only, with the pack never committed. Rule 3 is now textured blocks at one scale, with look A as the fallback. Rule 4 is now beat-synced shots with zoom-throughs. Rule 1 allows mechanism cutaways. Rule 6 is the comment-question loop. New rule 7: label the AI narrator.
 - Also: a repo map row and a "How to run" pointer for the v2 kit; `README.md` and `canales/README.md` say v2. The "AGENTS.md still v1" notes were removed from ESTADO, DECISIONES and the History bible §14.

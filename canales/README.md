@@ -6,6 +6,23 @@ One folder per channel. Every bible has the same 15 sections, so any AI agent ca
 - **Each channel has its own visual style** unless stated otherwise. Never carry one channel's look into another without a written decision.
 - **Retention review:** make every video as a hypercritical creator aiming for maximum retention while keeping it entertaining. The details are in `AGENTS.md` and §12 of each bible. Retention never overrides fact or look rules.
 
+## Brand: Voxel How
+_Decided 2026-11-28 by the collaborator (SeveralStuds); the owner can still change it._
+- **Name:** Voxel How.
+- **Logo:** a simple flat-vector magnifying glass with a plain isometric cube in its lens, seen from a corner so 3 faces show. The cube has no textures: each face is one flat colour.
+- **One logo for all 4 channels.** Only the primary background colour changes. Proposed colours:
+  - History: yellow `#F5B700`
+  - What if: red `#E0332B`
+  - Health: green `#22A447`
+  - Fun Fact: blue `#2563EB`
+- **Generator:** `marca/logo.py` writes an SVG and a 1024 px PNG per channel, plus a review sheet with the circular profile crop.
+  - Run it from the repo root: `.venv\Scripts\python.exe -I canales\marca\logo.py`
+  - The colours live in `CANALES` in that file.
+  - The SVGs are in git; the PNGs are not.
+- **Still open:**
+  - the cube colour: the channel's own colour (`color`) or white (`blanco`);
+  - the handle on each platform.
+
 | Channel | Folder | Style | Status |
 |---|---|---|---|
 | History: true stories about specific people | [`historia/`](historia/BIBLIA.md) | Style v2 (2026-11-28): textured voxel blocks, beat-synced loop, VoxCPM2 narrator — see `historia/BIBLIA.md` | in production |

@@ -179,7 +179,7 @@ Bold flat vector in a "sticker / cut-paper" style:
     - Output (local only): `salida/rayo/rayo_3d_B_sintetizador.mp4`.
   - Not decided. If the block look is adopted, section 5 changes, the vector rules move to section 15, and DECISIONES needs a note that this channel shares the block world with history (it is an exception to "each channel has its own style").
 - **The palette is still open.** A provisional palette is in use, marked PROVISIONAL in `codigo/biblioteca/paleta.py`.
-- Final channel name and platforms.
+- Platforms and handles. (The name is decided: **Voxel How**, with one shared logo and blue as this channel's colour, 2026-11-28; see `canales/README.md`, "Brand".)
 - **The language of the on-screen text.** The first test video uses English.
 - 30 or 60 fps (the first test uses 30).
 - **Discovery stories** (e.g. Fleming and antibiotics) overlap with the history channel. Which channel gets them?

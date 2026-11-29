@@ -187,7 +187,7 @@ Drawn over the frames in Python, so changing text needs no Blender render. Refer
 - **Story #2 (Alkemade):** remake it in v2, or finish it in v1?
 - **Publishing with game textures:** the exact disclaimer wording, and a check of that game's current usage guidelines before the first upload.
 - **AI-voice label wording** for each platform.
-- From v1, still open: the channel name and handle, the target audience, and the country for the TikTok account.
+- From v1, still open: the handle on each platform, the target audience, and the country for the TikTok account. (The name is decided: **Voxel How**, 2026-11-28; see `canales/README.md`, "Brand".)
 
 ## 15. History: overridden or rejected
 - **2026-11-28: v1 replaced by v2.** The owner agreed (relayed by the collaborator). Full v1 text: [`BIBLIA_v1_respaldo.md`](BIBLIA_v1_respaldo.md). Overridden:
