@@ -74,6 +74,7 @@ Two Windows problems found and solved (2026-11-28):
 - **Directions** `ESTILO_INFO`: almost all "calm, informative", with small touches only on the question and the payoff.
 - **Variant selection** with `VOX_VARIANTE` (`v1` / `suave` / `info`, default `info`). To design: `voz_voxcpm.py disenar info`. To narrate: `voz_voxcpm.py narrar info_1 [lines]`.
 - **Samples** so far: only 3 lines per voice (`voz_tranquila_1..3.mp3`, voice only), at the collaborator's request. All fit their slots with no speed-up.
+- **Chosen voice:** `info_2`, with "a little more energy": direction set `ESTILO_INFO2` (`VOX_VARIANTE=info2`), samples in `voz_2_mas_energia.mp3`.
 
 **Changing only the voice re-renders nothing.** `narrado.py` reuses the silent video with the cards (`*_narrado_mudo.mp4`) when it's newer than the frames and the text files. It only remixes the audio and muxes it, in about 16 s.
 

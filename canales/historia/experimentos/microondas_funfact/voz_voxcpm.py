@@ -38,6 +38,7 @@ DENOISER = os.path.join(REPO, "herramientas", "voxcpm", "modelos", "zipenhancer"
 #   v1     la primera, muy marcada ("energetic, playful...")
 #   suave  "un pelín menos excéntrica" + denoise
 #   info   "demasiado agresiva": narrador informativo, tranquilo y claro (diseño de voz propio: info_1..3)
+#   info2  la voz info_2 (elegida) con un poco más de energía
 # Se elige con la variable VOX_VARIANTE (por defecto info).
 VARIANTE = os.environ.get("VOX_VARIANTE", "info")
 CFG = 1.8                # antes 2.0: sigue el estilo con algo menos de fuerza
@@ -114,7 +115,30 @@ ESTILO_INFO = [
     "calm and slow",
     "calm, matter-of-fact",
 ]
-ESTILOS = {"v1": ESTILO_V1, "suave": ESTILO_SUAVE, "info": ESTILO_INFO}
+# Versión "info2": la voz tranquila (info_2, la elegida) con un poco más de energía (colaborador, 2026-11-28).
+ESTILO_INFO2 = [
+    "clear and engaging, a hint of intrigue",
+    "warm and engaged",
+    "warm, a little upbeat",
+    "clear and engaged",
+    "engaged, slightly lower, a touch of suspense",
+    "lightly surprised, then a small smile",
+    "engaged, a little curious",
+    "engaged, lightly playful",
+    "slightly lower, a touch of suspense",
+    "lightly amused",
+    "engaged, explaining clearly",
+    "engaged, explaining clearly",
+    "engaged, a touch of tension",
+    "engaged, a little impressed",
+    "a little impressed",
+    "stressing the number, lightly amused",
+    "warm, a little admiring",
+    "engaged, a light teasing question",
+    "calm and slow, a small smile",
+    "matter-of-fact, lightly wry",
+]
+ESTILOS = {"v1": ESTILO_V1, "suave": ESTILO_SUAVE, "info": ESTILO_INFO, "info2": ESTILO_INFO2}
 ESTILO = ESTILOS[VARIANTE]
 assert all(len(e) == len(LINEAS) for e in ESTILOS.values())
 

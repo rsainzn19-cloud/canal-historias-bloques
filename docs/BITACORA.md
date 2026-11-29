@@ -20,6 +20,9 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 - Result: `salida/voz_voxcpm/voz_tranquila_1..3.mp3`, local. All 9 samples fit their slots with no speed-up.
 - Not verified: by ear. No video was made for the calm voice.
 - Next: the collaborator picks a calm voice (1, 2 or 3). Then voice all 20 lines with it and remix onto the existing video (~3 min + 16 s).
+- Update, same session: the collaborator liked **voice 2** best but wanted a little more energy.
+  - New direction set `ESTILO_INFO2` (`VOX_VARIANTE=info2`): "clear and engaged, a little upbeat", with small touches.
+  - Samples: `voz_2_mas_energia.mp3` and `voz_2_antes_despues.mp3`. All lines fit with no speed-up.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: VoxCPM2 "suave" (denoise, less eccentric)
 - Did: the collaborator asked for denoise on and "a smidge less eccentric".
