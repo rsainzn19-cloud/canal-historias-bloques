@@ -282,6 +282,8 @@ def narrar(m, ref="ref_1", frases=None):
         if frases is not None and i not in frases:
             continue
         fija = FIJAS.get((VARIANTE + SUF_DENOISE, i)) if SUF_DENOISE else FIJAS.get((VARIANTE, i))
+        if os.environ.get("VOX_SIN_FIJAS") == "1":     # p. ej. con frase semilla: el gancho también sale de la semilla
+            fija = None
         if fija and os.path.exists(os.path.join(SALIDA, fija)):
             import shutil
             a_f, sr_f = sf.read(os.path.join(SALIDA, fija), dtype="float32")
@@ -292,6 +294,13 @@ def narrar(m, ref="ref_1", frases=None):
             print(fila, flush=True)
             continue
         hueco = (lim - b) * SEG_BEAT - .08
+        if os.environ.get("VOX_POPUP"):          # ventanita de progreso: una actualización por frase
+            import subprocess as _sp
+            hechas = sum(1 for k in range(len(LINEAS)) if (frases is None or k in frases) and k < i)
+            total = len(LINEAS) if frases is None else len(frases)
+            _sp.run(["python", "C:/Users/Owner/.claude/tools/progress/progress.py", "show", os.environ["VOX_POPUP"],
+                     "--percent", str(int(5 + 80 * hechas / max(1, total))), "--step", f"Voicing line {i + 1}: {texto[:40]}",
+                     "--of", f"{hechas + 1}/{total}"], capture_output=True)
         # Varias tomas; se queda la más SECA (sin eco/sala) entre las que caben; si ninguna cabe, la más
         # seca de todas (se acelera). Antes se elegía la más corta, sin mirar el eco (2026-11-28).
         tomas = []

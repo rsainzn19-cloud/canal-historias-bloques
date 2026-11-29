@@ -82,7 +82,12 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
   - (3) "No way! Really? That's amazing!": 80 / 120 / 270 / 100;
   - (4) **"Guess what? This is one of my favorite stories ever."**: 60 / 150 / 190 / 20, no speed-ups. Best with (1);
   - (5) "Seriously, this is so cool. Let me show you.": 210 / 160 / 200 / 90.
-  - Files `0_semilla_awesome.mp3` and `1_…`–`5_….mp3`. Each takes about 1 minute with `cinco_semillas`-style runs (`VOX_SEMILLA_TXT`). The main chat updates AGENTS.md and `canales/README.md`.
+  - Files `0_semilla_awesome.mp3` and `1_…`–`5_….mp3`. Each takes about 1 minute with `cinco_semillas`-style runs (`VOX_SEMILLA_TXT`).
+- Update: the collaborator picked **"incredible"**. Full narration continued from it, the hook included (`VOX_SIN_FIJAS=1`).
+  - Output: `salida/microondas_tex_narrado_voxcpm_info_2_info2_sin_denoise_incredible.mp4` (56 s).
+  - 20 of 21 lines are dry (10–170 ms). "Seven hundred fifty pounds!" rings 340 ms.
+  - The seed's slower pace means 12 lines were sped up 1.03–1.2×, and "Naturally… he grabbed popcorn." runs 0.04 s over.
+  - `voz_voxcpm.py` now updates the progress pop-up after every line when `VOX_POPUP=<title>` is set. The main chat updates AGENTS.md and `canales/README.md`.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: calm "info" narrator samples
 - Did: the collaborator found the VoxCPM2 voice too aggressive and wanted it more informational.
