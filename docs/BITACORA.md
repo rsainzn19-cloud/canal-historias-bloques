@@ -35,7 +35,16 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
   - New switch `VOX_DENOISE=0` in `voz_voxcpm.py` / `gancho_voxcpm.py`: clone from the original 48 kHz reference with no `afftdn`. Output goes to `*_sin_denoise` folders.
   - Sent `sin_denoise_3_frases.mp3` and `comparacion_denoise.mp3` (hook, reward question, "Two dollars."). The video is unchanged until the collaborator decides.
 - Update: the collaborator chose **no denoise**. It is now the default (`VOX_DENOISE` defaults to 0; bible §10.2 and §12 updated; denoise listed in §15 as rejected).
-  - Full narration redone: `salida/microondas_tex_narrado_voxcpm_info_2_info2_sin_denoise.mp4` (56.00 s), plus a phone copy. All 21 lines fit; only 1 line needed a speed-up (1.1×). The main chat updates AGENTS.md and `canales/README.md`.
+  - Full narration redone: `salida/microondas_tex_narrado_voxcpm_info_2_info2_sin_denoise.mp4` (56.00 s), plus a phone copy. All 21 lines fit; only 1 line needed a speed-up (1.1×).
+- Update: the collaborator heard echo on some lines (e.g. "Yes, himself"), uneven volume, and a yelled last line.
+  - Cause: VoxCPM2 generates a different "room" per take, the script kept the shortest take, and lines weren't level-matched.
+  - Fix in `voz_voxcpm.py`:
+    - 4 takes per line; keep the one with the shortest echo tail (`cola_ms`: decay after the last word, dry ≤ ~150 ms) that fits;
+    - every line level-matched (`NIVEL_DBFS`);
+    - guidance back to 2.0 (`VOX_CFG`);
+    - the last line now "warm, relaxed, friendly question".
+  - Samples of lines 2, 17, 18, 20 (old vs new): `eco_antes_despues.mp3`. Line 2's takes all ring ~220–260 ms, so it is still the weakest.
+  - Also discussed: VoxCPM2 "continuation mode" (each line continues the previous line's audio, for one consistent room). Not built yet. The main chat updates AGENTS.md and `canales/README.md`.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: calm "info" narrator samples
 - Did: the collaborator found the VoxCPM2 voice too aggressive and wanted it more informational.

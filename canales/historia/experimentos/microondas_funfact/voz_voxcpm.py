@@ -41,7 +41,10 @@ DENOISER = os.path.join(REPO, "herramientas", "voxcpm", "modelos", "zipenhancer"
 #   info2  la voz info_2 (elegida) con un poco más de energía
 # Se elige con la variable VOX_VARIANTE (por defecto info).
 VARIANTE = os.environ.get("VOX_VARIANTE", "info")
-CFG = 1.8                # antes 2.0: sigue el estilo con algo menos de fuerza
+# Guía: 2.0 desde 2026-11-28 (con 1.8 salían más tomas con eco/sala); VOX_CFG la cambia.
+CFG = float(os.environ.get("VOX_CFG", 2.0))
+NIVEL_DBFS = -28.0       # cada frase se iguala a este nivel (partes con voz) antes del filtro final
+COLA_MAX_MS = 220        # cola de reverberación tras la última palabra; por encima, la toma suena con eco/sala
 TEMPO_MAX = 1.2          # aceleración máxima (atempo, sin cambiar el tono) si una frase no cabe (antes 1.15)
 # Quitarruido: VOX_DENOISE=0 lo apaga (referencia original a 48 kHz y sin afftdn). El colaborador oyó la voz
 # "áspera" con el quitarruido (2026-11-28): la referencia limpia queda a 16 kHz y afftdn deja grano.
@@ -144,7 +147,7 @@ ESTILO_INFO2 = [
     "engaged, a light teasing question",
     "calm and slow, a small smile",
     "matter-of-fact, lightly wry",
-    "engaged, a playful question to the viewer",
+    "warm, relaxed, friendly question",
 ]
 ESTILO_INFO2[0] = "excited, with emphasis, very joyful and delighted"   # gancho elegido (colaborador, 2026-11-28)
 ESTILOS = {"v1": ESTILO_V1, "suave": ESTILO_SUAVE, "info": ESTILO_INFO, "info2": ESTILO_INFO2}
@@ -227,13 +230,44 @@ def _a48(a, sr, ruta, tempo=1.0):
     os.remove(tmp)
 
 
+def medida_toma(a, sr):
+    """(nivel en dBFS de las partes con voz, profundidad de las pausas entre sílabas en dB).
+    La profundidad baja cuando la toma trae eco/sala: la reverberación rellena los huecos (2026-11-28)."""
+    n = int(sr * .02)
+    fr = a[:len(a) // n * n].reshape(-1, n)
+    e = 10 * np.log10((fr ** 2).mean(1) + 1e-10)
+    voz = e > e.max() - 35
+    return float(10 * np.log10((fr[voz] ** 2).mean() + 1e-10)), float(np.percentile(e, 95) - np.percentile(e, 10))
+
+
+def cola_ms(a, sr):
+    """Eco/sala: cuánto tarda el sonido en caer de -15 dB a -45 dB (respecto al pico) tras la última palabra,
+    medido en el audio SIN recortar. Seco: ~50-150 ms; con sala: 300 ms o más. Sirve igual en frases cortas."""
+    n = int(sr * .01)
+    fr = a[:len(a) // n * n].reshape(-1, n)
+    e = 10 * np.log10((fr ** 2).mean(1) + 1e-12)
+    pico = e.max()
+    fuertes = np.where(e > pico - 15)[0]
+    if len(fuertes) == 0:
+        return 0.0
+    k = fuertes[-1]
+    resto = np.where(e[k:] < pico - 45)[0]
+    return float((resto[0] if len(resto) else len(e) - k) * 10)
+
+
+def iguala(a, sr, objetivo=NIVEL_DBFS):
+    nivel, _ = medida_toma(a, sr)
+    return (a * 10 ** ((objetivo - nivel) / 20)).astype(np.float32)
+
+
 def narrar(m, ref="ref_1", frases=None):
     ref_wav = os.path.join(SALIDA, f"{ref}.wav")
     if not os.path.exists(ref_wav):
         raise SystemExit(f"Falta {ref_wav}: corre antes 'disenar'.")
     if DENOISE:
         ref_wav = referencia_limpia(ref_wav)
-    dest = os.path.join(SALIDA, (ref if (not VARIANTE or ref.startswith(VARIANTE)) else f"{ref}_{VARIANTE}") + SUF_DENOISE)
+    dest = os.path.join(SALIDA, (ref if (not VARIANTE or ref.startswith(VARIANTE)) else f"{ref}_{VARIANTE}") + SUF_DENOISE
+                        + os.environ.get("VOX_SUFIJO", ""))
     os.makedirs(dest, exist_ok=True)
     sr = m.tts_model.sample_rate
     filas = []
@@ -243,29 +277,39 @@ def narrar(m, ref="ref_1", frases=None):
         fija = FIJAS.get((VARIANTE + SUF_DENOISE, i)) if SUF_DENOISE else FIJAS.get((VARIANTE, i))
         if fija and os.path.exists(os.path.join(SALIDA, fija)):
             import shutil
-            shutil.copy(os.path.join(SALIDA, fija), os.path.join(dest, f"{i:02d}.wav"))
-            a_f, sr_f = sf.read(os.path.join(dest, f"{i:02d}.wav"))
+            a_f, sr_f = sf.read(os.path.join(SALIDA, fija), dtype="float32")
+            sf.write(os.path.join(dest, f"{i:02d}.wav"), iguala(a_f, sr_f), sr_f)     # nivel igualado
             fila = dict(i=i, texto=texto, estilo=ESTILO[i], fija=fija, dura=round(len(a_f) / sr_f, 2), tempo=1.0,
                         hueco_final=round((lim - b) * SEG_BEAT - len(a_f) / sr_f, 2))
             filas.append(fila)
             print(fila, flush=True)
             continue
         hueco = (lim - b) * SEG_BEAT - .08
-        mejor = None
-        for intento in range(int(os.environ.get("VOX_INTENTOS", 3))):
+        # Varias tomas; se queda la más SECA (sin eco/sala) entre las que caben; si ninguna cabe, la más
+        # seca de todas (se acelera). Antes se elegía la más corta, sin mirar el eco (2026-11-28).
+        tomas = []
+        for intento in range(int(os.environ.get("VOX_INTENTOS", 4))):
             semilla(1000 + 17 * i + intento)
             wav = m.generate(text=f"({ESTILO[i]}){texto}", reference_wav_path=ref_wav,
                              cfg_value=CFG, inference_timesteps=10, max_len=1200)
-            a = recorta(np.asarray(wav, dtype=np.float32), sr)
-            if mejor is None or len(a) < len(mejor):
-                mejor = a
-            if len(a) / sr <= hueco:
-                break
+            crudo = np.asarray(wav, dtype=np.float32)
+            a = recorta(crudo, sr)
+            tomas.append(dict(a=a, dura=len(a) / sr, cola=cola_ms(crudo, sr), cabe=len(a) / sr <= hueco))
+        # la más seca (cola más corta) entre las que caben; si ninguna cabe, la más corta entre las secas
+        caben = [t for t in tomas if t["cabe"]]
+        if caben:
+            mejor_t = min(caben, key=lambda t: t["cola"])
+        else:
+            secas = [t for t in tomas if t["cola"] <= COLA_MAX_MS] or tomas
+            mejor_t = min(secas, key=lambda t: t["dura"])
+        mejor = iguala(mejor_t["a"], sr)
         dura = len(mejor) / sr
         tempo = 1.0 if dura <= hueco else min(TEMPO_MAX, dura / hueco)
         _a48(mejor, sr, os.path.join(dest, f"{i:02d}.wav"), tempo)
-        fila = dict(i=i, texto=texto, estilo=ESTILO[i], intentos=intento + 1, dura=round(dura, 2),
-                    tempo=round(tempo, 3), hueco_final=round(hueco + .08 - dura / tempo, 2))
+        fila = dict(i=i, texto=texto, estilo=ESTILO[i], tomas=len(tomas), dura=round(dura, 2),
+                    cola_ms=round(mejor_t["cola"]), colas=[round(t["cola"]) for t in tomas],
+                    eco=mejor_t["cola"] > COLA_MAX_MS, tempo=round(tempo, 3),
+                    hueco_final=round(hueco + .08 - dura / tempo, 2))
         filas.append(fila)
         print(fila, flush=True)
     previo = os.path.join(dest, "tomas.json")
