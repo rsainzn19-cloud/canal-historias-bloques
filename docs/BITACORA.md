@@ -35,7 +35,8 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
   - The rest of the narration uses voice `info_2` with direction set `info2`.
   - The collaborator ran low on tokens, so the full narration is a **one-time Windows scheduled task** at 21:50 today ("InfoChannels - microwave narration 2150", running `herramientas/voxcpm/tarea_narracion_2150.ps1`). It voices the 19 other lines, then `narrado.py voxcpm:info_2_info2`.
   - Output: `salida/microondas_tex_narrado_voxcpm_info_2_info2.mp4`. Log: `salida/voz_voxcpm/tarea_2150.log`.
-  - Not verified yet: whether it ran. Check that log; the task can be deleted afterwards.
+  - **It ran** at 21:50 and finished at 21:52 (result 0). All 20 lines fit their slots. Video: 56.00 s, plus a phone copy, local only.
+  - Not verified: by ear.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: VoxCPM2 "suave" (denoise, less eccentric)
 - Did: the collaborator asked for denoise on and "a smidge less eccentric".
