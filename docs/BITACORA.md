@@ -75,7 +75,14 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
   - "Sam I am Sam." (seed 140 ms): lines 17 and 18 echoey (260–310 ms);
   - "Bomb, bomb, boop." (200 ms): line 18 echoey (350 ms);
   - **"Can you believe it? Isn't that awesome?"** (130 ms): all 4 lines dry (40–170 ms), none sped up. Best by measurement.
-  - Files: `semilla_sam.mp3`, `semilla_bomb.mp3`, `semilla_awesome.mp3`. The main chat updates AGENTS.md and `canales/README.md`.
+  - Files: `semilla_sam.mp3`, `semilla_bomb.mp3`, `semilla_awesome.mp3`.
+- Update: the collaborator preferred "awesome" and asked for 5 more seeds to compare. Echo tails (ms) for lines 2 / 17 / 18 / 20:
+  - (1) "Wait, you're telling me that actually happened? That's incredible!": seed 10, lines 170 / 130 / 10 / 20 (line 2 sped up 1.18×);
+  - (2) "Okay, here's the best part. You're going to love this.": 240 / 180 / 160 / 170, slow (1.2×). Worst;
+  - (3) "No way! Really? That's amazing!": 80 / 120 / 270 / 100;
+  - (4) **"Guess what? This is one of my favorite stories ever."**: 60 / 150 / 190 / 20, no speed-ups. Best with (1);
+  - (5) "Seriously, this is so cool. Let me show you.": 210 / 160 / 200 / 90.
+  - Files `0_semilla_awesome.mp3` and `1_…`–`5_….mp3`. Each takes about 1 minute with `cinco_semillas`-style runs (`VOX_SEMILLA_TXT`). The main chat updates AGENTS.md and `canales/README.md`.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: calm "info" narrator samples
 - Did: the collaborator found the VoxCPM2 voice too aggressive and wanted it more informational.
