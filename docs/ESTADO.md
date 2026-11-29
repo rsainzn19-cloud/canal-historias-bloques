@@ -17,6 +17,7 @@ _Told to the collaborator's Claude on 2026-11-28. The owner confirms the details
   - One logo for all 4 channels: a flat magnifying glass with a plain isometric cube inside, on a different primary colour per channel (History yellow, What if red, Health green, Fun Fact blue).
   - Generator and details: `canales/marca/logo.py` and the "Brand" section of `canales/README.md`.
   - The cube has no outlines; its shape comes from 3 tones of the channel colour (chosen 2026-11-29). Final files: `canales/marca/logos/voxelhow_<canal>.svg` (PNG via the script).
+  - Ready-to-upload profile pictures: `canales/<canal>/foto_perfil.png` (local; the SVG is in git). The square outside the circle is a darker tone, so a slightly wrong crop shows no white ring.
   - Open: the handles on each platform.
 - **Video ideas:** each channel has `canales/<channel>/IDEAS.md` (5–6 ideas each, 2026-11-28; facts not checked yet).
 - **Management app (later, not started):** one place to manage every account. One upload posts to YouTube, Instagram, Facebook and maybe TikTok, and it shows each video's analytics. Do not start it until both people ask.

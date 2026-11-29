@@ -11,8 +11,14 @@ Uso (desde la raíz del repo):
     .venv\\Scripts\\python.exe -I canales\\marca\\logo.py            # SVG + PNG 1024 de cada canal
     .venv\\Scripts\\python.exe -I canales\\marca\\logo.py --tam 800
 
-Salida: canales/marca/logos/voxelhow_<canal>.svg/.png y revision_logos.png (hoja con el recorte
-circular a tamaño grande y a 40/88 px). Los PNG no entran en git; los SVG sí.
+Salida:
+- canales/marca/logos/voxelhow_<canal>.svg/.png y revision_logos.png (hoja con el recorte circular
+  a tamaño grande y a 40/88 px).
+- **Foto de perfil** en la carpeta de cada canal: canales/<canal>/foto_perfil.svg/.png (1200 px).
+  El logo va en un círculo y, fuera del círculo, un cuadrado de un tono algo más oscuro del mismo
+  color: si al subirla el recorte queda un poco grande o movido, asoma ese tono y no un borde
+  blanco. revision_perfiles.png en logos/ simula un recorte bien hecho y dos mal hechos.
+Los PNG no entran en git; los SVG sí.
 """
 import argparse
 import math
@@ -51,6 +57,12 @@ R_EXT = 255.0         # radio exterior del aro
 ARO = 52.0            # grosor del aro
 CUBO = 150.0          # del centro del cubo a cada vértice
 ESCALA = 1.10         # tamaño de toda la lupa respecto al lienzo
+
+# Foto de perfil: radio del círculo del logo (lienzo de 1000) y cuánto se oscurece el cuadrado de fuera.
+CANALES_DIR = os.path.dirname(AQUI)
+R_PERFIL = 440.0
+BORDE_OSCURO = 0.15   # el color del canal mezclado con este tanto de negro
+TAM_PERFIL = 1200     # px; el círculo queda en ~1056 px, por encima de los 800 que pide YouTube
 
 
 def rgb(h):
@@ -137,6 +149,89 @@ def dibuja(cr, canal):
         cr.fill()
 
 
+def dibuja_perfil(cr, canal):
+    """Cuadrado de un tono más oscuro y, dentro, el logo entero recortado en un círculo."""
+    cr.set_source_rgb(*mezcla(rgb(CANALES[canal]), (0, 0, 0), BORDE_OSCURO))
+    cr.paint()
+    cr.save()
+    cr.arc(500, 500, R_PERFIL, 0, 2 * math.pi)
+    cr.clip()
+    cr.translate(500, 500)
+    cr.scale(2 * R_PERFIL / 1000, 2 * R_PERFIL / 1000)
+    cr.translate(-500, -500)
+    dibuja(cr, canal)
+    cr.restore()
+
+
+def genera_perfil(canal, tam):
+    base = os.path.join(CANALES_DIR, canal, "foto_perfil")
+    svg = cairo.SVGSurface(base + ".svg", tam, tam)
+    cr = cairo.Context(svg)
+    cr.scale(tam / 1000, tam / 1000)
+    dibuja_perfil(cr, canal)
+    svg.finish()
+    png = cairo.ImageSurface(cairo.FORMAT_ARGB32, tam, tam)
+    cr = cairo.Context(png)
+    cr.scale(tam / 1000, tam / 1000)
+    dibuja_perfil(cr, canal)
+    png.write_to_png(base + ".png")
+    return png
+
+
+def hoja_perfiles(perfiles, tam):
+    """Fila 1: la foto tal cual. Filas 2-4: el círculo que recorta la plataforma, bien colocado,
+    demasiado grande y movido, para ver que fuera del logo nunca asoma blanco."""
+    lado, margen, izq = 260, 26, 200
+    cols = len(CANALES)
+    recortes = (
+        ("la foto", None),
+        ("recorte justo", (0.0, 0.0, 2 * R_PERFIL / 1000)),
+        ("recorte grande", (0.0, 0.0, 0.97)),
+        ("recorte movido", (0.035, -0.03, 0.90)),
+    )
+    ancho = izq + cols * (lado + margen)
+    alto = 40 + len(recortes) * (lado + margen) + margen
+    hoja = cairo.ImageSurface(cairo.FORMAT_ARGB32, ancho, alto)
+    cr = cairo.Context(hoja)
+    cr.set_source_rgb(1, 1, 1)  # fondo blanco: así se vería un borde blanco si lo hubiera
+    cr.paint()
+    cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    cr.set_font_size(20)
+    cr.set_source_rgb(*rgb(TINTA))
+    for j, canal in enumerate(CANALES):
+        cr.move_to(izq + j * (lado + margen) + 8, 30)
+        cr.show_text(NOMBRES[canal])
+    for i, (rotulo, recorte) in enumerate(recortes):
+        y = 40 + margen + i * (lado + margen)
+        cr.set_source_rgb(*rgb(TINTA))
+        cr.move_to(margen, y + lado / 2)
+        cr.show_text(rotulo)
+        for j, canal in enumerate(CANALES):
+            x = izq + j * (lado + margen)
+            cr.save()
+            if recorte is None:
+                cr.rectangle(x, y, lado, lado)
+                cr.clip()
+                cr.translate(x, y)
+                cr.scale(lado / tam, lado / tam)
+            else:
+                dx, dy, frac = recorte  # centro desplazado y lado del recorte, en fracción de la foto
+                cr.arc(x + lado / 2, y + lado / 2, lado / 2, 0, 2 * math.pi)
+                cr.clip()
+                f = lado / (frac * tam)
+                cr.translate(x + lado / 2, y + lado / 2)
+                cr.scale(f, f)
+                cr.translate(-tam * (0.5 + dx), -tam * (0.5 + dy))
+            patron = cairo.SurfacePattern(perfiles[canal])
+            patron.set_filter(cairo.FILTER_GOOD)
+            cr.set_source(patron)
+            cr.paint()
+            cr.restore()
+    ruta = os.path.join(SALIDA, "revision_perfiles.png")
+    hoja.write_to_png(ruta)
+    return ruta
+
+
 def genera(canal, tam):
     base = os.path.join(SALIDA, f"voxelhow_{canal}")
     svg = cairo.SVGSurface(base + ".svg", tam, tam)
@@ -199,6 +294,8 @@ def main():
     os.makedirs(SALIDA, exist_ok=True)
     imagenes = {c: genera(c, args.tam) for c in CANALES}
     print(hoja_revision(imagenes, args.tam))
+    perfiles = {c: genera_perfil(c, TAM_PERFIL) for c in CANALES}
+    print(hoja_perfiles(perfiles, TAM_PERFIL))
 
 
 if __name__ == "__main__":

@@ -12,6 +12,11 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-29 · collaborator (SeveralStuds) · Claude (main chat) · main · Profile picture in each channel folder
+- Did: `canales/marca/logo.py` now also writes `canales/<canal>/foto_perfil.svg` + `.png` (1200 px) for History, What if, Health and Fun Fact. Each is the logo in a circle on a square in a slightly darker tone of the same colour, so a wrong crop shows no white ring.
+- Result: 4 SVGs in git. The PNGs to upload are local, made by the script. Checked with `revision_perfiles.png`: a good crop, a too-big crop and an off-centre crop all show only the channel colours.
+- Not verified: not uploaded to any platform yet.
+
 ## 2026-11-29 · collaborator (SeveralStuds) · Claude (main chat) · main · Logo: final cube with no outlines
 - Did: showed the collaborator 4 cube versions, locally:
   - outlined;

@@ -21,6 +21,10 @@ _Decided 2026-11-28 by the collaborator (SeveralStuds); the owner can still chan
   - Run it from the repo root: `.venv\Scripts\python.exe -I canales\marca\logo.py`
   - The colours live in `CANALES` in that file.
   - The SVGs are in git; the PNGs are not.
+- **Profile picture in each channel folder:** `<canal>/foto_perfil.svg` (in git) and `foto_perfil.png` (1200 px, local; made by the same script).
+  - The logo sits in a circle on a square in a slightly darker tone of the same colour.
+  - If the crop on upload comes out a bit too big or off-centre, that tone shows at the edge instead of a white ring.
+  - `marca/logos/revision_perfiles.png` simulates a good crop and two bad ones.
 - **Still open:** the handle on each platform.
 
 | Channel | Folder | Style | Status |
@@ -37,6 +41,7 @@ All channels are planned to be managed from one app that posts to YouTube, Insta
 |---|---|
 | `BIBLIA.md` | The style bible: the 15 sections below. Every channel has one. |
 | `IDEAS.md` | Video ideas waiting to be researched, with their status. Every channel has one. |
+| `foto_perfil.svg` / `.png` | The channel's Voxel How profile picture (see "Brand" above). The SVG is in git; the PNG to upload is made by `marca/logo.py`. |
 | `PROMPT.md` | Optional. The same rules as a paste-ready prompt for an AI agent. Only `ciencia/` has one so far. When present, change it together with `BIBLIA.md`. |
 
 ## The 15 sections of every bible
