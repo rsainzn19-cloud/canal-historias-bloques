@@ -12,6 +12,16 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: VoxCPM2 "suave" (denoise, less eccentric)
+- Did: the collaborator asked for denoise on and "a smidge less eccentric".
+  - Downloaded ZipEnhancer (~19 MB, ModelScope) with their OK. VoxCPM's built-in `denoise` hung for 11 min on this PC (`torchcodec` can't find FFmpeg DLLs), so the reference is now cleaned once with the same network (`referencia_limpia()`).
+  - Guidance lowered from 2.0 to 1.8, the strongest directions softened, and a light ffmpeg `afftdn` added on each line.
+  - Fitting: up to 6 takes and at most 1.2× speed. One line reworded ("Next: an egg in a kettle.").
+  - `narrado.py` now reuses the silent video when only the voice changes: about 16 s, no re-render.
+- Result: `salida/microondas_tex_narrado_voxcpm_ref_1_suave.mp4` (56.00 s, −14 LUFS), a phone copy, and `antes_despues_suave.mp3` (3 lines, old then new). All local.
+- Not verified: by ear. The 16 kHz clean reference may dull the voice a little. "Nineteen forty-seven…" runs 10 ms into the next slot (inaudible). 2 lines are at 1.2× speed.
+- Next: the collaborator compares the old and suave versions.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: VoxCPM2 narrator with per-line direction
 - Did: the collaborator chose **VoxCPM2** (the bible's named voice upgrade) for the narration test.
   - Installed it on the collaborator's PC in git-ignored `herramientas/voxcpm/` (~9 GB: PyTorch cu128 + voxcpm 2.0.3 + the 5 GB model), with the collaborator's OK.

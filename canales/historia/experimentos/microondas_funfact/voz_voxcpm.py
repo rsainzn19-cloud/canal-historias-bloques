@@ -32,6 +32,15 @@ sys.path.insert(0, AQUI)
 from lineas_narracion import LINEAS  # noqa: E402
 
 MODELO = os.path.join(REPO, "herramientas", "voxcpm", "modelos", "VoxCPM2")
+# Quitarruido de VoxCPM (ZipEnhancer, 16 kHz, ~19 MB de ModelScope): limpia SOLO el audio de referencia antes de clonar.
+DENOISER = os.path.join(REPO, "herramientas", "voxcpm", "modelos", "zipenhancer")
+# Versión "suave" (colaborador, 2026-11-28): "un pelín menos excéntrica" + denoise.
+# Se guarda aparte (salida/voz_voxcpm/<ref>_suave/) para poder comparar con la primera.
+VARIANTE = "suave"
+CFG = 1.8                # antes 2.0: sigue el estilo con algo menos de fuerza
+TEMPO_MAX = 1.2          # aceleración máxima (atempo, sin cambiar el tono) si una frase no cabe (antes 1.15)
+DENOISE = True
+FILTRO_SALIDA = "highpass=f=70,afftdn=nr=6:nf=-45,acompressor=threshold=-20dB:ratio=2.5"   # afftdn: quitarruido suave de ffmpeg
 SALIDA = os.path.join(AQUI, "salida", "voz_voxcpm")
 SEG_BEAT = 0.5
 SR_FINAL = 48000
@@ -42,27 +51,37 @@ DESCRIPCION = ("An adult American man in his thirties, a warm, energetic and exp
 FRASE_REF = "Every great invention starts with a small accident, and this one started in a coat pocket."
 
 # Dirección de cada frase (mismo orden que LINEAS).
-ESTILO = [
-    "energetic and intrigued, hooking the listener",
-    "warm storyteller, brisk",
-    "proud and upbeat",
-    "confident, a little dramatic",
-    "slower, quieter, building suspense",
-    "surprised, then a playful aside",
-    "curious and playful",
-    "mischievous, slightly faster",
-    "hushed, suspenseful",
-    "laughing, comic timing",
-    "curious teacher explaining",
-    "simple and clear",
-    "tense, rising pressure",
-    "impressed",
-    "amazed",
-    "amused, stressing the number",
-    "admiring",
-    "teasing question, rising at the end",
-    "deadpan punchline, slow",
+# Primera versión (2026-11-28), más marcada:
+ESTILO_V1 = [
+    "energetic and intrigued, hooking the listener", "warm storyteller, brisk", "proud and upbeat",
+    "confident, a little dramatic", "slower, quieter, building suspense", "surprised, then a playful aside",
+    "curious and playful", "mischievous, slightly faster", "hushed, suspenseful", "laughing, comic timing",
+    "curious teacher explaining", "simple and clear", "tense, rising pressure", "impressed", "amazed",
+    "amused, stressing the number", "admiring", "teasing question, rising at the end", "deadpan punchline, slow",
     "wry and ironic",
+]
+# Versión "suave": la misma intención, un pelín menos excéntrica.
+ESTILO = [
+    "upbeat and intrigued",
+    "warm storyteller, brisk",
+    "warm and upbeat",
+    "confident",
+    "a little slower, building suspense",
+    "surprised, then a light aside",
+    "curious",
+    "lightly playful",
+    "a little quieter, suspenseful",
+    "amused, comic timing",
+    "clear, explaining",
+    "simple and clear",
+    "a little tense",
+    "impressed",
+    "impressed",
+    "stressing the number",
+    "admiring",
+    "light teasing question",
+    "deadpan, slow",
+    "dry and wry",
 ]
 assert len(ESTILO) == len(LINEAS)
 
@@ -78,9 +97,26 @@ def modelo():
     torch.set_default_dtype(torch.bfloat16)
     try:
         # optimize=False: torch.compile necesita Triton, que en Windows no suele estar
-        return VoxCPM.from_pretrained(MODELO, load_denoiser=False, optimize=False)
+        m = VoxCPM.from_pretrained(MODELO, load_denoiser=False, optimize=False)
     finally:
         torch.set_default_dtype(previo)
+    return m
+
+
+def referencia_limpia(ref_wav):
+    """El 'denoise' de VoxCPM limpia la referencia con ZipEnhancer en CADA frase, y en este PC falla
+    (torchaudio.load necesita las DLL de FFmpeg que torchcodec no encuentra). Se hace UNA vez aquí con
+    la misma red (pipeline de ModelScope) y se clona desde la referencia limpia: mismo resultado.
+    Ojo: ZipEnhancer trabaja a 16 kHz, así que la referencia limpia pierde agudos."""
+    limpia = ref_wav[:-4] + "_limpia.wav"
+    if not os.path.exists(limpia):
+        from modelscope.pipelines import pipeline
+        from modelscope.utils.constant import Tasks
+        pipeline(Tasks.acoustic_noise_suppression, model=DENOISER)(ref_wav, output_path=limpia)
+        a, sr = sf.read(limpia, dtype="float32")
+        rms = float(np.sqrt(np.mean(a ** 2))) or 1.0
+        sf.write(limpia, a * (10 ** (-20 / 20) / rms), sr)     # nivel parecido a la normalización de VoxCPM
+    return limpia
 
 
 def recorta(a, sr, umbral=0.01):
@@ -112,7 +148,7 @@ def disenar(m):
 def _a48(a, sr, ruta, tempo=1.0):
     tmp = ruta[:-4] + "_tmp.wav"
     sf.write(tmp, a, sr)
-    filtro = "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5"
+    filtro = FILTRO_SALIDA
     if abs(tempo - 1.0) > 1e-3:
         filtro = f"atempo={tempo:.4f}," + filtro
     subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", tmp, "-af", filtro, "-ar", str(SR_FINAL), "-ac", "1", ruta],
@@ -124,7 +160,9 @@ def narrar(m, ref="ref_1", frases=None):
     ref_wav = os.path.join(SALIDA, f"{ref}.wav")
     if not os.path.exists(ref_wav):
         raise SystemExit(f"Falta {ref_wav}: corre antes 'disenar'.")
-    dest = os.path.join(SALIDA, ref)
+    if DENOISE:
+        ref_wav = referencia_limpia(ref_wav)
+    dest = os.path.join(SALIDA, f"{ref}_{VARIANTE}" if VARIANTE else ref)
     os.makedirs(dest, exist_ok=True)
     sr = m.tts_model.sample_rate
     filas = []
@@ -133,24 +171,30 @@ def narrar(m, ref="ref_1", frases=None):
             continue
         hueco = (lim - b) * SEG_BEAT - .08
         mejor = None
-        for intento in range(3):
+        for intento in range(int(os.environ.get("VOX_INTENTOS", 3))):
             semilla(1000 + 17 * i + intento)
             wav = m.generate(text=f"({ESTILO[i]}){texto}", reference_wav_path=ref_wav,
-                             cfg_value=2.0, inference_timesteps=10)
+                             cfg_value=CFG, inference_timesteps=10, max_len=1200)
             a = recorta(np.asarray(wav, dtype=np.float32), sr)
             if mejor is None or len(a) < len(mejor):
                 mejor = a
             if len(a) / sr <= hueco:
                 break
         dura = len(mejor) / sr
-        tempo = 1.0 if dura <= hueco else min(1.15, dura / hueco)
+        tempo = 1.0 if dura <= hueco else min(TEMPO_MAX, dura / hueco)
         _a48(mejor, sr, os.path.join(dest, f"{i:02d}.wav"), tempo)
         fila = dict(i=i, texto=texto, estilo=ESTILO[i], intentos=intento + 1, dura=round(dura, 2),
                     tempo=round(tempo, 3), hueco_final=round(hueco + .08 - dura / tempo, 2))
         filas.append(fila)
         print(fila, flush=True)
-    with open(os.path.join(dest, "tomas.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(ref=ref, filas=filas), f, ensure_ascii=False, indent=1)
+    previo = os.path.join(dest, "tomas.json")
+    if frases is not None and os.path.exists(previo):      # rehacer solo algunas: se mezclan con las anteriores
+        por_i = {f["i"]: f for f in json.load(open(previo, encoding="utf-8"))["filas"]}
+        por_i.update({f["i"]: f for f in filas})
+        filas = [por_i[k] for k in sorted(por_i)]
+    with open(previo, "w", encoding="utf-8") as f:
+        json.dump(dict(ref=ref, variante=VARIANTE, cfg=CFG, denoise=DENOISE, filtro=FILTRO_SALIDA, filas=filas), f,
+                  ensure_ascii=False, indent=1)
     malas = [f["i"] for f in filas if f["hueco_final"] < 0]
     print("NO CABEN:" if malas else "Todas caben.", malas or "")
 

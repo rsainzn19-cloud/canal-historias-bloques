@@ -171,14 +171,25 @@ def video(wav):
     if faltan:
         raise SystemExit(f"Faltan {len(faltan)} frames de Blender: corre antes 'build.py video'.")
     mudo = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado_mudo.mp4")
-    V.render_mp4(componer_frame, n, mudo, fps=L.R.fps,
-                 progreso=lambda i, m, s: print(f"  texto + vídeo: {i}/{m} frames, {100 * i / m:.0f}% ({s:.0f} s)",
-                                                flush=True))
+    # La imagen no cambia al cambiar de voz: el vídeo mudo con las tarjetas se reutiliza si es más nuevo que
+    # los frames y que textos_narrado.py (solo se vuelve a mezclar el audio y a juntarlo, en segundos).
+    fuentes = [os.path.join(AQUI, "textos_narrado.py"), os.path.join(AQUI, "textos.py"),
+               os.path.join(build.FRAMES, f"{n:04d}.png")]
+    reusar = os.path.exists(mudo) and all(os.path.getmtime(mudo) > os.path.getmtime(f) for f in fuentes)
+    if reusar:
+        print("Vídeo mudo reutilizado (la imagen no cambió):", mudo, flush=True)
+    else:
+        V.render_mp4(componer_frame, n, mudo, fps=L.R.fps,
+                     progreso=lambda i, m, s: print(f"  texto + vídeo: {i}/{m} frames, {100 * i / m:.0f}% ({s:.0f} s)",
+                                                    flush=True))
     mp4 = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado{SUF_VOZ}.mp4")
     V.mezclar(mudo, wav, mp4)
     movil = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado{SUF_VOZ}_movil.mp4")
     subprocess.run([_ffmpeg(), "-y", "-loglevel", "error", "-i", mp4, "-vf", "scale=720:1280", "-c:v", "libx264",
                     "-crf", "26", "-preset", "medium", "-c:a", "aac", "-b:a", "160k", movil], check=True)
+    if reusar:
+        print("Vídeo:", mp4, f"({V.duracion(mp4):.2f} s)", "| Móvil:", movil, flush=True)
+        return mp4
     imgs, etis = [], []
     for c in range(L.R.compases):
         b = c * 4 + 1.6

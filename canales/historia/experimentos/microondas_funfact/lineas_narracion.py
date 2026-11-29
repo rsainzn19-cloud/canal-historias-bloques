@@ -11,7 +11,7 @@ LINEAS = [
     (28.5, "One day, next to a running one,", 33.75),
     (34, "his chocolate bar melted. Or so the story goes.", 39.75),
     (40, "So he tried popcorn.", 43.75),
-    (48, "Next, an egg, in a kettle.", 51.75),
+    (48, "Next: an egg in a kettle.", 51.95),
     (52, "A doubting colleague leaned in...", 55.75),
     (60, "Egg. On his face.", 63.75),
     (64, "Why? Microwaves shake the water in food.", 69.95),

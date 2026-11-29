@@ -70,7 +70,7 @@ Done:
   - **Style experiment (2026-11-28, collaborator):** the same story retold in the Fun Fact channel's textured 3D style. It has no narrator, English Anton text cards, the synth music on one beat timeline, and runs as a 56 s loop.
     - Code: `canales/historia/experimentos/microondas_funfact/`. The retention review is in `critica.md` there.
     - Video: `salida/microondas_tex_B_sintetizador.mp4` in that folder, on the collaborator's PC only.
-    - A **narrated test** of the same video also exists (`narrado.py` → `salida/microondas_tex_narrado.mp4`, Piper). Versions with the light Kokoro voice exist too (`voz_kokoro.py`, then `narrado.py kokoro:am_fenrir` / `kokoro:af_heart`). The latest is **VoxCPM2 with per-line direction** (`voz_voxcpm.py`, then `narrado.py voxcpm:ref_1`). The voice leads, keyword cards pop when each word is spoken, and the music ducks under the voice.
+    - A **narrated test** of the same video also exists (`narrado.py` → `salida/microondas_tex_narrado.mp4`, Piper). Versions with the light Kokoro voice exist too (`voz_kokoro.py`, then `narrado.py kokoro:am_fenrir` / `kokoro:af_heart`). The latest is **VoxCPM2 with per-line direction** (`voz_voxcpm.py`, then `narrado.py voxcpm:ref_1`). A softer, denoised version is also built: `narrado.py voxcpm:ref_1_suave`. The voice leads, keyword cards pop when each word is spoken, and the music ducks under the voice.
     - Since the same day, textures use **one scale with "copycat" edges** (16 px per block) instead of stretching to each piece.
     - It uses the third-party texture pack, so it **can't be published on the History channel** without the owner's OK (rule 2).
     - The History bible was not changed. It is an experiment, not a decision.

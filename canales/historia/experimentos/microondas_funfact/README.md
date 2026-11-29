@@ -62,6 +62,15 @@ Two Windows problems found and solved (2026-11-28):
 
 **Speed:** about real time on an RTX 3080 (~5 s of speech in ~4 s).
 
+**"Suave" version (current, 2026-11-28):** the collaborator asked for "a smidge less eccentric" plus denoise.
+- **Toned down:** guidance `CFG` lowered from 2.0 to 1.8, and the strongest directions softened. The first version's directions are kept as `ESTILO_V1`.
+- **Denoise:** `referencia_limpia()` cleans the reference once with ZipEnhancer (`herramientas/voxcpm/modelos/zipenhancer`, ~19 MB from ModelScope). VoxCPM's own `denoise=True` hung on this PC, because `torchaudio.load` needs FFmpeg DLLs that `torchcodec` can't find. ZipEnhancer works at 16 kHz, so the cleaned reference loses some treble.
+- **Output:** each finished line also gets a light ffmpeg `afftdn` (`FILTRO_SALIDA`).
+- **Fitting:** `TEMPO_MAX` is now 1.2 (was 1.15). `VOX_INTENTOS=6` sets the number of takes per line.
+- **Location:** takes go to `salida/voz_voxcpm/ref_1_suave/`. The first version stays in `ref_1/`.
+
+**Changing only the voice re-renders nothing.** `narrado.py` reuses the silent video with the cards (`*_narrado_mudo.mp4`) when it's newer than the frames and the text files. It only remixes the audio and muxes it, in about 16 s.
+
 **Usage terms:** the model card forbids impersonation and asks for AI-generated speech to be labelled.
 
 ## Textures at one scale ("copycat" mapping)

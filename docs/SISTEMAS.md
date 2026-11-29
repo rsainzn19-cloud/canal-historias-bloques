@@ -210,3 +210,12 @@ Entries before 2026-11-27 were rebuilt from `docs/BITACORA.md` and `docs/DECISIO
   - The model is built in bf16 to avoid "paging file too small", and `torch.compile` is off (no Triton on Windows).
 - `pipeline/probar_voces.py` (VoxCPM2 through the owner's VoiceStudio API) is unchanged. This is a separate, local path.
 - Not verified: quality by ear. Spanish is not tried yet.
+
+## [2026-11-28] cambio | collaborator SeveralStuds (Claude) | VoxCPM2 narrator: denoise, softer direction, faster voice swaps (`voz_voxcpm.py`, `narrado.py`)
+- Denoise: `referencia_limpia()` cleans the reference once with ZipEnhancer (`herramientas/voxcpm/modelos/zipenhancer`, ModelScope `iic/speech_zipenhancer_ans_multiloss_16k_base`). VoxCPM's own `denoise=True` hangs on Windows when `torchcodec` can't find FFmpeg DLLs.
+- New settings:
+  - `CFG` (now 1.8), `TEMPO_MAX` (now 1.2), `VARIANTE` (output folder suffix, now `suave`), `FILTRO_SALIDA` (adds ffmpeg `afftdn`);
+  - env `VOX_INTENTOS` (takes per line);
+  - `ESTILO_V1` keeps the first, more marked directions.
+- `narrado.py` reuses `*_narrado_mudo.mp4` when it is newer than the frames and the text files, so swapping only the voice is a ~16 s remix and mux.
+- Not verified: by ear.
