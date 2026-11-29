@@ -88,6 +88,5 @@ Done:
 - ~~**Voice:** Piper vs VoxCPM2~~ **Decided 2026-11-28 with style v2:** the narrator is VoxCPM2, designed voice `info_2` (owner agreed; see DECISIONES and `canales/historia/BIBLIA.md` §10).
   - It is installed on the collaborator's PC (`herramientas/voxcpm/`, standalone); on the owner's PC it runs via VoiceStudio.
   - Kokoro-82M was tried and removed (flat intonation).
-- **AGENTS.md hard rules 2–4** (no game textures, look A, Craftonomista shots) still describe History v1 and need updating to v2 by an agent allowed to edit AGENTS.md (2026-11-28).
 - Country for the TikTok account (affects monetization).
 - Whether to try the cheaper second format. (Related: the planned "What if" channel, see "The bigger plan" above. It may use this format or its own.)

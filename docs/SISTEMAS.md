@@ -241,3 +241,14 @@ Entries before 2026-11-27 were rebuilt from `docs/BITACORA.md` and `docs/DECISIO
   - `narrado.py` (mix and video).
 - The v1 pipeline (`pipeline/producir.py`, `animar_historia.py`) stays for v1-style videos such as Alkemade. It is not used for v2.
 - New in this change: script v2 (21 lines, ending with a comment question in the loop), `ESTILO_*` lists of 21 entries, and `gancho_voxcpm.py <ref> elegido` (liveliest of 4 hook takes with the chosen direction, fixed via `FIJAS`).
+
+## [2026-11-28] cambio | collaborator SeveralStuds (Claude, main chat) | `AGENTS.md` hard creative rules updated to History style v2
+- The project paragraph, the retention line and the 8 hard rules now describe History v2:
+  - game block textures allowed as surfaces only, with the pack never committed;
+  - copycat mapping, with look A as the fallback;
+  - beat-synced cuts, push-ins and zoom-throughs;
+  - mechanism cutaways allowed;
+  - the comment-question loop;
+  - a new rule 7 to label the AI narrator.
+- The repo map gains the v2 kit row, and "How to run" points to it. `README.md` and the History row in `canales/README.md` say v2.
+- Asked for by the History chat; the collaborator confirmed in the main chat that the owner agreed.

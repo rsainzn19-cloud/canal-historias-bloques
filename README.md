@@ -1,6 +1,6 @@
 # Canal de historias en bloques (voxel story Shorts)
 
-An animated YouTube Shorts / TikTok channel that retells true, timeless stories in our own block style, generated entirely by code. The tools are Python, Blender 5.2 (headless), Piper TTS and ffmpeg.
+An animated YouTube Shorts / TikTok channel that retells true, timeless stories in a textured block world, generated entirely by code. Since 2026-11-28 it uses style v2 (`canales/historia/BIBLIA.md`): a ~56 s beat-synced loop with a VoxCPM2 narrator. The tools are Python, Blender (headless), VoxCPM2 and ffmpeg; the older v1 pipeline used Piper TTS.
 
 **Working with an AI agent?** Open this folder with your agent. The full context and rules are in [`AGENTS.md`](AGENTS.md):
 - **Claude Code** loads it through [`CLAUDE.md`](CLAUDE.md).

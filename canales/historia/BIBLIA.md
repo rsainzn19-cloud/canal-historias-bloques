@@ -187,7 +187,6 @@ Drawn over the frames in Python, so changing text needs no Blender render. Refer
 - **Story #2 (Alkemade):** remake it in v2, or finish it in v1?
 - **Publishing with game textures:** the exact disclaimer wording, and a check of that game's current usage guidelines before the first upload.
 - **AI-voice label wording** for each platform.
-- **AGENTS.md hard rules 2–4** (no game textures, look A, Craftonomista shots) still describe v1. They must be updated by an agent that may edit AGENTS.md (flagged to the main chat, 2026-11-28).
 - From v1, still open: the channel name and handle, the target audience, and the country for the TikTok account.
 
 ## 15. History: overridden or rejected

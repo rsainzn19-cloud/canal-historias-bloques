@@ -8,7 +8,7 @@ One folder per channel. Every bible has the same 15 sections, so any AI agent ca
 
 | Channel | Folder | Style | Status |
 |---|---|---|---|
-| History: true stories about specific people | [`historia/`](historia/BIBLIA.md) | Voxel blocks, Blender, narrator voice | in production |
+| History: true stories about specific people | [`historia/`](historia/BIBLIA.md) | Style v2 (2026-11-28): textured voxel blocks, beat-synced loop, VoxCPM2 narrator — see `historia/BIBLIA.md` | in production |
 | What if…? scenarios | [`que_pasaria_si/`](que_pasaria_si/BIBLIA.md) | not decided | idea |
 | Health tips for an older audience (Facebook) | [`salud/`](salud/BIBLIA.md) | not decided | idea |
 | Science and fun facts ("Fun Fact"): how stars are born, how engines work, how antibiotics were discovered | [`ciencia/`](ciencia/BIBLIA.md) | Bold flat vector drawn by code, no voice, beat-synced music | style decided, nothing built |

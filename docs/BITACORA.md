@@ -12,6 +12,12 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude (main chat) · main · AGENTS.md rules updated to History style v2
+- Did: rewrote the project paragraph and the hard creative rules in `AGENTS.md` to match `canales/historia/BIBLIA.md` v2. Rule 2 allows game block textures as surfaces only, with the pack never committed. Rule 3 is now textured blocks at one scale, with look A as the fallback. Rule 4 is now beat-synced shots with zoom-throughs. Rule 1 allows mechanism cutaways. Rule 6 is the comment-question loop. New rule 7: label the AI narrator.
+- Also: a repo map row and a "How to run" pointer for the v2 kit; `README.md` and `canales/README.md` say v2. The "AGENTS.md still v1" notes were removed from ESTADO, DECISIONES and the History bible §14.
+- Why: the History chat asked for it. The collaborator confirmed in the main chat that the owner agreed to v2.
+- Not verified: the owner hasn't read the new AGENTS.md wording himself.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · History channel style v2 (new bible) + rewritten narration
 - Did:
   - The collaborator found the narration wrote like captions. The script was rewritten to **narrate**: it talks to the viewer, reacts, uses dramatic irony, and ends with a comment question that loops into the hook. 21 lines in `lineas_narracion.py`; cards updated ("WATER DANCES", "HIS REWARD?").
