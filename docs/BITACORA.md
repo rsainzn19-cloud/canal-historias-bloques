@@ -27,6 +27,9 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
   - New `gancho_voxcpm.py` makes 8 hook takes (4 livelier directions × 2 seeds) and measures pitch movement with librosa `pyin`.
   - The monotone take measured sd 1.3 / range 3.6 semitones. The best new takes measure ~3.7 / 12–13 semitones.
   - The 3 liveliest were sent as `gancho_info_2_mejores.mp3` (A, B, C) for the collaborator to choose by ear.
+- Update: the collaborator chose **A** ("excited, with emphasis") and asked for 3 levels of happiness.
+  - New `gancho_voxcpm.py info_2 felicidad`: "slightly cheerful", "happy and cheerful", "very joyful and delighted". For each level it keeps the livelier of 2 takes.
+  - Sent as `gancho_info_2_felicidad.mp3`. All fit, at ~3.9–4.2 semitones sd.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: VoxCPM2 "suave" (denoise, less eccentric)
 - Did: the collaborator asked for denoise on and "a smidge less eccentric".

@@ -8,6 +8,7 @@ movidas se guardan para que el colaborador elija de oído.
 Uso (con el Python de herramientas/voxcpm):
   ..\\..\\..\\..\\herramientas\\voxcpm\\venv\\Scripts\\python.exe -I gancho_voxcpm.py [ref] [n_mejores]
   (por defecto info_2 y las 3 mejores) -> salida/voz_voxcpm/gancho_<ref>/ y gancho_<ref>_mejores.mp3
+  ... gancho_voxcpm.py info_2 felicidad   -> 3 niveles de alegría de la toma elegida (gancho_<ref>_felicidad.mp3)
 """
 import json
 import os
@@ -28,6 +29,13 @@ DIRECCIONES = [
     "excited, with emphasis",
 ]
 SEMILLAS = [11, 23]
+# Elegida por el colaborador: la toma A = "excited, with emphasis" (semilla 23).
+# Modo "felicidad": la misma dirección con 3 niveles de alegría, en orden (de menos a más).
+FELICIDAD = [
+    "excited, with emphasis, slightly cheerful",
+    "excited, with emphasis, happy and cheerful",
+    "excited, with emphasis, very joyful and delighted",
+]
 
 
 def melodia(a, sr):
@@ -41,8 +49,54 @@ def melodia(a, sr):
     return float(np.std(st)), float(np.percentile(st, 95) - np.percentile(st, 5))
 
 
+def felicidad(ref):
+    """3 niveles de alegría sobre la dirección elegida; de cada nivel, la toma más movida que cabe (2 semillas)."""
+    b, texto, lim = VV.LINEAS[0]
+    hueco = (lim - b) * VV.SEG_BEAT - .08
+    dest = os.path.join(VV.SALIDA, f"gancho_{ref}_felicidad")
+    os.makedirs(dest, exist_ok=True)
+    m = VV.modelo()
+    sr = m.tts_model.sample_rate
+    ref_wav = os.path.join(VV.SALIDA, f"{ref}.wav")
+    if VV.DENOISE:
+        ref_wav = VV.referencia_limpia(ref_wav)
+    elegidas = []
+    for nivel, d in enumerate(FELICIDAD, 1):
+        candidatas = []
+        for semilla in (23, 11):
+            VV.semilla(semilla)
+            wav = m.generate(text=f"({d}){texto}", reference_wav_path=ref_wav, cfg_value=VV.CFG,
+                             inference_timesteps=10, max_len=1200)
+            a = VV.recorta(np.asarray(wav, dtype=np.float32), sr)
+            sd, rango = melodia(a, sr)
+            candidatas.append(dict(nivel=nivel, direccion=d, semilla=semilla, dura=round(len(a) / sr, 2),
+                                   cabe=len(a) / sr <= hueco, tono_sd=round(sd, 2), tono_rango=round(rango, 2), a=a))
+        buenas = [c for c in candidatas if c["cabe"]] or candidatas
+        mejor = max(buenas, key=lambda c: c["tono_sd"])
+        ruta = os.path.join(dest, f"nivel_{nivel}.wav")
+        VV._a48(mejor.pop("a"), sr, ruta)
+        for c in candidatas:
+            c.pop("a", None)
+        mejor["wav"] = ruta
+        elegidas.append(mejor)
+        print({k: v for k, v in mejor.items() if k != "wav"}, flush=True)
+    with open(os.path.join(dest, "niveles.json"), "w", encoding="utf-8") as f:
+        json.dump(dict(ref=ref, texto=texto, niveles=elegidas), f, ensure_ascii=False, indent=1)
+    entradas, filtro = [], ""
+    for i, t in enumerate(elegidas):
+        entradas += ["-i", t["wav"]]
+        filtro += f"[{i}:a]apad=pad_dur=1.0[a{i}];"
+    filtro += "".join(f"[a{i}]" for i in range(len(elegidas))) + f"concat=n={len(elegidas)}:v=0:a=1[o]"
+    mp3 = os.path.join(VV.SALIDA, f"gancho_{ref}_felicidad.mp3")
+    subprocess.run([VV.FFMPEG, "-y", "-loglevel", "error"] + entradas +
+                   ["-filter_complex", filtro, "-map", "[o]", "-c:a", "libmp3lame", "-b:a", "160k", mp3], check=True)
+    print("MP3:", mp3, flush=True)
+
+
 def main():
     ref = sys.argv[1] if len(sys.argv) > 1 else "info_2"
+    if len(sys.argv) > 2 and sys.argv[2] == "felicidad":
+        return felicidad(ref)
     n_mejores = int(sys.argv[2]) if len(sys.argv) > 2 else 3
     b, texto, lim = VV.LINEAS[0]
     hueco = (lim - b) * VV.SEG_BEAT - .08
