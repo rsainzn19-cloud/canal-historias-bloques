@@ -87,7 +87,12 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
   - Output: `salida/microondas_tex_narrado_voxcpm_info_2_info2_sin_denoise_incredible.mp4` (56 s).
   - 20 of 21 lines are dry (10–170 ms). "Seven hundred fifty pounds!" rings 340 ms.
   - The seed's slower pace means 12 lines were sped up 1.03–1.2×, and "Naturally… he grabbed popcorn." runs 0.04 s over.
-  - `voz_voxcpm.py` now updates the progress pop-up after every line when `VOX_POPUP=<title>` is set. The main chat updates AGENTS.md and `canales/README.md`.
+  - `voz_voxcpm.py` now updates the progress pop-up after every line when `VOX_POPUP=<title>` is set.
+- Update (2026-11-29): every line started with "…credible". Cause: the chosen "incredible" seed take was cut off mid-word (2.56 s, no tail), so the voice finished that word first.
+  - Seed picking now rejects cut-off takes (≥ 85 % of the median length, tail ≥ 40 ms), and each seed's takes are saved in their own folder.
+  - At the collaborator's request, the lines were **cropped** instead of re-recorded. New `recorte_semilla.py` takes the fragment from a line where a pause separates it as a template (0.42 s), finds its end in each line with subsequence DTW on MFCCs, and cuts at the nearest energy dip.
+  - 20 of 21 cropped automatically (0.29–0.56 s); line 8 by hand at 0.40 s.
+  - Video: `salida/microondas_tex_narrado_voxcpm_info_2_info2_sin_denoise_incredible_recortado.mp4`. The main chat updates AGENTS.md and `canales/README.md`.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: calm "info" narrator samples
 - Did: the collaborator found the VoxCPM2 voice too aggressive and wanted it more informational.

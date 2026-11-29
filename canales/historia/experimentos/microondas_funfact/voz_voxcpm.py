@@ -355,7 +355,7 @@ def semilla_frase(m, ref, n=int(os.environ.get("VOX_SEMILLA_TOMAS", 8))):
     (cola más corta) en frase_semilla.wav. Todas las tomas quedan en semillas/ para oírlas."""
     ref_wav = os.path.join(SALIDA, f"{ref}.wav")
     sr = m.tts_model.sample_rate
-    d = os.path.join(SALIDA, "semillas")
+    d = os.path.join(SALIDA, "semillas", os.path.splitext(os.path.basename(SEMILLA_WAV))[0])   # una carpeta por semilla
     os.makedirs(d, exist_ok=True)
     tomas = []
     for k in range(n):
@@ -370,7 +370,12 @@ def semilla_frase(m, ref, n=int(os.environ.get("VOX_SEMILLA_TOMAS", 8))):
         tomas.append(dict(k=k, cola_ms=cola_ms(crudo, sr), dura=round(len(a) / sr, 2), wav=ruta))
         print(f"seed {k}: tail {tomas[-1]['cola_ms']:.0f} ms, {tomas[-1]['dura']} s", flush=True)
     ref_cola = cola_ms(sf.read(ref_wav, dtype="float32")[0], sr)
-    mejor = min(tomas, key=lambda t: t["cola_ms"])
+    # Solo tomas COMPLETAS: duración >= 85 % de la mediana y cola >= 40 ms. Una toma cortada a media palabra no
+    # tiene cola y parecía "la más seca"; la voz continuaba terminando esa palabra ("…credible") en cada frase
+    # (colaborador, 2026-11-29).
+    med = float(np.median([t["dura"] for t in tomas]))
+    completas = [t for t in tomas if t["dura"] >= .85 * med and t["cola_ms"] >= 40] or tomas
+    mejor = min(completas, key=lambda t: t["cola_ms"])
     import shutil
     shutil.copy(mejor["wav"], SEMILLA_WAV)
     with open(SEMILLA_WAV[:-4] + ".json", "w", encoding="utf-8") as f:
