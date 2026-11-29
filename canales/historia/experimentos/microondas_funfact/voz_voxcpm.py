@@ -43,8 +43,12 @@ DENOISER = os.path.join(REPO, "herramientas", "voxcpm", "modelos", "zipenhancer"
 VARIANTE = os.environ.get("VOX_VARIANTE", "info")
 CFG = 1.8                # antes 2.0: sigue el estilo con algo menos de fuerza
 TEMPO_MAX = 1.2          # aceleración máxima (atempo, sin cambiar el tono) si una frase no cabe (antes 1.15)
-DENOISE = True
-FILTRO_SALIDA = "highpass=f=70,afftdn=nr=6:nf=-45,acompressor=threshold=-20dB:ratio=2.5"   # afftdn: quitarruido suave de ffmpeg
+# Quitarruido: VOX_DENOISE=0 lo apaga (referencia original a 48 kHz y sin afftdn). El colaborador oyó la voz
+# "áspera" con el quitarruido (2026-11-28): la referencia limpia queda a 16 kHz y afftdn deja grano.
+DENOISE = os.environ.get("VOX_DENOISE", "1") != "0"
+FILTRO_SALIDA = ("highpass=f=70,afftdn=nr=6:nf=-45,acompressor=threshold=-20dB:ratio=2.5" if DENOISE
+                 else "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5")
+SUF_DENOISE = "" if DENOISE else "_sin_denoise"
 SALIDA = os.path.join(AQUI, "salida", "voz_voxcpm")
 SEG_BEAT = 0.5
 SR_FINAL = 48000
@@ -227,14 +231,14 @@ def narrar(m, ref="ref_1", frases=None):
         raise SystemExit(f"Falta {ref_wav}: corre antes 'disenar'.")
     if DENOISE:
         ref_wav = referencia_limpia(ref_wav)
-    dest = os.path.join(SALIDA, ref if (not VARIANTE or ref.startswith(VARIANTE)) else f"{ref}_{VARIANTE}")
+    dest = os.path.join(SALIDA, (ref if (not VARIANTE or ref.startswith(VARIANTE)) else f"{ref}_{VARIANTE}") + SUF_DENOISE)
     os.makedirs(dest, exist_ok=True)
     sr = m.tts_model.sample_rate
     filas = []
     for i, (b, texto, lim) in enumerate(LINEAS):
         if frases is not None and i not in frases:
             continue
-        fija = FIJAS.get((VARIANTE, i))
+        fija = FIJAS.get((VARIANTE + SUF_DENOISE, i)) if SUF_DENOISE else FIJAS.get((VARIANTE, i))
         if fija and os.path.exists(os.path.join(SALIDA, fija)):
             import shutil
             shutil.copy(os.path.join(SALIDA, fija), os.path.join(dest, f"{i:02d}.wav"))

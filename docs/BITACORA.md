@@ -30,7 +30,10 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 - Result: `salida/microondas_tex_narrado_voxcpm_info_2_info2.mp4` (56.00 s), remade at 23:37 with the v2 script. The new hook take measures 3.9 semitones sd (not monotone).
   - One line ("Yep. Egg, meet face.") runs 0.07 s past its limit, which still leaves a gap before the next line.
 - Not verified: the new narration by ear. Spanish v2 is untested.
-- Next: the collaborator listens to the v2 narrated video. The main chat updates AGENTS.md and `canales/README.md`.
+- Next: the collaborator listens to the v2 narrated video.
+- Update: the collaborator heard the voice as **gravelly**. Likely cause: the denoise (the reference cleaned at 16 kHz loses its highs, and `afftdn` leaves grain on every line).
+  - New switch `VOX_DENOISE=0` in `voz_voxcpm.py` / `gancho_voxcpm.py`: clone from the original 48 kHz reference with no `afftdn`. Output goes to `*_sin_denoise` folders.
+  - Sent `sin_denoise_3_frases.mp3` and `comparacion_denoise.mp3` (hook, reward question, "Two dollars."). The video is unchanged until the collaborator decides. The main chat updates AGENTS.md and `canales/README.md`.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: calm "info" narrator samples
 - Did: the collaborator found the VoxCPM2 voice too aggressive and wanted it more informational.

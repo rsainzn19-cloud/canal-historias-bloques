@@ -98,7 +98,7 @@ def elegido(ref, semillas=(23, 11, 37, 5)):
     con la más movida que cabe -> salida/voz_voxcpm/gancho_<ref>_elegido/gancho.wav (FIJAS)."""
     b, texto, lim = VV.LINEAS[0]
     hueco = (lim - b) * VV.SEG_BEAT - .08
-    dest = os.path.join(VV.SALIDA, f"gancho_{ref}_elegido")
+    dest = os.path.join(VV.SALIDA, f"gancho_{ref}_elegido{VV.SUF_DENOISE}")
     os.makedirs(dest, exist_ok=True)
     m = VV.modelo()
     sr = m.tts_model.sample_rate
