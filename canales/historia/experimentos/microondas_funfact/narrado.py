@@ -56,8 +56,10 @@ def _lee_wav(ruta):
         return a, w.getframerate()
 
 
-VOZ = next((a.split(":", 1)[1] for a in sys.argv[1:] if a.startswith("kokoro:")), None)
-SUF_VOZ = f"_{VOZ}" if VOZ else ""
+# Voz ya hecha por otro script: "kokoro:<voz>" (salida/voz_kokoro/<voz>) o "voxcpm:<ref>" (salida/voz_voxcpm/<ref>)
+_ARG = next((a for a in sys.argv[1:] if a.startswith(("kokoro:", "voxcpm:"))), None)
+MOTOR, VOZ = (_ARG.split(":", 1) if _ARG else (None, None))
+SUF_VOZ = f"_{MOTOR}_{VOZ}" if VOZ else ""
 
 
 def genera_voz():
@@ -66,7 +68,7 @@ def genera_voz():
     if VOZ:
         out = []
         for k, (b, txt, lim) in enumerate(LINEAS):
-            a, sr = _lee_wav(os.path.join(build.SALIDA, "voz_kokoro", VOZ, f"{k:02d}.wav"))
+            a, sr = _lee_wav(os.path.join(build.SALIDA, f"voz_{MOTOR}", VOZ, f"{k:02d}.wav"))
             assert sr == MOT.SR
             out.append((b, txt, lim, a))
         return out
@@ -190,7 +192,7 @@ def video(wav):
 
 
 def main():
-    pasos = [a for a in sys.argv[1:] if not a.startswith("kokoro:")] or ["voz", "mezcla", "video"]
+    pasos = [a for a in sys.argv[1:] if not a.startswith(("kokoro:", "voxcpm:"))] or ["voz", "mezcla", "video"]
     lineas = genera_voz()
     malas = informe(lineas)
     os.makedirs(DIR_VOZ, exist_ok=True)

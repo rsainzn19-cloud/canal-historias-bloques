@@ -39,7 +39,30 @@ cd canales\historia\experimentos\microondas_funfact
 ..\..\..\..\herramientas\voz_ligera\venv\Scripts\python.exe -I voz_kokoro.py am_fenrir af_heart
 ..\..\..\..\.venv\Scripts\python.exe -I narrado.py kokoro:am_fenrir
 ```
-VoxCPM2 (the bible's chosen upgrade) was not installed on this PC: it needs ~9 GB (PyTorch plus a 5 GB model).
+**Removed from this PC on 2026-11-28** at the collaborator's request, after switching to VoxCPM2. `voz_kokoro.py` and `entonacion.py` stay as documented tools; reinstall with the steps above to use them.
+
+### VoxCPM2 narrator (current): `voz_voxcpm.py`
+VoxCPM2 (Apache-2.0, `openbmb/VoxCPM2`) reads the whole sentence and takes direction in plain words in parentheses, e.g. `(teasing question, rising at the end)His bonus for the microwave?`.
+- `disenar` designs the narrator from a description (`DESCRIPCION`) as 3 takes (`ref_1..3.wav`).
+- `narrar <ref> [lines]` voices each line by cloning that take, so the timbre stays the same, plus its own direction (`ESTILO`, one per line).
+- A line that overruns its slot is regenerated (up to 3 tries). If it still overruns, it is sped up with `atempo` (at most 1.15×).
+- Then `narrado.py voxcpm:ref_1` builds the video.
+
+Setup on this PC: `herramientas/voxcpm/`, git-ignored, ~9 GB.
+```powershell
+& '<Python 3.11>' -m venv herramientas\voxcpm\venv
+herramientas\voxcpm\venv\Scripts\python.exe -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
+herramientas\voxcpm\venv\Scripts\python.exe -m pip install voxcpm==2.0.3 soundfile --extra-index-url https://download.pytorch.org/whl/cu128
+# small model files: huggingface_hub snapshot_download('openbmb/VoxCPM2', local_dir=herramientas\voxcpm\modelos\VoxCPM2)
+# the two big files (4.6 GB + 377 MB): descarga_voxcpm2.py (16 parallel connections, SHA-256 checked)
+```
+Two Windows problems found and solved (2026-11-28):
+1. **The download hung.** `huggingface_hub` downloads stayed at 0 bytes (with and without Xet), and Hugging Face's CDN gave only ~0.5 MB/s per connection. Fix: `descarga_voxcpm2.py`, 16 parallel connections, ~5 GB in 8 min.
+2. **"The paging file is too small" when loading.** The package builds the model in float32 (~9 GB) before loading the bf16 weights. Fix: `voz_voxcpm.modelo()` builds it in bfloat16 (peak ~10 GB) and turns off `torch.compile`, which needs Triton.
+
+**Speed:** about real time on an RTX 3080 (~5 s of speech in ~4 s).
+
+**Usage terms:** the model card forbids impersonation and asks for AI-generated speech to be labelled.
 
 ## Textures at one scale ("copycat" mapping)
 Every textured box uses **16 texture pixels per block of 16 units (1 m)**, the game's scale, so blocks match a 28-unit person. `malla()` maps each face with `_tramos_copycat()`:

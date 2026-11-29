@@ -12,6 +12,19 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: VoxCPM2 narrator with per-line direction
+- Did: the collaborator chose **VoxCPM2** (the bible's named voice upgrade) for the narration test.
+  - Installed it on the collaborator's PC in git-ignored `herramientas/voxcpm/` (~9 GB: PyTorch cu128 + voxcpm 2.0.3 + the 5 GB model), with the collaborator's OK.
+  - Deleted the light voice tools (`herramientas/voz_ligera`: Kokoro, Whisper, Parselmouth; 846 MB) at the collaborator's request.
+  - New `voz_voxcpm.py`: designs a narrator from a text description (3 takes), then clones take 1 for every line with a per-line direction in parentheses. It refits overrunning lines (3 tries, at most 1.15×).
+  - Six slots in `lineas_narracion.py` now end just before the next line, and one line was shortened.
+- Windows problems solved (details in the experiment README):
+  - The `huggingface_hub` download hung at 0 bytes. Fix: new `descarga_voxcpm2.py`, 16 parallel connections, SHA-256 checked, 5 GB in 8 min.
+  - "The paging file is too small" on load. Fix: build the model in bf16 and turn off `torch.compile`.
+- Result: `salida/microondas_tex_narrado_voxcpm_ref_1.mp4` (56.00 s, −14 LUFS) plus a phone copy and `voces_narrador_3_tomas.mp3`. All local. Generation runs at about real time on the RTX 3080.
+- Not verified: by ear (the voice choice, and whether the directions come through). 9 lines use the 1.15× speed-up.
+- Next: the collaborator listens and picks `ref_1/2/3`. A Spanish version would need fewer words (Spanish runs longer). Whether the History channel switches from Piper stays the owner's decision.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: intonation editor (tried, not adopted)
 - Did: the collaborator said Kokoro's words sound right but are said flatly; the melody doesn't follow the meaning.
   - Built `entonacion.py`, a free, local "voice director": Whisper word times plus Praat (Parselmouth) PSOLA. It raises and stretches key words, adds pauses, widens the line's pitch range, and adds a question rise or a falling end.

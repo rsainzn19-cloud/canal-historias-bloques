@@ -43,6 +43,19 @@ The collaborator found the Piper narration flat. Measurements over the 20 lines:
 - **Possible unclear line:** with Heart, Whisper heard "in a kettle" as "and a cattle".
 - **Not verified by ear:** a person has to pick the voice from the two videos and `muestra_8_voces.mp3`.
 
+## Voice: VoxCPM2 with per-line direction (2026-11-28)
+- **The collaborator's verdict on Kokoro:** the words were right but the intonation was flat.
+  - A free intonation editor (`entonacion.py`) was tried on one line and not adopted.
+  - The collaborator then chose **VoxCPM2**: one designed narrator voice (`ref_1`), cloned for every line, plus a direction per line (`ESTILO` in `voz_voxcpm.py`), e.g. "slower, quieter, building suspense", "teasing question, rising at the end", "deadpan punchline, slow".
+- **Timing:** VoxCPM2 speaks with real pauses, so it is slower than Piper or Kokoro.
+  - On the first pass, 6 of 20 lines overran their slots even after 3 tries and 1.15× speed.
+  - Fix: those slots now end just before the next line starts (the voice may overlap the next card by a fraction of a second), and one line was shortened to "Why? Microwaves shake the water in food." All 20 now fit.
+  - 9 lines use the maximum 1.15× speed-up. If any sound rushed, cut words or add bars instead of speeding up more.
+- **Retention check:**
+  - The hook voice starts at 0.25 s.
+  - The payoff keeps its beat of silence: "His bonus for the microwave?" … "Two dollars." on the hit.
+- **Not verified by ear:** the voice choice (`ref_1` vs `ref_2` / `ref_3`) and whether the directions come through as intended. The model card says direction "may vary between runs".
+
 ## Still open (not fixed)
 - **The Percy figure is the History kit's**, so it is the History channel's look under Fun Fact textures. It is a blend, not a pure Fun Fact video.
 - **The text is in English** (Fun Fact's language). The History channel is Spanish first, so a Spanish version would need new cards.
