@@ -44,6 +44,12 @@ VARIANTE = os.environ.get("VOX_VARIANTE", "info")
 # Guía: 2.0 desde 2026-11-28 (con 1.8 salían más tomas con eco/sala); VOX_CFG la cambia.
 CFG = float(os.environ.get("VOX_CFG", 2.0))
 NIVEL_DBFS = -28.0       # cada frase se iguala a este nivel (partes con voz) antes del filtro final
+# Modo continuación (colaborador, 2026-11-28, contra el eco): VOX_CONTINUAR=1. VOX_CONTINUAR_ESTILO=0 quita la dirección.
+CONTINUAR = os.environ.get("VOX_CONTINUAR", "0") == "1"
+# "Frase semilla" (idea del colaborador, 2026-11-28): una frase grabada en el tono buscado, verificada seca,
+# de la que CONTINÚA cada frase. Así tono y sala salen iguales en todas. Se crea con `voz_voxcpm.py semilla <ref>`.
+FRASE_SEMILLA = "Here's a story you've probably never heard, and it starts in a coat pocket."
+CONTINUAR_ESTILO = os.environ.get("VOX_CONTINUAR_ESTILO", "1") == "1"
 COLA_MAX_MS = 220        # cola de reverberación tras la última palabra; por encima, la toma suena con eco/sala
 TEMPO_MAX = 1.2          # aceleración máxima (atempo, sin cambiar el tono) si una frase no cabe (antes 1.15)
 # Quitarruido: VOX_DENOISE=0 lo apaga (referencia original a 48 kHz y sin afftdn). El colaborador oyó la voz
@@ -54,6 +60,7 @@ FILTRO_SALIDA = ("highpass=f=70,afftdn=nr=6:nf=-45,acompressor=threshold=-20dB:r
                  else "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5")
 SUF_DENOISE = "" if DENOISE else "_sin_denoise"
 SALIDA = os.path.join(AQUI, "salida", "voz_voxcpm")
+SEMILLA_WAV = os.path.join(SALIDA, "frase_semilla.wav")
 SEG_BEAT = 0.5
 SR_FINAL = 48000
 FFMPEG = os.environ.get("FFMPEG_EXE", "ffmpeg")
@@ -290,8 +297,18 @@ def narrar(m, ref="ref_1", frases=None):
         tomas = []
         for intento in range(int(os.environ.get("VOX_INTENTOS", 4))):
             semilla(1000 + 17 * i + intento)
-            wav = m.generate(text=f"({ESTILO[i]}){texto}", reference_wav_path=ref_wav,
-                             cfg_value=CFG, inference_timesteps=10, max_len=1200)
+            if CONTINUAR:
+                # Continuación: cada frase "sigue" al clip de referencia seco (misma sala y nivel que él).
+                # prompt = el propio clip + su transcripción (FRASE_REF), y la misma referencia de timbre.
+                txt = f"({ESTILO[i]}){texto}" if CONTINUAR_ESTILO else texto
+                usa_semilla = os.path.exists(SEMILLA_WAV)
+                wav = m.generate(text=txt, prompt_wav_path=SEMILLA_WAV if usa_semilla else ref_wav,
+                                 prompt_text=FRASE_SEMILLA if usa_semilla else FRASE_REF,
+                                 reference_wav_path=SEMILLA_WAV if usa_semilla else ref_wav,
+                                 cfg_value=CFG, inference_timesteps=10, max_len=1200)
+            else:
+                wav = m.generate(text=f"({ESTILO[i]}){texto}", reference_wav_path=ref_wav,
+                                 cfg_value=CFG, inference_timesteps=10, max_len=1200)
             crudo = np.asarray(wav, dtype=np.float32)
             a = recorta(crudo, sr)
             tomas.append(dict(a=a, dura=len(a) / sr, cola=cola_ms(crudo, sr), cabe=len(a) / sr <= hueco))
@@ -324,9 +341,40 @@ def narrar(m, ref="ref_1", frases=None):
     print("NO CABEN:" if malas else "Todas caben.", malas or "")
 
 
+def semilla_frase(m, ref, n=8):
+    """Graba FRASE_SEMILLA n veces con la voz `ref` y la dirección de tono base (ESTILO[1]) y guarda la más seca
+    (cola más corta) en frase_semilla.wav. Todas las tomas quedan en semillas/ para oírlas."""
+    ref_wav = os.path.join(SALIDA, f"{ref}.wav")
+    sr = m.tts_model.sample_rate
+    d = os.path.join(SALIDA, "semillas")
+    os.makedirs(d, exist_ok=True)
+    tomas = []
+    for k in range(n):
+        semilla(500 + k)
+        estilo_semilla = os.environ.get("VOX_SEMILLA_ESTILO", ESTILO[1])
+        wav = m.generate(text=f"({estilo_semilla}){FRASE_SEMILLA}", reference_wav_path=ref_wav, cfg_value=CFG,
+                         inference_timesteps=10, max_len=1200)
+        crudo = np.asarray(wav, dtype=np.float32)
+        a = iguala(recorta(crudo, sr), sr)
+        ruta = os.path.join(d, f"semilla_{k}.wav")
+        sf.write(ruta, a, sr)
+        tomas.append(dict(k=k, cola_ms=cola_ms(crudo, sr), dura=round(len(a) / sr, 2), wav=ruta))
+        print(f"seed {k}: tail {tomas[-1]['cola_ms']:.0f} ms, {tomas[-1]['dura']} s", flush=True)
+    ref_cola = cola_ms(sf.read(ref_wav, dtype="float32")[0], sr)
+    mejor = min(tomas, key=lambda t: t["cola_ms"])
+    import shutil
+    shutil.copy(mejor["wav"], SEMILLA_WAV)
+    with open(SEMILLA_WAV[:-4] + ".json", "w", encoding="utf-8") as f:
+        json.dump(dict(ref=ref, frase=FRASE_SEMILLA, estilo=os.environ.get("VOX_SEMILLA_ESTILO", ESTILO[1]), elegida=mejor["k"], tomas=tomas,
+                       cola_ref_ms=ref_cola), f, ensure_ascii=False, indent=1)
+    print(f"reference clip tail: {ref_cola:.0f} ms. Chosen seed: {mejor['k']} ({mejor['cola_ms']:.0f} ms)", flush=True)
+
+
 def main():
     paso = sys.argv[1] if len(sys.argv) > 1 else "narrar"
     m = modelo()
+    if paso == "semilla":
+        return semilla_frase(m, sys.argv[2] if len(sys.argv) > 2 else "info_2")
     if paso == "disenar":
         disenar(m, sys.argv[2] if len(sys.argv) > 2 else "ref")
     else:
