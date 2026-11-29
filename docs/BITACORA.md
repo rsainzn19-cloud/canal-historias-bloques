@@ -23,6 +23,10 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 - Update, same session: the collaborator liked **voice 2** best but wanted a little more energy.
   - New direction set `ESTILO_INFO2` (`VOX_VARIANTE=info2`): "clear and engaged, a little upbeat", with small touches.
   - Samples: `voz_2_mas_energia.mp3` and `voz_2_antes_despues.mp3`. All lines fit with no speed-up.
+- Update: the collaborator heard the hook in that version as completely monotone; the bonus line was OK.
+  - New `gancho_voxcpm.py` makes 8 hook takes (4 livelier directions × 2 seeds) and measures pitch movement with librosa `pyin`.
+  - The monotone take measured sd 1.3 / range 3.6 semitones. The best new takes measure ~3.7 / 12–13 semitones.
+  - The 3 liveliest were sent as `gancho_info_2_mejores.mp3` (A, B, C) for the collaborator to choose by ear.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: VoxCPM2 "suave" (denoise, less eccentric)
 - Did: the collaborator asked for denoise on and "a smidge less eccentric".

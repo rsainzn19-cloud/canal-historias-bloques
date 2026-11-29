@@ -224,3 +224,9 @@ Entries before 2026-11-27 were rebuilt from `docs/BITACORA.md` and `docs/DECISIO
 - `DISENOS` holds several narrator descriptions (`ref` energetic, `info` calm and informative): `disenar <name>` writes `<name>_1..3.wav`.
 - `ESTILOS` = `v1` / `suave` / `info`, chosen with env `VOX_VARIANTE` (default `info`). `narrar info_<k> [lines]` writes to `salida/voz_voxcpm/info_<k>/`.
 - Not verified: by ear.
+
+## [2026-11-28] nuevo | collaborator SeveralStuds (Claude) | Hook take picker `gancho_voxcpm.py` (microwave experiment)
+- Makes several takes of the hook line with VoxCPM2 (directions × seeds) and measures each one's pitch movement in semitones with librosa `pyin` (installed with voxcpm). It keeps the liveliest that fit the slot.
+- Why: VoxCPM2 varies between runs, a take can come out monotone, and the agent can't hear.
+- Run: `gancho_voxcpm.py [ref] [n]` with the `herramientas/voxcpm` Python and `VOX_VARIANTE=info2`. Output: `salida/voz_voxcpm/gancho_<ref>/` and `gancho_<ref>_mejores.mp3`.
+- Not verified: the pitch measure is a proxy for "not monotone", not a quality judgment.
