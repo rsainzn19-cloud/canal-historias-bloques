@@ -125,7 +125,7 @@ Drawn over the frames in Python, so changing text needs no Blender render. Refer
 - **Hook take:** pick the liveliest of 4 by measured pitch movement (`gancho_voxcpm.py … elegido`), then keep it fixed (`FIJAS`) instead of regenerating it.
 - **Avoid monotone takes:** the flat take measured about 1.3 semitones sd; good takes measure about 3.5 or more.
 - **Fitting:** regenerate a line up to 6 times. If it still overruns, speed it up with `atempo`, at most 1.2×, without changing pitch.
-- **Cleanup:** the reference is denoised once with ZipEnhancer, and each line gets a light ffmpeg `afftdn`.
+- **No denoise.** Clone from the original 48 kHz reference, and give each line only a high-pass and light compression. Denoise is off by default (`VOX_DENOISE=0`). *(Collaborator, 2026-11-28: denoise made the voice gravelly; see section 15.)*
 - **AI voice:** the model card forbids impersonation and asks for AI speech to be labelled. Label it when publishing (section 11).
 
 ### 10.3 Music and sound
@@ -154,7 +154,7 @@ Drawn over the frames in Python, so changing text needs no Blender render. Refer
   2. Design the voice: `voz_voxcpm.py disenar info`.
   3. Pick the hook take: `gancho_voxcpm.py info_2 elegido`.
   4. Voice the lines: `VOX_VARIANTE=info2 voz_voxcpm.py narrar info_2`.
-  5. Mix onto the video: `narrado.py voxcpm:info_2_info2 mezcla video`.
+  5. Mix onto the video: `narrado.py voxcpm:info_2_info2_sin_denoise mezcla video`.
   - A voice-only change reuses the silent video (~16 s).
 - **Setup on a new PC:**
   - VoxCPM2: ~9 GB in git-ignored `herramientas/voxcpm/`, with PyTorch cu128 and voxcpm 2.0.3.
@@ -205,4 +205,5 @@ Drawn over the frames in Python, so changing text needs no Blender render. Refer
   - **A Praat intonation editor:** not adopted; the collaborator preferred a model that understands the line.
   - **VoxCPM2 "energetic" and "suave" directions:** too aggressive.
   - **ElevenLabs:** considered, not used.
+  - **Denoise** (ZipEnhancer on the reference plus ffmpeg `afftdn` on each line): rejected. The 16 kHz cleaned reference and the spectral denoise made the voice gravelly; the collaborator preferred the version without it.
 - v1's own history (hosts Kino and NEKO dropped, look v2 rejected, wide lenses and handheld shake dropped) is kept in the v1 backup, section 15.

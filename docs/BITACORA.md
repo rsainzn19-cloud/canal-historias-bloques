@@ -33,7 +33,9 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 - Next: the collaborator listens to the v2 narrated video.
 - Update: the collaborator heard the voice as **gravelly**. Likely cause: the denoise (the reference cleaned at 16 kHz loses its highs, and `afftdn` leaves grain on every line).
   - New switch `VOX_DENOISE=0` in `voz_voxcpm.py` / `gancho_voxcpm.py`: clone from the original 48 kHz reference with no `afftdn`. Output goes to `*_sin_denoise` folders.
-  - Sent `sin_denoise_3_frases.mp3` and `comparacion_denoise.mp3` (hook, reward question, "Two dollars."). The video is unchanged until the collaborator decides. The main chat updates AGENTS.md and `canales/README.md`.
+  - Sent `sin_denoise_3_frases.mp3` and `comparacion_denoise.mp3` (hook, reward question, "Two dollars."). The video is unchanged until the collaborator decides.
+- Update: the collaborator chose **no denoise**. It is now the default (`VOX_DENOISE` defaults to 0; bible §10.2 and §12 updated; denoise listed in §15 as rejected).
+  - Full narration redone: `salida/microondas_tex_narrado_voxcpm_info_2_info2_sin_denoise.mp4` (56.00 s), plus a phone copy. All 21 lines fit; only 1 line needed a speed-up (1.1×). The main chat updates AGENTS.md and `canales/README.md`.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: calm "info" narrator samples
 - Did: the collaborator found the VoxCPM2 voice too aggressive and wanted it more informational.

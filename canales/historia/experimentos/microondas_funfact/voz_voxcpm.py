@@ -45,7 +45,8 @@ CFG = 1.8                # antes 2.0: sigue el estilo con algo menos de fuerza
 TEMPO_MAX = 1.2          # aceleración máxima (atempo, sin cambiar el tono) si una frase no cabe (antes 1.15)
 # Quitarruido: VOX_DENOISE=0 lo apaga (referencia original a 48 kHz y sin afftdn). El colaborador oyó la voz
 # "áspera" con el quitarruido (2026-11-28): la referencia limpia queda a 16 kHz y afftdn deja grano.
-DENOISE = os.environ.get("VOX_DENOISE", "1") != "0"
+# Por defecto APAGADO desde 2026-11-28 (el colaborador eligió la versión sin quitarruido); VOX_DENOISE=1 lo enciende.
+DENOISE = os.environ.get("VOX_DENOISE", "0") == "1"
 FILTRO_SALIDA = ("highpass=f=70,afftdn=nr=6:nf=-45,acompressor=threshold=-20dB:ratio=2.5" if DENOISE
                  else "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5")
 SUF_DENOISE = "" if DENOISE else "_sin_denoise"
@@ -150,7 +151,8 @@ ESTILOS = {"v1": ESTILO_V1, "suave": ESTILO_SUAVE, "info": ESTILO_INFO, "info2":
 # Tomas FIJAS elegidas de oído: no se regeneran (VoxCPM2 cambia entre tomas), se copian tal cual.
 # (variante, frase) -> archivo dentro de salida/voz_voxcpm/
 # El guion v2 cambió el texto del gancho: la toma fija se elige de nuevo con gancho_voxcpm.py (modo "elegido").
-FIJAS = {("info2", 0): os.path.join("gancho_info_2_elegido", "gancho.wav")}
+FIJAS = {("info2", 0): os.path.join("gancho_info_2_elegido", "gancho.wav"),
+         ("info2_sin_denoise", 0): os.path.join("gancho_info_2_elegido_sin_denoise", "gancho.wav")}
 ESTILO = ESTILOS[VARIANTE]
 assert all(len(e) == len(LINEAS) for e in ESTILOS.values())
 
