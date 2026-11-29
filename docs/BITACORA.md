@@ -70,7 +70,12 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
   - With a direction in parentheses, continuation reads it aloud (lines 2–4× too long), so directions are dropped in this mode.
   - Root cause found: the voice-2 reference clip itself rings ~240 ms. The room is baked into the designed voice, and asking for "close mic, dry studio" didn't change it.
   - The collaborator's "seed phrase" idea: a phrase recorded in the target tone (8 takes, driest kept: `frase_semilla.wav`). Every line continues from it (`voz_voxcpm.py semilla`, then `VOX_CONTINUAR=1 VOX_CONTINUAR_ESTILO=0`), for one consistent tone, room and level.
-  - Samples: `semilla_y_4_frases.mp3` and `linea2_antes_despues.mp3`. Line 2 now rings 190 ms (was 220–270); lines 17, 18, 20 ring 60–170 ms. The main chat updates AGENTS.md and `canales/README.md`.
+  - Samples: `semilla_y_4_frases.mp3` and `linea2_antes_despues.mp3`. Line 2 now rings 190 ms (was 220–270); lines 17, 18, 20 ring 60–170 ms.
+- Update: 3 seed phrases tested at the collaborator's request (`VOX_SEMILLA_TXT` / `VOX_SEMILLA_NOMBRE`), each continuing lines 2, 17, 18 and 20:
+  - "Sam I am Sam." (seed 140 ms): lines 17 and 18 echoey (260–310 ms);
+  - "Bomb, bomb, boop." (200 ms): line 18 echoey (350 ms);
+  - **"Can you believe it? Isn't that awesome?"** (130 ms): all 4 lines dry (40–170 ms), none sped up. Best by measurement.
+  - Files: `semilla_sam.mp3`, `semilla_bomb.mp3`, `semilla_awesome.mp3`. The main chat updates AGENTS.md and `canales/README.md`.
 
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: calm "info" narrator samples
 - Did: the collaborator found the VoxCPM2 voice too aggressive and wanted it more informational.

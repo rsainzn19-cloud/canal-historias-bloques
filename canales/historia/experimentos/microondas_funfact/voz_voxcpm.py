@@ -48,7 +48,7 @@ NIVEL_DBFS = -28.0       # cada frase se iguala a este nivel (partes con voz) an
 CONTINUAR = os.environ.get("VOX_CONTINUAR", "0") == "1"
 # "Frase semilla" (idea del colaborador, 2026-11-28): una frase grabada en el tono buscado, verificada seca,
 # de la que CONTINÚA cada frase. Así tono y sala salen iguales en todas. Se crea con `voz_voxcpm.py semilla <ref>`.
-FRASE_SEMILLA = "Here's a story you've probably never heard, and it starts in a coat pocket."
+FRASE_SEMILLA = os.environ.get("VOX_SEMILLA_TXT", "Here's a story you've probably never heard, and it starts in a coat pocket.")
 CONTINUAR_ESTILO = os.environ.get("VOX_CONTINUAR_ESTILO", "1") == "1"
 COLA_MAX_MS = 220        # cola de reverberación tras la última palabra; por encima, la toma suena con eco/sala
 TEMPO_MAX = 1.2          # aceleración máxima (atempo, sin cambiar el tono) si una frase no cabe (antes 1.15)
@@ -60,7 +60,7 @@ FILTRO_SALIDA = ("highpass=f=70,afftdn=nr=6:nf=-45,acompressor=threshold=-20dB:r
                  else "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5")
 SUF_DENOISE = "" if DENOISE else "_sin_denoise"
 SALIDA = os.path.join(AQUI, "salida", "voz_voxcpm")
-SEMILLA_WAV = os.path.join(SALIDA, "frase_semilla.wav")
+SEMILLA_WAV = os.path.join(SALIDA, os.environ.get("VOX_SEMILLA_NOMBRE", "frase_semilla") + ".wav")
 SEG_BEAT = 0.5
 SR_FINAL = 48000
 FFMPEG = os.environ.get("FFMPEG_EXE", "ffmpeg")
@@ -341,7 +341,7 @@ def narrar(m, ref="ref_1", frases=None):
     print("NO CABEN:" if malas else "Todas caben.", malas or "")
 
 
-def semilla_frase(m, ref, n=8):
+def semilla_frase(m, ref, n=int(os.environ.get("VOX_SEMILLA_TOMAS", 8))):
     """Graba FRASE_SEMILLA n veces con la voz `ref` y la dirección de tono base (ESTILO[1]) y guarda la más seca
     (cola más corta) en frase_semilla.wav. Todas las tomas quedan en semillas/ para oírlas."""
     ref_wav = os.path.join(SALIDA, f"{ref}.wav")
