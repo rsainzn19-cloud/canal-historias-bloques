@@ -9,19 +9,19 @@ One folder per channel. Every bible has the same 15 sections, so any AI agent ca
 ## Brand: Voxel How
 _Decided 2026-11-28 by the collaborator (SeveralStuds); the owner can still change it._
 - **Name:** Voxel How.
-- **Logo:** a simple flat-vector magnifying glass with a plain isometric cube in its lens, seen from a corner so 3 faces show. The cube has no textures: each face is one flat colour.
+- **Logo:** a simple flat-vector magnifying glass with a plain isometric cube in its lens, seen from a corner so 3 faces show.
+  - The cube has no textures and **no outlines**. Its shape comes only from shading: three flat tones of the channel's colour (light top, the plain colour on the left, dark on the right).
+  - Chosen 2026-11-29 from 4 versions: outlined, outline-free in colour, white, and white on a tinted lens.
 - **One logo for all 4 channels.** Only the primary background colour changes. Proposed colours:
   - History: yellow `#F5B700`
   - What if: red `#E0332B`
   - Health: green `#22A447`
   - Fun Fact: blue `#2563EB`
-- **Generator:** `marca/logo.py` writes an SVG and a 1024 px PNG per channel, plus a review sheet with the circular profile crop.
+- **Generator:** `marca/logo.py` writes `logos/voxelhow_<canal>.svg` and a 1024 px `.png` per channel, plus a review sheet. The sheet shows the circular profile crop at full size, 88 px and 40 px.
   - Run it from the repo root: `.venv\Scripts\python.exe -I canales\marca\logo.py`
   - The colours live in `CANALES` in that file.
   - The SVGs are in git; the PNGs are not.
-- **Still open:**
-  - the cube colour: the channel's own colour (`color`) or white (`blanco`);
-  - the handle on each platform.
+- **Still open:** the handle on each platform.
 
 | Channel | Folder | Style | Status |
 |---|---|---|---|

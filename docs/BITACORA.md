@@ -12,6 +12,16 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-29 · collaborator (SeveralStuds) · Claude (main chat) · main · Logo: final cube with no outlines
+- Did: showed the collaborator 4 cube versions, locally:
+  - outlined;
+  - outline-free in the channel colour;
+  - white;
+  - white on lenses of 5 darkness levels.
+- The collaborator chose the outline-free cube in the channel colour. `canales/marca/logo.py` now draws only that design.
+- Result: `canales/marca/logos/voxelhow_<canal>.svg` for History, What if, Health and Fun Fact. The PNGs and the review sheet are local; regenerate them with the script. The 8 draft SVGs were removed. Recorded in DECISIONES, ESTADO, SISTEMAS and `canales/README.md`.
+- Not verified: the owner hasn't seen the logo yet; the handles weren't checked on each platform.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude (main chat) · main · Brand name "Voxel How" and logo generator
 - Did: recorded the name the collaborator chose, **Voxel How**, and built `canales/marca/logo.py`. It draws one shared logo, a flat magnifying glass with a plain isometric cube, on a primary colour per channel: History yellow, What if red, Health green, Fun Fact blue.
 - Result: 8 SVGs in `canales/marca/logos/` (4 channels × cube `color` / `blanco`). PNGs and the review sheet `revision_logos.png` are local (regenerate with the script). Recorded in DECISIONES, ESTADO, SISTEMAS, `canales/README.md` and the History and Fun Fact bibles §14.

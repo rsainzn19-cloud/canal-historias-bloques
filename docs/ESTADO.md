@@ -16,7 +16,8 @@ _Told to the collaborator's Claude on 2026-11-28. The owner confirms the details
 - **Brand name: Voxel How** (2026-11-28).
   - One logo for all 4 channels: a flat magnifying glass with a plain isometric cube inside, on a different primary colour per channel (History yellow, What if red, Health green, Fun Fact blue).
   - Generator and details: `canales/marca/logo.py` and the "Brand" section of `canales/README.md`.
-  - Open: whether the cube is the channel colour or white, and the handles.
+  - The cube has no outlines; its shape comes from 3 tones of the channel colour (chosen 2026-11-29). Final files: `canales/marca/logos/voxelhow_<canal>.svg` (PNG via the script).
+  - Open: the handles on each platform.
 - **Video ideas:** each channel has `canales/<channel>/IDEAS.md` (5–6 ideas each, 2026-11-28; facts not checked yet).
 - **Management app (later, not started):** one place to manage every account. One upload posts to YouTube, Instagram, Facebook and maybe TikTok, and it shows each video's analytics. Do not start it until both people ask.
 - Things to check before the new channels start:
