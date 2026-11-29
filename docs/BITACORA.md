@@ -12,6 +12,18 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · History channel style v2 (new bible) + rewritten narration
+- Did:
+  - The collaborator found the narration wrote like captions. The script was rewritten to **narrate**: it talks to the viewer, reacts, uses dramatic irony, and ends with a comment question that loops into the hook. 21 lines in `lineas_narracion.py`; cards updated ("WATER DANCES", "HIS REWARD?").
+  - A new hook take was picked with the chosen direction (`gancho_voxcpm.py info_2 elegido`), then all lines were voiced with voice 2 and remixed onto the video (`herramientas/voxcpm/narracion_v2.ps1`).
+  - The collaborator asked to make the whole setup the channel's **new style bible**. The owner agreed (relayed by the collaborator).
+    - `canales/historia/BIBLIA.md` is now **v2**, covering everything the setup took: look, copycat textures, beat timeline, cards, camera, writing rules, the VoxCPM2 voice and its directions, music and ducking, production commands and install.
+    - The old bible is backed up as `BIBLIA_v1_respaldo.md` (not in use), and its overridden rules are listed in v2 §15.
+    - Decision recorded in DECISIONES. ESTADO's History row and voice item are updated.
+- Not changed (not allowed from this chat): `AGENTS.md` hard rules 2–4 and `canales/README.md` still describe v1. Flagged to the main chat.
+- Not verified: the new narration by ear. Spanish v2 is untested.
+- Next: the collaborator listens to the v2 narrated video. The main chat updates AGENTS.md and `canales/README.md`.
+
 ## 2026-11-28 · collaborator (SeveralStuds) · Claude · main · Microwave experiment: calm "info" narrator samples
 - Did: the collaborator found the VoxCPM2 voice too aggressive and wanted it more informational.
   - Designed a calm narrator (`DISENOS["info"]`: calm, clear, measured documentary tone) as 3 takes.

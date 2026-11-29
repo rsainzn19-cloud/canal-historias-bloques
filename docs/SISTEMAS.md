@@ -230,3 +230,14 @@ Entries before 2026-11-27 were rebuilt from `docs/BITACORA.md` and `docs/DECISIO
 - Why: VoxCPM2 varies between runs, a take can come out monotone, and the agent can't hear.
 - Run: `gancho_voxcpm.py [ref] [n]` with the `herramientas/voxcpm` Python and `VOX_VARIANTE=info2`. Output: `salida/voz_voxcpm/gancho_<ref>/` and `gancho_<ref>_mejores.mp3`.
 - Not verified: the pitch measure is a proxy for "not monotone", not a quality judgment.
+
+## [2026-11-28] cambio | collaborator SeveralStuds (Claude) | History style v2: the microwave kit becomes the channel's production reference
+- `canales/historia/BIBLIA.md` is v2. Its §12 points to `canales/historia/experimentos/microondas_funfact/` as the reference kit:
+  - `build.py` (scene, style frames, video);
+  - `linea_tiempo.py` (beats);
+  - `textos_narrado.py` (cards);
+  - `lineas_narracion.py` (script);
+  - `voz_voxcpm.py` and `gancho_voxcpm.py` (voice);
+  - `narrado.py` (mix and video).
+- The v1 pipeline (`pipeline/producir.py`, `animar_historia.py`) stays for v1-style videos such as Alkemade. It is not used for v2.
+- New in this change: script v2 (21 lines, ending with a comment question in the loop), `ESTILO_*` lists of 21 entries, and `gancho_voxcpm.py <ref> elegido` (liveliest of 4 hook takes with the chosen direction, fixed via `FIJAS`).

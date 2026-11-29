@@ -24,12 +24,12 @@ CLAVES = [
     (48.5, 51.75, "AN [AMARILLO:EGG]", 190),
     (52.5, 55.75, "LEANED IN...", 160),
     (60, 63.5, "EGG ON [AMARILLO:FACE]", 150),
-    (65, 69.75, "[CIELO:WATER] SHAKES", 160),
+    (65, 69.75, "[CIELO:WATER] DANCES", 160),
     (70.5, 73.75, "[ROJO:HEAT]", 220),
     (74.5, 77.75, "STEAM [ROJO:TRAPPED]", 150),
     (80.5, 85.75, "[AMARILLO:1947]", 230),
     (92.5, 95.75, "[AMARILLO:100+] PATENTS", 150),
-    (96.5, 99.75, "HIS [VERDE:BONUS?]", 170),
+    (96.5, 99.75, "HIS [VERDE:REWARD?]", 170),
 ]
 
 

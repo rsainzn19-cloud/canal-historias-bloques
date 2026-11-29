@@ -67,7 +67,7 @@ ESTILO_V1 = [
     "curious and playful", "mischievous, slightly faster", "hushed, suspenseful", "laughing, comic timing",
     "curious teacher explaining", "simple and clear", "tense, rising pressure", "impressed", "amazed",
     "amused, stressing the number", "admiring", "teasing question, rising at the end", "deadpan punchline, slow",
-    "wry and ironic",
+    "wry and ironic", "playful question to the viewer",
 ]
 # Versión "suave": la misma intención, un pelín menos excéntrica.
 ESTILO_SUAVE = [
@@ -91,6 +91,7 @@ ESTILO_SUAVE = [
     "light teasing question",
     "deadpan, slow",
     "dry and wry",
+    "playful question to the viewer",
 ]
 # Versión "info": informativa y tranquila; solo toques pequeños en la pregunta y el remate.
 ESTILO_INFO = [
@@ -114,6 +115,7 @@ ESTILO_INFO = [
     "calm, a simple question",
     "calm and slow",
     "calm, matter-of-fact",
+    "calm, a friendly question to the viewer",
 ]
 # Versión "info2": la voz tranquila (info_2, la elegida) con un poco más de energía (colaborador, 2026-11-28).
 ESTILO_INFO2 = [
@@ -137,12 +139,14 @@ ESTILO_INFO2 = [
     "engaged, a light teasing question",
     "calm and slow, a small smile",
     "matter-of-fact, lightly wry",
+    "engaged, a playful question to the viewer",
 ]
 ESTILO_INFO2[0] = "excited, with emphasis, very joyful and delighted"   # gancho elegido (colaborador, 2026-11-28)
 ESTILOS = {"v1": ESTILO_V1, "suave": ESTILO_SUAVE, "info": ESTILO_INFO, "info2": ESTILO_INFO2}
 # Tomas FIJAS elegidas de oído: no se regeneran (VoxCPM2 cambia entre tomas), se copian tal cual.
 # (variante, frase) -> archivo dentro de salida/voz_voxcpm/
-FIJAS = {("info2", 0): os.path.join("gancho_info_2_felicidad", "nivel_3.wav")}
+# El guion v2 cambió el texto del gancho: la toma fija se elige de nuevo con gancho_voxcpm.py (modo "elegido").
+FIJAS = {("info2", 0): os.path.join("gancho_info_2_elegido", "gancho.wav")}
 ESTILO = ESTILOS[VARIANTE]
 assert all(len(e) == len(LINEAS) for e in ESTILOS.values())
 

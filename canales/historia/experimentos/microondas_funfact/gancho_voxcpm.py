@@ -93,10 +93,42 @@ def felicidad(ref):
     print("MP3:", mp3, flush=True)
 
 
+def elegido(ref, semillas=(23, 11, 37, 5)):
+    """Toma fija del gancho con la dirección elegida (ESTILO[0] de la variante): 4 tomas, se queda
+    con la más movida que cabe -> salida/voz_voxcpm/gancho_<ref>_elegido/gancho.wav (FIJAS)."""
+    b, texto, lim = VV.LINEAS[0]
+    hueco = (lim - b) * VV.SEG_BEAT - .08
+    dest = os.path.join(VV.SALIDA, f"gancho_{ref}_elegido")
+    os.makedirs(dest, exist_ok=True)
+    m = VV.modelo()
+    sr = m.tts_model.sample_rate
+    ref_wav = os.path.join(VV.SALIDA, f"{ref}.wav")
+    if VV.DENOISE:
+        ref_wav = VV.referencia_limpia(ref_wav)
+    tomas = []
+    for semilla in semillas:
+        VV.semilla(semilla)
+        wav = m.generate(text=f"({VV.ESTILO[0]}){texto}", reference_wav_path=ref_wav, cfg_value=VV.CFG,
+                         inference_timesteps=10, max_len=1200)
+        a = VV.recorta(np.asarray(wav, dtype=np.float32), sr)
+        sd, rango = melodia(a, sr)
+        tomas.append(dict(semilla=semilla, dura=round(len(a) / sr, 2), cabe=len(a) / sr <= hueco,
+                          tono_sd=round(sd, 2), tono_rango=round(rango, 2), a=a))
+        print({k: v for k, v in tomas[-1].items() if k != "a"}, flush=True)
+    mejor = max([t for t in tomas if t["cabe"]] or tomas, key=lambda t: t["tono_sd"])
+    VV._a48(mejor["a"], sr, os.path.join(dest, "gancho.wav"))
+    with open(os.path.join(dest, "gancho.json"), "w", encoding="utf-8") as f:
+        json.dump(dict(texto=texto, direccion=VV.ESTILO[0], tomas=[{k: v for k, v in t.items() if k != "a"}
+                                                                    for t in tomas]), f, ensure_ascii=False, indent=1)
+    print("HOOK:", {k: v for k, v in mejor.items() if k != "a"}, flush=True)
+
+
 def main():
     ref = sys.argv[1] if len(sys.argv) > 1 else "info_2"
     if len(sys.argv) > 2 and sys.argv[2] == "felicidad":
         return felicidad(ref)
+    if len(sys.argv) > 2 and sys.argv[2] == "elegido":
+        return elegido(ref)
     n_mejores = int(sys.argv[2]) if len(sys.argv) > 2 else 3
     b, texto, lim = VV.LINEAS[0]
     hueco = (lim - b) * VV.SEG_BEAT - .08

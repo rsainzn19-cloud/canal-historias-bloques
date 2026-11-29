@@ -7,7 +7,7 @@ _Told to the collaborator's Claude on 2026-11-28. The owner confirms the details
 
 | Channel | Topic | Audience / platforms | Style | Status |
 |---|---|---|---|---|
-| **History (this repo)** | True stories about **specific people** (Percy Spencer, Nicholas Alkemade). | YouTube Shorts, Instagram, Facebook, maybe TikTok | Look A, voxel blocks, Craftonomista shots. **Bible: `canales/historia/BIBLIA.md`** (every established rule, with sources). | in production |
+| **History (this repo)** | True stories about **specific people** (Percy Spencer, Nicholas Alkemade). | YouTube Shorts, Instagram, Facebook, maybe TikTok | **Style v2 since 2026-11-28** (owner agreed): textured blocks at one scale, ~56 s beat-synced loop with keyword cards and synth music, VoxCPM2 narrator that talks to the viewer. **Bible: `canales/historia/BIBLIA.md` (v2)**; v1 backup `BIBLIA_v1_respaldo.md`. Reference video and kit: `canales/historia/experimentos/microondas_funfact/`. | in production (v2) |
 | **What if** | "What if aliens invaded Earth?", "What if everyone got magic powers?" | not decided | Not decided. **Bible: `canales/que_pasaria_si/BIBLIA.md`** (open questions and starting points from `referencia/`). | idea |
 | **Health** | Practical tips to stay healthy. | Older audience, mainly **Facebook** | Not decided. **Bible: `canales/salud/BIBLIA.md`** (open questions). | idea |
 | **Science and fun facts** | How stars are born, how engines work, how antibiotics were discovered. | not decided | **Bold flat vector art drawn by code, no voiceover, music and animation on one beat timeline, 40–60 s loop** (decided 2026-11-28 by the collaborator; owner confirms). **Bible: `canales/ciencia/BIBLIA.md`**, paste-ready prompt `PROMPT.md`. **Code in `canales/ciencia/codigo/`** (pycairo + numpy + ffmpeg + Anton): shared vector library, audio engine with 3 music profiles. **First test video built (2026-11-28):** "How does lightning form?" (`codigo/videos/rayo/`), 48 s loop, English text, rendered 3 times with music profiles A guitar, B synth, C glass. The MP4s are only on the collaborator's PC (`canales/ciencia/salida/rayo/`, not in git). **Music profile B (synth) picked for now** (2026-11-28). **Style tests waiting for the collaborator's pick:** a 2D block version (`escena_bloques.py`, `rayo_bloques_B_sintetizador.mp4`) and a **3D voxel remake in Blender** in the history channel's block world (`rayo3d_blender.py` + `build3d.py`, `rayo_3d_B_sintetizador.mp4`, Eevee on the GPU, ~5 min Blender render after the 2026-11-28 speed-ups). Both are local only. A local-only test with a third-party block texture pack also exists (`RAYO_TEXTURAS`, `rayo_3d_tex_B_sintetizador.mp4`); the pack is git-ignored and can't be published. The palette is still provisional. Overlaps with history on discovery stories (see its §14). | first test video built |
@@ -85,11 +85,9 @@ Done:
 
 ## Waiting on the owner (do not decide alone)
 - **Mascot:** paused by the owner. Do not start it.
-- **Voice:** Piper (current, free, robotic) vs VoxCPM2 (more natural, Apache-2.0, installed locally on the owner's PC via VoiceStudio).
-  - New light candidate (2026-11-28, collaborator's experiment): **Kokoro-82M** (Apache-2.0, ~0.4 GB, no PyTorch).
-  - It was tested on the microwave experiment in English: `canales/historia/experimentos/microondas_funfact/voz_kokoro.py`.
-  - The collaborator found its intonation flat and removed it from their PC.
-  - **VoxCPM2 is now also installed on the collaborator's PC** (`herramientas/voxcpm/`, standalone, no VoiceStudio). It voiced the microwave experiment with one designed narrator voice and a direction per line (`voz_voxcpm.py`).
-  - Not decided; the owner decides the channel's voice.
+- ~~**Voice:** Piper vs VoxCPM2~~ **Decided 2026-11-28 with style v2:** the narrator is VoxCPM2, designed voice `info_2` (owner agreed; see DECISIONES and `canales/historia/BIBLIA.md` §10).
+  - It is installed on the collaborator's PC (`herramientas/voxcpm/`, standalone); on the owner's PC it runs via VoiceStudio.
+  - Kokoro-82M was tried and removed (flat intonation).
+- **AGENTS.md hard rules 2–4** (no game textures, look A, Craftonomista shots) still describe History v1 and need updating to v2 by an agent allowed to edit AGENTS.md (2026-11-28).
 - Country for the TikTok account (affects monetization).
 - Whether to try the cheaper second format. (Related: the planned "What if" channel, see "The bigger plan" above. It may use this format or its own.)
