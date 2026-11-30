@@ -5,3 +5,4 @@ piper-tts>=1.2
 onnxruntime>=1.18
 yt-dlp>=2025.1.1
 requests>=2.31
+pycairo>=1.26
