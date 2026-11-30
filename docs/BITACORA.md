@@ -12,6 +12,14 @@ Add one entry at the **top** at the end of every session. Keep it short and conc
 
 ---
 
+## 2026-11-30 · owner · Claude (driving Gemini on the web) · main
+- Did: created `bandeja/`, an inbox of briefs for **Gemini on the web** (Tec account, no usable API) so thinking and writing work runs in parallel and saves Claude tokens. Flow in `bandeja/README.md`.
+- Result:
+  - **Health** (verify F.A.S.T. and CPR): **rejected twice**. Neon was busy and Hydrogen refused. The Tec account seems to block medical topics.
+  - **What if** (hooks for the 5 ideas + Moon research): **Neon froze** after ~12 min. **Hydrogen did it in ~4 min**: useful hooks, myths and a 7-moment structure. **1 of its 3 source links was fake (404)** and backed 3 facts, so every Gemini output needs checking.
+- Not verified: the Moon facts still need real sources; none of it has been moved into `IDEAS.md` yet.
+- Next: the owner (or Claude) pastes briefs; Claude only writes and reviews them. Health fact-checks are done by Claude. Still waiting for `Para_Ricky.zip`.
+
 ## 2026-11-29 · collaborator (SeveralStuds) · Claude (main chat) · main · Hand-over to the owner
 - Did:
   - committed the History chat's Spanish-version code (`ee2790b`: Spanish script, cards and narrator);
