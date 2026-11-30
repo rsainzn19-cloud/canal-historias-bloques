@@ -29,7 +29,12 @@ import numpy as np  # noqa: E402
 
 import build  # noqa: E402
 import linea_tiempo as L  # noqa: E402
-import textos_narrado  # noqa: E402
+# Idioma: "idioma:es" en la línea de comandos usa las frases y las tarjetas en español
+IDIOMA = next((a.split(":", 1)[1] for a in sys.argv[1:] if a.startswith("idioma:")), "en")
+if IDIOMA == "es":
+    import textos_narrado_es as textos_narrado  # noqa: E402
+else:
+    import textos_narrado  # noqa: E402
 from biblioteca import formas as F  # noqa: E402
 from biblioteca import video as V  # noqa: E402
 from biblioteca.audio import motor as MOT  # noqa: E402
@@ -43,7 +48,10 @@ DUCK_DB = -10.0
 VOZ_LUFS = -15.0           # nivel de la voz sola (partes habladas) antes del máster
 DIR_VOZ = os.path.join(build.SALIDA, "voz_en")
 
-from lineas_narracion import LINEAS  # noqa: E402  (beat, frase, beat límite)
+if IDIOMA == "es":
+    from lineas_narracion_es import LINEAS  # noqa: E402
+else:
+    from lineas_narracion import LINEAS  # noqa: E402  (beat, frase, beat límite)
 
 
 def _ffmpeg():
@@ -59,7 +67,8 @@ def _lee_wav(ruta):
 # Voz ya hecha por otro script: "kokoro:<voz>" (salida/voz_kokoro/<voz>) o "voxcpm:<ref>" (salida/voz_voxcpm/<ref>)
 _ARG = next((a for a in sys.argv[1:] if a.startswith(("kokoro:", "voxcpm:"))), None)
 MOTOR, VOZ = (_ARG.split(":", 1) if _ARG else (None, None))
-SUF_VOZ = f"_{MOTOR}_{VOZ}" if VOZ else ""
+SUF_VOZ = (f"_{MOTOR}_{VOZ}" if VOZ else "") + ("_es" if IDIOMA == "es" else "")
+SUF_MUDO = "_es" if IDIOMA == "es" else ""
 
 
 def genera_voz():
@@ -170,10 +179,11 @@ def video(wav):
     faltan = [f for f in range(1, n + 1) if not os.path.exists(os.path.join(build.FRAMES, f"{f:04d}.png"))]
     if faltan:
         raise SystemExit(f"Faltan {len(faltan)} frames de Blender: corre antes 'build.py video'.")
-    mudo = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado_mudo.mp4")
+    mudo = os.path.join(build.SALIDA, f"microondas{build.SUF}_narrado{SUF_MUDO}_mudo.mp4")
     # La imagen no cambia al cambiar de voz: el vídeo mudo con las tarjetas se reutiliza si es más nuevo que
     # los frames y que textos_narrado.py (solo se vuelve a mezclar el audio y a juntarlo, en segundos).
-    fuentes = [os.path.join(AQUI, "textos_narrado.py"), os.path.join(AQUI, "textos.py"),
+    fuentes = [os.path.join(AQUI, "textos_narrado_es.py" if IDIOMA == "es" else "textos_narrado.py"),
+               os.path.join(AQUI, "textos.py"),
                os.path.join(build.FRAMES, f"{n:04d}.png")]
     reusar = os.path.exists(mudo) and all(os.path.getmtime(mudo) > os.path.getmtime(f) for f in fuentes)
     if reusar:
@@ -203,7 +213,7 @@ def video(wav):
 
 
 def main():
-    pasos = [a for a in sys.argv[1:] if not a.startswith(("kokoro:", "voxcpm:"))] or ["voz", "mezcla", "video"]
+    pasos = [a for a in sys.argv[1:] if not a.startswith(("kokoro:", "voxcpm:", "idioma:"))] or ["voz", "mezcla", "video"]
     lineas = genera_voz()
     malas = informe(lineas)
     os.makedirs(DIR_VOZ, exist_ok=True)

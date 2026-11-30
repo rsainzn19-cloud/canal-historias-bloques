@@ -29,7 +29,12 @@ import soundfile as sf
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(AQUI, "..", "..", "..", ".."))
 sys.path.insert(0, AQUI)
-from lineas_narracion import LINEAS  # noqa: E402
+# Idioma de las frases: VOX_IDIOMA=es usa lineas_narracion_es.py (versión en español, 2026-11-29)
+IDIOMA = os.environ.get("VOX_IDIOMA", "en")
+if IDIOMA == "es":
+    from lineas_narracion_es import LINEAS  # noqa: E402
+else:
+    from lineas_narracion import LINEAS  # noqa: E402
 
 MODELO = os.path.join(REPO, "herramientas", "voxcpm", "modelos", "VoxCPM2")
 # Quitarruido de VoxCPM (ZipEnhancer, 16 kHz, ~19 MB de ModelScope): limpia SOLO el audio de referencia antes de clonar.
@@ -71,7 +76,10 @@ DISENOS = {
     "info": ("A calm, clear adult American man in his forties, a friendly but measured documentary narrator, "
              "informative and neutral tone, steady medium pace, relaxed and natural"),
 }
+DISENOS["es"] = ("A warm, clear adult Latin American man in his forties, a friendly and engaged documentary "
+                 "narrator speaking neutral Latin American Spanish, steady medium pace, natural and expressive")
 DESCRIPCION = DISENOS["ref"]
+FRASE_REF_ES = "Todo gran invento empieza con un pequeño accidente, y este empezó en el bolsillo de una bata."
 FRASE_REF = "Every great invention starts with a small accident, and this one started in a coat pocket."
 
 # Dirección de cada frase (mismo orden que LINEAS).
@@ -204,7 +212,7 @@ def recorta(a, sr, umbral=0.01):
     idx = np.where(np.abs(a) > umbral)[0]
     if len(idx) == 0:
         return a
-    return a[max(0, idx[0] - int(sr * .01)):idx[-1] + int(sr * .02)]
+    return a[max(0, idx[0] - int(sr * .01)):idx[-1] + int(sr * .08)]   # 80 ms al final: no comerse la caída natural
 
 
 def semilla(n):
@@ -218,12 +226,14 @@ def disenar(m, nombre="ref"):
     sr = m.tts_model.sample_rate
     for k in (1, 2, 3):
         semilla(100 + k)
-        wav = m.generate(text=f"({DISENOS[nombre]}){FRASE_REF}", cfg_value=2.0, inference_timesteps=10)
+        frase = FRASE_REF_ES if nombre.startswith("es") else FRASE_REF
+        wav = m.generate(text=f"({DISENOS[nombre]}){frase}", cfg_value=2.0, inference_timesteps=10)
         a = recorta(np.asarray(wav, dtype=np.float32), sr)
         sf.write(os.path.join(SALIDA, f"{nombre}_{k}.wav"), a, sr)
         print(f"{nombre}_{k}.wav: {len(a) / sr:.2f} s", flush=True)
     with open(os.path.join(SALIDA, f"{nombre}.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(descripcion=DISENOS[nombre], frase=FRASE_REF, sample_rate=sr), f, ensure_ascii=False, indent=1)
+        json.dump(dict(descripcion=DISENOS[nombre], frase=FRASE_REF_ES if nombre.startswith("es") else FRASE_REF,
+                       sample_rate=sr), f, ensure_ascii=False, indent=1)
 
 
 def _a48(a, sr, ruta, tempo=1.0):
