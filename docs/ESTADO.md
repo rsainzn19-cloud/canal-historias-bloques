@@ -1,16 +1,34 @@
 # ESTADO — where the project stands and where to pick up
 
-_Last updated: 2026-11-28 by the collaborator's Claude. Update this file at the end of every session._
+_Last updated: 2026-11-29 by the collaborator's Claude (main chat), for the hand-over to the owner. Update this file at the end of every session._
+
+## Hand-over to the owner (2026-11-29): start here
+The collaborator (SeveralStuds) handed the project over on 2026-11-29. **All code is on `main`.** The files git doesn't keep came separately as **`Para_Ricky.zip`** (~214 MB, shared by the collaborator): narrator voices and final takes, the final videos, the Anton font and the profile pictures. Its `LEEME.txt` says where each file goes; its `repo/` folder is copied into the repo root.
+
+| Channel | Where it stands | Next | Waits on |
+|---|---|---|---|
+| **History (v2)** | The microwave video (Percy Spencer) is done in **English and Spanish**: 56 s loop, textured blocks, keyword cards, synth music, VoxCPM2 narrator. English: voice `info_2`, with every line continued from the seed phrase "…That's incredible!" (the seed's leaked tail is cropped by `recorte_semilla.py`). Spanish: a designed Latin-American voice `es_ref` with its own seed, no opening ¿/¡, metric units. Kit: `canales/historia/experimentos/microondas_funfact/`. | The owner watches both. A native speaker checks the Spanish voice (a few lines are sped up to 1.2×). Then the AI-voice label, the game-texture disclaimer wording, and the first upload. Alkemade: remake it in v2 or finish it in v1 (bible §14). | owner |
+| **Fun Fact** | Test video "How does lightning form?" (48 s loop, English text, synth profile B) built in **4 looks**: vector, 2D blocks, plain 3D blocks, 3D with game textures. Palette provisional. All code on `main`. | Pick the look; then the palette and the next idea. If textured 3D wins, switch `rayo3d_blender.py` to copycat mapping (it still stretches textures). Weak spots in 3D: cream-ish bolt, blurry zoom into the bolt (~30 s). | collaborator picks the look |
+| **What if** | Idea only. Decided: topic, its own look, retention rule, profile picture. Everything else is open (bible §14), including the story structure: El Mexaverso style, second-person "What if you…", or chain of fixes. 7 ideas in `IDEAS.md`, facts not checked. | Pick the look and the story structure; then a retention pass on the hooks and research for the first idea. | both (owner has the final say) |
+| **Health** | Idea only. Decided: topic, older audience, Facebook first, its own look, retention rule with accuracy and safety above retention, profile picture. 6 ideas in `IDEAS.md`, facts not checked. | Decide the format and look; check the CPR or F.A.S.T. facts against AHA, Red Cross and CDC. | both (owner has the final say) |
+
+**Brand:** Voxel How (see "The bigger plan" below). Language versions of the profile picture put the language code on the cube's side; English is the default with no code. Samples: `canales/marca/logo.py --idiomas en es pt de`.
+
+**On the owner's PC (AMD RX 6800M, Blender 5.2):**
+- **VoxCPM2** as set up in the kit runs on PyTorch CUDA, which is NVIDIA only. Use VoxCPM2 through VoiceStudio, or run it on the CPU (slow). Remixing the voice takes already in the zip needs no VoxCPM2.
+- Blender/Eevee, the cards, the music and the mix work on AMD. The Fun Fact 3D build (`build3d.py`) has only run on NVIDIA with Blender 5.3; its render time on AMD is unknown.
+- **Texture pack:** copy it from your own copy of the game into `canales/ciencia/Textures/block` (git-ignored, never committed). Without it, every surface falls back to look A.
+- **Anton font:** in the zip, or download it (`canales/ciencia/codigo/fuentes/README.md`).
 
 ## The bigger plan: several channels, one management app
 _Told to the collaborator's Claude on 2026-11-28. The owner confirms the details._
 
 | Channel | Topic | Audience / platforms | Style | Status |
 |---|---|---|---|---|
-| **History (this repo)** | True stories about **specific people** (Percy Spencer, Nicholas Alkemade). | YouTube Shorts, Instagram, Facebook, maybe TikTok | **Style v2 since 2026-11-28** (owner agreed): textured blocks at one scale, ~56 s beat-synced loop with keyword cards and synth music, VoxCPM2 narrator that talks to the viewer. **Bible: `canales/historia/BIBLIA.md` (v2)**; v1 backup `BIBLIA_v1_respaldo.md`. Reference video and kit: `canales/historia/experimentos/microondas_funfact/`. | in production (v2) |
+| **History (this repo)** | True stories about **specific people** (Percy Spencer, Nicholas Alkemade). | YouTube Shorts, Instagram, Facebook, maybe TikTok | **Style v2 since 2026-11-28** (owner agreed): textured blocks at one scale, ~56 s beat-synced loop with keyword cards and synth music, VoxCPM2 narrator that talks to the viewer. **Bible: `canales/historia/BIBLIA.md` (v2)**; v1 backup `BIBLIA_v1_respaldo.md`. Reference video and kit: `canales/historia/experimentos/microondas_funfact/`. | in production (v2): microwave video done in English and Spanish |
 | **What if** | "What if aliens invaded Earth?", "What if everyone got magic powers?" | not decided | Not decided. **Bible: `canales/que_pasaria_si/BIBLIA.md`** (open questions and starting points from `referencia/`). | idea |
 | **Health** | Practical tips to stay healthy. | Older audience, mainly **Facebook** | Not decided. **Bible: `canales/salud/BIBLIA.md`** (open questions). | idea |
-| **Science and fun facts** | How stars are born, how engines work, how antibiotics were discovered. | not decided | **Bold flat vector art drawn by code, no voiceover, music and animation on one beat timeline, 40–60 s loop** (decided 2026-11-28 by the collaborator; owner confirms). **Bible: `canales/ciencia/BIBLIA.md`**, paste-ready prompt `PROMPT.md`. **Code in `canales/ciencia/codigo/`** (pycairo + numpy + ffmpeg + Anton): shared vector library, audio engine with 3 music profiles. **First test video built (2026-11-28):** "How does lightning form?" (`codigo/videos/rayo/`), 48 s loop, English text, rendered 3 times with music profiles A guitar, B synth, C glass. The MP4s are only on the collaborator's PC (`canales/ciencia/salida/rayo/`, not in git). **Music profile B (synth) picked for now** (2026-11-28). **Style tests waiting for the collaborator's pick:** a 2D block version (`escena_bloques.py`, `rayo_bloques_B_sintetizador.mp4`) and a **3D voxel remake in Blender** in the history channel's block world (`rayo3d_blender.py` + `build3d.py`, `rayo_3d_B_sintetizador.mp4`, Eevee on the GPU, ~5 min Blender render after the 2026-11-28 speed-ups). Both are local only. A local-only test with a third-party block texture pack also exists (`RAYO_TEXTURAS`, `rayo_3d_tex_B_sintetizador.mp4`); the pack is git-ignored and can't be published. The palette is still provisional. Overlaps with history on discovery stories (see its §14). | first test video built |
+| **Science and fun facts ("Fun Fact")** | How stars are born, how engines work, how antibiotics were discovered. | not decided | No voiceover, music and animation on one beat timeline, 40–60 s loop. **The look is being chosen** from 4 versions of the lightning test video (vector, 2D blocks, plain 3D, 3D with game textures; textures allowed for this channel since 2026-11-28). Synth music profile B for now. **Bible: `canales/ciencia/BIBLIA.md`** + `PROMPT.md`; code in `canales/ciencia/codigo/`. Renders stay local (`canales/ciencia/salida/`). | first test video built |
 
 - **Each channel has its own visual style** unless stated otherwise (DECISIONES 2026-11-28).
 - **Brand name: Voxel How** (2026-11-28).
@@ -35,7 +53,9 @@ _Told to the collaborator's Claude on 2026-11-28. The owner confirms the details
 ## In progress (claim work here: who · what · branch)
 - _(nobody right now)_
 
-## Current focus: story #2 "Alkemade" (Spanish, ~100 s)
+## Paused: story #2 "Alkemade" (v1 pipeline, Spanish, ~100 s)
+_Made with the v1 pipeline before style v2. Remaking it in v2 or finishing it in v1 is open (History bible §14). The notes below are for finishing it in v1._
+
 RAF tail gunner Nicholas Alkemade fell ~5,500 m without a parachute in 1944 and survived. After the war he also survived a falling steel beam, an electric shock with gas, and an acid spray (he dove into a barrel of lime).
 
 **Sources** (in the guion): RAF Museum blog, Bomber Command Museum of Canada, Wikipedia. Plan and narration: `pipeline/guiones/historia-alkemade_PLAN.md`.
@@ -73,13 +93,7 @@ Done:
 
 ## Finished
 - **Story #1 "Percy Spencer / microwave"** (`historia-microondas.json`, version v10): approved pacing ("v7 rhythm with v8 colours"). Spanish 99.7 s and English 84.5 s versions exist locally.
-  - **Style experiment (2026-11-28, collaborator):** the same story retold in the Fun Fact channel's textured 3D style. It has no narrator, English Anton text cards, the synth music on one beat timeline, and runs as a 56 s loop.
-    - Code: `canales/historia/experimentos/microondas_funfact/`. The retention review is in `critica.md` there.
-    - Video: `salida/microondas_tex_B_sintetizador.mp4` in that folder, on the collaborator's PC only.
-    - A **narrated test** of the same video also exists (`narrado.py` → `salida/microondas_tex_narrado.mp4`, Piper). Versions with the light Kokoro voice exist too (`voz_kokoro.py`, then `narrado.py kokoro:am_fenrir` / `kokoro:af_heart`). The latest is **VoxCPM2 with per-line direction** (`voz_voxcpm.py`, then `narrado.py voxcpm:ref_1`). A softer, denoised version is also built: `narrado.py voxcpm:ref_1_suave`. **Current v2 video:** `narrado.py voxcpm:info_2_info2_sin_denoise` (voice 2, no denoise, rewritten script). The voice leads, keyword cards pop when each word is spoken, and the music ducks under the voice.
-    - Since the same day, textures use **one scale with "copycat" edges** (16 px per block) instead of stretching to each piece.
-    - It uses the third-party texture pack, so it **can't be published on the History channel** without the owner's OK (rule 2).
-    - The History bible was not changed. It is an experiment, not a decision.
+  - **Remade in style v2 (2026-11-28/29):** English and Spanish, 56 s loop. It is the History v2 reference video; see the hand-over section at the top.
 
 ## Backlog (agreed ideas, not started)
 - Kit + instructions so a cheaper model can write guiones from a topic. `pipeline/prompts/escribir_historia.md` is outdated: it must include the visual rules, the contracts and the new shot types.
@@ -94,5 +108,6 @@ Done:
 - ~~**Voice:** Piper vs VoxCPM2~~ **Decided 2026-11-28 with style v2:** the narrator is VoxCPM2, designed voice `info_2` (owner agreed; see DECISIONES and `canales/historia/BIBLIA.md` §10).
   - It is installed on the collaborator's PC (`herramientas/voxcpm/`, standalone); on the owner's PC it runs via VoiceStudio.
   - Kokoro-82M was tried and removed (flat intonation).
+- **History v2 first upload:** watch the English and Spanish microwave videos, approve the Spanish voice, and choose the game-texture disclaimer wording and the AI-voice label (History bible §14).
 - Country for the TikTok account (affects monetization).
 - Whether to try the cheaper second format. (Related: the planned "What if" channel, see "The bigger plan" above. It may use this format or its own.)
