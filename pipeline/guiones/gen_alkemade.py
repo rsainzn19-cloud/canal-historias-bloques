@@ -76,7 +76,10 @@ LINEAS = [
     toma(0, {"nombre": "avion_desde_abajo", "mov": "acerca", "cantidad": .3}, "cielo_noche", [
         {"vuela": "caza", "dir": [0, 1, 0], "dist": 10, "en": [0, 1]}]),   # sin trazadoras aquí: cruzaban la cámara
     toma("atacó", {"tipo": "primera_persona", "actor": "alk_torreta", "mira": "torreta_cola:mira", "lente": 24}, "torreta_cola", [
-        ac("alk_torreta", "dispara", [0, 1]), fx("trazadoras", desde="torreta_cola:ojos", a="torreta_cola:mira", en=(.1, .9))]),
+        ac("alk_torreta", "dispara", [0, 1]),
+        # salen de las bocas laterales (x=+-11.9, z=23), no de torreta_cola:ojos (el fogonazo tapaba la cámara en primera persona)
+        fx("trazadoras", desde=[-11.9, 17.6, 23], a="torreta_cola:mira", en=(.1, .9)),
+        fx("trazadoras", desde=[11.9, 17.6, 23], a="torreta_cola:mira", en=(.1, .9))]),
  ]),
  ("escalada", "Las balas destrozaron el ala, el avión se incendió, y el piloto gritó: ¡salten!", [
     toma(0, {"nombre": "avion_general", "mov": "acerca", "cantidad": .12}, "cielo_noche", [

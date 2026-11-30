@@ -733,7 +733,24 @@
         0.1,
         0.9
        ],
-       "desde": "torreta_cola:ojos",
+       "desde": [
+        -11.9,
+        17.6,
+        23
+       ],
+       "a": "torreta_cola:mira"
+      },
+      {
+       "efecto": "trazadoras",
+       "en": [
+        0.1,
+        0.9
+       ],
+       "desde": [
+        11.9,
+        17.6,
+        23
+       ],
        "a": "torreta_cola:mira"
       }
      ],
